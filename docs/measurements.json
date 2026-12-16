@@ -1,0 +1,14 @@
+{
+  "project": "Klangraum Süd",
+  "application_id": "de.klangraum.sued",
+  "wall_budget_minutes": 840,
+  "start_utc": "2026-12-16T22:03:02Z",
+  "start_epoch_s": null,
+  "first_apk_utc": null,
+  "first_full_acceptance_utc": null,
+  "end_utc": null,
+  "elapsed_wall_s": null,
+  "usage_source": "conversation runtime notifications only",
+  "usage_limits": "provider per-request token statistics not exposed to the runtime; missing values reported as n. v., never estimated",
+  "milestones": []
+}

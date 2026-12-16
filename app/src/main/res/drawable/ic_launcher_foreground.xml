@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Soundwave bars -->
+    <path android:fillColor="#5FD3C4" android:pathData="M30,50 m-2.5,0 a2.5,2.5 0 1 0 5,0 a2.5,2.5 0 1 0 -5,0"/>
+    <path android:fillColor="#5FD3C4" android:pathData="M39,54 m-2.75,0 a2.75,2.75 0 1 0 5.5,0 a2.75,2.75 0 1 0 -5.5,0"/>
+    <path android:fillColor="#7FE0D2" android:pathData="M48,58 m-3,0 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0"/>
+    <path android:fillColor="#5FD3C4" android:pathData="M57,54 m-2.75,0 a2.75,2.75 0 1 0 5.5,0 a2.75,2.75 0 1 0 -5.5,0"/>
+    <path android:fillColor="#5FD3C4" android:pathData="M66,50 m-2.5,0 a2.5,2.5 0 1 0 5,0 a2.5,2.5 0 1 0 -5,0"/>
+    <!-- Subtle S -->
+    <path
+        android:strokeColor="#E8F4F1"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M52,38 C49,35 44,35 44,38.5 C44,42 52,42 52,45.5 C52,49 47,49 44,46" />
+</vector>
