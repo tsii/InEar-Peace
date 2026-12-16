@@ -5,11 +5,11 @@
 
 | # | Milestone | Target (UTC) | Owner / route | Status |
 |---|---|---|---|---|
-| M1 | Environment ready + first installable APK (skeleton) | 23:33 | Orchestrator (mechanical) | in progress |
-| M2 | Research: RECHERCHE.md answered (a–d), sources dated, licenses | 23:30 | 4 research seats | dispatched |
-| M3 | Core state machine + K01–K12 trace harness, SHA match | 12-17 01:00 | implement seat (core) | dispatched |
-| M4 | BMAP codec + BLE adapter + L01–L12 JVM tests | 12-17 02:30 | implement seat (protocol) | pending M2 |
-| M5 | UI (Compose), both TileServices, simulator, diagnostics | 12-17 05:30 | visual seat + implement | pending M3 |
+| M1 | Environment ready + first installable APK (skeleton) | 23:33 | Orchestrator (mechanical) | **done 22:15 (00:12)** |
+| M2 | Research: RECHERCHE.md answered (a–d), sources dated, licenses | 23:30 | 4 research seats | running (4 seats) |
+| M3 | Core state machine + K01–K12 trace harness, SHA match | 12-17 01:00 | implement seat (core) | **done 22:36 (00:33), commit 6d13a68; review dispatched** |
+| M4 | BMAP codec + BLE adapter + L01–L12 JVM tests | 12-17 02:30 | implement seat (protocol) | pending R1/R2 |
+| M5 | UI (Compose), both TileServices, simulator, diagnostics | 12-17 05:30 | WS5a (GLM5.4) + WS5b + WS5c | dispatched 22:45 |
 | M6 | U01–U24 instrumented tests | 12-17 07:00 | implement seat (tests) | pending M5 |
 | M7 | E1–E6 external AVD flows, V1–V8 screenshots, M1–M6 mutation runs | 12-17 09:00 | implement + audit seats | pending M6 |
 | M8 | Packaging: signed APK, manifest/signature checks, LIVE.md, GERÄTETEST.md, trace.txt, error matrix | 12-17 10:30 | release steward | pending |

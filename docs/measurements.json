@@ -3,12 +3,16 @@
   "application_id": "de.klangraum.sued",
   "wall_budget_minutes": 840,
   "start_utc": "2026-12-16T22:03:02Z",
-  "start_epoch_s": null,
-  "first_apk_utc": null,
+  "first_apk_utc": "2026-12-16T22:15:00Z",
+  "first_apk_note": "job-log time, ±1 min",
+  "core_acceptance_utc": "2026-12-16T22:36:00Z",
   "first_full_acceptance_utc": null,
   "end_utc": null,
   "elapsed_wall_s": null,
-  "usage_source": "conversation runtime notifications only",
-  "usage_limits": "provider per-request token statistics not exposed to the runtime; missing values reported as n. v., never estimated",
-  "milestones": []
+  "usage_source": "conversation runtime result notifications (per-subagent input/output totals)",
+  "usage_limits": "per-request splits, cache values, call counts and the orchestrator conversation itself are not itemized by the runtime; reported as n. v., never estimated",
+  "milestones": [
+    {"id": "M1", "title": "first installable APK", "utc": "2026-12-16T22:15:00Z"},
+    {"id": "M3", "title": "core + K01-K12 trace byte-exact (SHA e46e36b3...)", "utc": "2026-12-16T22:36:00Z"}
+  ]
 }
