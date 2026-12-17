@@ -4,15 +4,26 @@
   "wall_budget_minutes": 840,
   "start_utc": "2026-12-16T22:03:02Z",
   "first_apk_utc": "2026-12-16T22:15:00Z",
-  "first_apk_note": "job-log time, ±1 min",
   "core_acceptance_utc": "2026-12-16T22:36:00Z",
-  "first_full_acceptance_utc": null,
-  "end_utc": null,
-  "elapsed_wall_s": null,
-  "usage_source": "conversation runtime result notifications (per-subagent input/output totals)",
-  "usage_limits": "per-request splits, cache values, call counts and the orchestrator conversation itself are not itemized by the runtime; reported as n. v., never estimated",
+  "first_full_acceptance_utc": "2026-12-17T08:40:00Z",
+  "delivery_utc": "2026-12-17T08:55:00Z",
+  "end_utc": "2026-12-17T09:00:00Z",
+  "elapsed_wall_s_at_delivery": 39300,
+  "elapsed_wall_hhmmss_at_delivery": "10:55:00",
+  "budget_share_used_percent": 78,
+  "usage_source": "conversation runtime result notifications (per-subagent cumulative input/output)",
+  "usage_limits": "per-request splits, cache values, call counts, orchestrator session and shell/build work are not itemized; reported as n. v., never estimated",
+  "reported_subagent_input_total_k": 3944.9,
+  "reported_subagent_output_total_k": 1608.2,
+  "reported_subagent_grand_total_k": 5553.1,
   "milestones": [
     {"id": "M1", "title": "first installable APK", "utc": "2026-12-16T22:15:00Z"},
-    {"id": "M3", "title": "core + K01-K12 trace byte-exact (SHA e46e36b3...)", "utc": "2026-12-16T22:36:00Z"}
+    {"id": "M3", "title": "core + K01-K12 trace byte-exact (SHA e46e36b3...)", "utc": "2026-12-16T22:36:00Z"},
+    {"id": "M2", "title": "research consolidated (RECHERCHE.md)", "utc": "2026-12-17T00:55:00Z"},
+    {"id": "M4", "title": "live path (L01-L12 green)", "utc": "2026-12-17T01:40:00Z"},
+    {"id": "M5", "title": "app shell + UI + sim + diag integrated", "utc": "2026-12-17T01:30:00Z"},
+    {"id": "M6", "title": "U01-U24 24/24 strict", "utc": "2026-12-17T04:20:00Z"},
+    {"id": "M7", "title": "E1-E6, V1-V8, mutations 6/6 detected, visual + design critique", "utc": "2026-12-17T08:30:00Z"},
+    {"id": "M8", "title": "final APK built + verified (SHA 0e35255b...)", "utc": "2026-12-17T08:40:00Z"}
   ]
 }
