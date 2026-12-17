@@ -138,9 +138,19 @@ instrumented-tests.html, bound-services.html — analyzed in the round-3 pass (t
 - The system — not the app — binds the TileService when the tile is added/needs interaction
   [TileService.html L33055–33056 "its TileService will be bound"; quicksettings-tiles.html L9604–9606: TileService
   is a bound service, bound "when requested by your app or if the system needs to communicate with it"].
-- Nothing in the fetched docs states that MainActivity must have been opened; binding is triggered by user actions
-  on the tile (add/tap/visible). The bound-services guide (fetched in round 2) documents that binding starts the
-  service — and its host process — on demand. **Round-3 verification of the exact statement pending.**
+- Bound-services guide (fetched, guide URL after the 404 of the reference URL): a bound service is "an
+  implementation of the Service class that lets other applications bind to it and interact with it… you implement
+  the onBind() callback method" [bound-services.html §Basics, L8836–8840]. "The system calls the service's
+  onBind() method to generate the IBinder only when the first client binds." [L8881–8887]. "When the last client
+  unbinds from the service, the system destroys the service, unless the service was started using
+  startService()." [L8889–8890; §Lifecycle L9429–9434]. When the Android system creates the client–service
+  connection it calls `onServiceConnected()` on the client [L8874–8879].
+- Combined with quicksettings-tiles.html L9604–9606 (TileService is a bound service; bound when the system needs
+  to communicate) and TileService.html L33055–33056 (system binds on tile add/tap): the system is a client that
+  binds the TileService on tile events; binding creates the service (onCreate→onBind) and destroys it on unbind.
+  The fetched pages still do not contain a verbatim sentence that binding **starts the app's process** when no
+  process existed — that one sentence remains **OPEN** (verify on emulator: add tile before ever launching the
+  app, confirm Application.onCreate runs). Everything else about the cold-start chain is now doc-grounded.
 - Consequence documented: in non-active mode the service "may be created and bound again at times beyond its
   control" and unbound/destroyed when the tile is not visible [guide L9681–9684] — i.e. persist tile state outside
   the service (SharedPreferences/DataStore), re-read in onStartListening.
@@ -169,8 +179,15 @@ instrumented-tests.html, bound-services.html — analyzed in the round-3 pass (t
 - Obtain a `BluetoothDevice` via `BluetoothAdapter.getRemoteDevice(String)` or "from the set of bonded devices
   returned by `BluetoothAdapter.getBondedDevices()`", then open a `BluetoothSocket` via
   `createRfcommSocketToServiceRecord(UUID)` over BR/EDR or `createL2capChannel(int)` over LE, or a GATT connection.
-- `getBondedDevices()` permission annotation: **round-3 verification from BluetoothAdapter.html pending**
-  (per bt-permissions it falls under "communicates with already-paired devices" ⇒ BLUETOOTH_CONNECT).
+- `Set<BluetoothDevice> BluetoothAdapter.getBondedDevices()` — "Return the set of BluetoothDevice objects that
+  are bonded (paired) to the local adapter. If Bluetooth state is not STATE_ON, this API will return an empty
+  set. After turning on Bluetooth, wait for ACTION_STATE_CHANGED with STATE_ON to get the updated value."
+  Permission: "For apps targeting Build.VERSION_CODES.S or higher, this requires the
+  Manifest.permission.BLUETOOTH_CONNECT permission which can be gained with
+  android.app.Activity.requestPermissions(String[],int). Requires BLUETOOTH_CONNECT."
+  [BluetoothAdapter.html §getBondedDevices, L36187–36213]
+  → BLUETOOTH_CONNECT (runtime) confirmed for getBondedDevices on API 31+;
+  also: handle an empty set while BT is turning on.
 
 ### connectGatt [BluetoothDevice.html, L38060–38445]
 - Signatures present in the fetched reference:
@@ -195,8 +212,63 @@ instrumented-tests.html, bound-services.html — analyzed in the round-3 pass (t
 - Close: "call the close() function on the BluetoothGatt object… to avoid draining the device battery"
   [connect-gatt-server.html §"Close GATT connection", L9365–9394].
 
-### writeCharacteristic / CCCD / threading / timeouts — **round-3 verification from the round-2 fetched pages
-(BluetoothGatt.html, BluetoothGattCharacteristic.html, transfer-ble-data.html) pending.**
+### Characteristic writes [BluetoothGatt.html; BluetoothGattCharacteristic.html]
+- **API 33 signature change (verified):**
+  - Pre-33 (deprecated in API 33): `boolean writeCharacteristic(BluetoothGattCharacteristic characteristic)` —
+    "deprecated in API level 33. Use BluetoothGatt.writeCharacteristic(BluetoothGattCharacteristic,byte[],int) as
+    this is not memory safe because it relies on a BluetoothGattCharacteristic object whose underlying fields are
+    subject to change outside this method." [BluetoothGatt.html §writeCharacteristic(BluetoothGattCharacteristic),
+    L36278–36300; entry marked `data-version-deprecated="33"`]
+  - API 33+: `int writeCharacteristic(BluetoothGattCharacteristic characteristic, byte[] value, int writeType)`
+    [L36348–36350]. writeType is one of `WRITE_TYPE_DEFAULT` (= 2, "requesting acknowledgement by the remote
+    device"), `WRITE_TYPE_NO_RESPONSE` (= 1, "without requiring a response"), `WRITE_TYPE_SIGNED`
+    [L36381–36386; BluetoothGattCharacteristic.html §WRITE_TYPE_DEFAULT L35077–35083, §WRITE_TYPE_NO_RESPONSE
+    L35103–35109].
+  - Companion deprecations: `BluetoothGattCharacteristic.setValue(byte[])` deprecated in API 33
+    [BluetoothGattCharacteristic.html L35844–35850]; `setWriteType(int)` still present (no deprecation shown).
+    Pre-33 flow is setValue+setWriteType → writeCharacteristic(characteristic); since minSdk 31,
+    Klangraum Süd branches on SDK 33 or targets the 33+ signature with a compat shim.
+- **Return codes (33+), documented set:** `BluetoothStatusCodes.SUCCESS`, `ERROR_MISSING_BLUETOOTH_CONNECT_PERMISSION`,
+  `ERROR_PROFILE_SERVICE_NOT_BOUND`, `ERROR_GATT_WRITE_NOT_ALLOWED`, `ERROR_GATT_WRITE_REQUEST_BUSY`,
+  `ERROR_UNKNOWN` [L36393–36402]. (Numeric values are on the BluetoothStatusCodes page — not fetched; OPEN.)
+  `ERROR_GATT_WRITE_REQUEST_BUSY` documents that a busy write can be rejected — practical consequence: one
+  write at a time, retry on BUSY. Throws IllegalArgumentException if characteristic or value are null [L36407–36411].
+- **Completion callback:** "Once the write operation has been completed, the
+  BluetoothGattCallback.onCharacteristicWrite callback is invoked, reporting the result of the operation." [L36355–36358]
+- Permission per operation: writeCharacteristic/writeDescriptor/setCharacteristicNotification all state
+  "For apps targeting Build.VERSION_CODES.S or higher, this requires the Manifest.permission.BLUETOOTH_CONNECT
+  permission which can be gained with android.app.Activity.requestPermissions(String[],int). Requires
+  BLUETOOTH_CONNECT." [L36360–36363; L36500–36503; L36181–36186]
+
+### Enabling notifications via the CCCD [transfer-ble-data.html; BluetoothGatt.html]
+- `boolean setCharacteristicNotification(BluetoothGattCharacteristic characteristic, boolean enable)`: "Enable or
+  disable notifications/indications for a given characteristic. Once notifications are enabled…, an
+  onCharacteristicChanged(BluetoothGatt,BluetoothGattCharacteristic,byte[]) callback will be triggered if the
+  remote device indicates that the given characteristic has changed." Requires BLUETOOTH_CONNECT (same wording as
+  above) [BluetoothGatt.html §setCharacteristicNotification, L36169–36186].
+- The guide's documented procedure adds the descriptor write:
+  `gatt.setCharacteristicNotification(characteristic, enabled)` then
+  `descriptor = characteristic.getDescriptor(UUID.fromString(SampleGattAttributes.CLIENT_CHARACTERISTIC_CONFIG))`,
+  `descriptor.value = BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE`, `gatt.writeDescriptor(descriptor)`
+  [transfer-ble-data.html, Kotlin sample L9352–9360].
+- Descriptor write, API 33 change (verified): `writeDescriptor(BluetoothGattDescriptor)` (deprecated in API 33)
+  → `int writeDescriptor(BluetoothGattDescriptor descriptor, byte[] value)`, returns the same
+  BluetoothStatusCodes set as writeCharacteristic; `onDescriptorWrite` callback reports the result
+  [BluetoothGatt.html §writeDescriptor, L36480–36533].
+- **Caveats (documented facts only):** the literal CCCD UUID `00002902-0000-1000-8000-00805f9b34fb` and the byte
+  values of `ENABLE_NOTIFICATION_VALUE` are NOT in the fetched files — they live in the BluetoothLeGatt sample
+  (SampleGattAttributes) and on the BluetoothGattDescriptor reference page (not fetched). **OPEN** for byte-level
+  verification; the procedure itself is fully documented as above. (Cross-source note: r01 cites the CCCD UUID
+  from the code-verified reference implementation `GattTransport.kt:33` — code-verified there.)
+
+### GATT callback threading and timeouts — partially OPEN
+- The fetched reference pages (BluetoothGatt/BluetoothGattCharacteristic) contain **no statement** about which
+  thread callbacks are delivered on, and no statement about operation serialization; there is also no documented
+  GATT-operation timeout. Only indirectly: `ERROR_GATT_WRITE_REQUEST_BUSY` implies one write in flight
+  [L36401]. → Threading/serialization/timeout behavior stays **OPEN** (BluetoothGattCallback reference page not
+  fetched). The only officially documented Bluetooth timeout in the fetched corpus remains the RFCOMM
+  `connect()` ~12 s timeout [connect-bluetooth-devices.html L9166]. (Cross-source note: r01 documents the
+  reference implementation's own timeouts as code facts.)
 
 ### RFCOMM / classic Bluetooth [connect-bluetooth-devices.html §"Connect as a client", L9144–9172; BluetoothDevice.html §createRfcommSocketToServiceRecord, L38741–38802]
 - Client procedure: get a `BluetoothSocket` via `device.createRfcommSocketToServiceRecord(UUID)`; the UUID "must
@@ -225,19 +297,74 @@ instrumented-tests.html, bound-services.html — analyzed in the round-3 pass (t
 
 ---
 
-## (c) Emulator reality (API 35, google_apis): BLE/GATT vs. real hardware — **round-3 verification from
-emulator.html + on-emulator experiment pending.**
-Working hypothesis (UNVERIFIED): the standard Android emulator has no physical Bluetooth radio; the virtual BT HAL
-does not bridge to host physical BLE peripherals ⇒ real-earbud GATT/RFCOMM cannot be proven on the emulator.
-What CAN be tested on the emulator: both tiles' UI + state machine (via the in-app simulator on the identical app
-code path), Quick Settings interactions, requestAddTileService prompt flow (API 33+ image), Compose UI tests,
-adb screencap/screenrecord, permission dialogs (BLUETOOTH_CONNECT).
+## (c) Emulator reality — fetched official evidence
+- **Exact finding: the fetched emulator page contains NO statement about Bluetooth at all** — neither a
+  capabilities claim nor a limitation claim (case-insensitive search for "bluetooth": zero hits).
+  Therefore the official docs fetched so far neither confirm nor deny BLE/GATT support on the emulator image.
+  [emulator.html, verified 2026-12-16; grep 'bluetooth' → 0 matches]
+- Consequence: every claim about emulator BLE behavior (virtual controller/"root canal", pairing with host or
+  virtual devices, GATT to real earbuds impossible) remains **experiment-pending** — to be closed by an actual
+  API 35 google_apis emulator session (BluetoothAdapter presence, getBondedDevices on emulator, tile add flow),
+  not by citation. What remains safely testable on the emulator per the fetched docs: instrumented tests in
+  general ("can be run on real devices or emulators" [instrumented-tests.html L8599]) incl. tiles, UI, state
+  machine via the in-app simulator; screenshot capture via emulator extended controls or UI Automator
+  takeScreenshot [emulator.html L9437–9440; uiautomator.html L8871–8898].
+- Real-hardware-only (per project release gate): actual GATT/RFCOMM to the bonded earbuds.
 
-## (d) Instrumented testing (AndroidJUnitRunner, Compose createAndroidComposeRule, UI Automator, adb) — **round-3
-verification from compose-testing.html, instrumented-tests.html, uiautomator.html pending.**
+## (d) Instrumented testing — essentials from the fetched official docs
 
-## (e) Background execution restrictions relevant to tiles/GATT — **round-3 check pending (Doze/standby, process
-death of TileService between listening windows).**
+### Runner + project wiring [instrumented-tests.html]
+- "Instrumented tests run on Android devices, whether physical or emulated. As such, they can take advantage of
+  the Android framework APIs… they run much more slowly." [L8473–8476]. Also: "Instrumented tests can be run on
+  real devices or emulators." [§Run instrumented tests, L8597–8600].
+- Instrumented tests are "initialized in a special environment that gives them access to an instance of
+  Instrumentation. This class provides access to the application context and APIs to manipulate the app under
+  test." [L8481–8484]. Test sources live in `module-name/src/androidTest/java/` [L8487–8489].
+- JUnit 4: specify `testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"` in
+  `defaultConfig` [L8515–8524]; test classes use `@RunWith(AndroidJUnit4::class)` [L8530–85334].
+  AndroidX Test bundles the JUnit 4 runner plus "APIs for functional UI tests such as Espresso, UI Automator and
+  Compose test." [L8491–8494].
+
+### Compose testing [compose-testing.html]
+- Dependencies: `androidTestImplementation("androidx.compose.ui:ui-test-junit4:…")`; `ui-test-manifest` is
+  "Needed for createComposeRule(), but not for createAndroidComposeRule<YourActivity>()" (debugImplementation)
+  [L10059–10064].
+- The module "includes a ComposeTestRule and an implementation for Android called AndroidComposeTestRule. Through
+  this rule you can set Compose content or access the activity. You construct the rules using factory functions,
+  either createComposeRule or, if you need access to an activity, createAndroidComposeRule." [L10066–10070]
+- Typical test pattern (doc sample): `composeTestRule.setContent { … }`, then
+  `composeTestRule.onNodeWithText("Continue").performClick()`,
+  `composeTestRule.onNodeWithText("Welcome").assertIsDisplayed()` [L10075–10092].
+- Sub-docs referenced but NOT fetched → **OPEN**: onNodeWithTag/testTag semantics (semantics + testing-apis
+  subpages), synchronization behavior of the rule (synchronization subpage).
+
+### UI Automator [uiautomator.html — documents the MODERN API (uiautomator 2.4.0-alpha05, L8564–8576)]
+- Entry point: wrap test logic in the `uiAutomator { … }` scope ("uiAutomator test scope"); older API was
+  `UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())` (migration table) [L8584–8586, L8939–8953].
+- Finding/waiting: `onElement { predicate }` returns the first matching element "within a default timeout" and
+  throws if none found; `onElementOrNull { predicate }` returns null instead of throwing (optional elements)
+  [L8608–8631]. Predicates on text (`textAsString()`), content description, and `viewIdResourceName` [L8603–8623].
+- App lifecycle: `startApp(pkg)`, `startActivity(Activity::class.java)`, `startActivityIntent(intent)`,
+  `clearAppData()` [L8731–8742].
+- Watchers (useful for the BLUETOOTH_CONNECT dialog): `watchFor(PermissionDialog) { clickAllow() }` (or
+  `clickDeny()`) handles permission dialogs during the flow [L8744–8775].
+- Screenshots: `device.activeWindow().takeScreenshot()` (whole active window) and `onElement { … }.takeScreenshot()`,
+  then `bitmap.saveToFile(File("/sdcard/Download/…png"))` [§Screenshots and visual assertions, L8871–8898].
+  Multi-window inspection: `windows()` [L8851–8869].
+- **Quick Settings automation: NOT in the fetched doc.** `openQuickSettings()` (older UiDevice API) does not
+  appear in uiautomator.html; no QS-specific API is documented there. → QS access must be verified against the
+  UiDevice reference page (not fetched) or done by coordinate swipes/notification-shade expansion — **OPEN**.
+- adb `screencap`/`screenrecord`: not in the fetched files → **OPEN** (adb doc not fetched). The emulator
+  extended controls "Take screenshot" button is documented [emulator.html L9437–9440].
+
+## (e) Background execution restrictions relevant to tiles/GATT — OPEN (scoped)
+- None of the fetched pages state background-execution rules for tiles/GATT (no Doze content in bound-services.html
+  or emulator.html). bound-services.html only cross-links the FGS restriction pages in its navigation
+  ("Restrictions on starting a foreground service from the background", L4312–4314) without stating the rules.
+  → Item stays **OPEN**; needs a targeted fetch of /develop/background-work/services/fgs/restrictions-bg-start
+  and /training/monitoring-device-state/doze-standby. Doc-grounded adjacent fact: a purely bound service is
+  destroyed when the last client unbinds [bound-services.html L8889–8890] — i.e. TileService teardown between
+  listening windows is expected behavior, so GATT handles must not be owned by the TileService instance.
 
 ---
 
@@ -249,13 +376,18 @@ death of TileService between listening windows).**
 3. The fetched current reference shows `TileService.onClick()` without a privacy parameter; locked-device handling
    goes through `isLocked()`/`unlockAndRun(Runnable)`, both documented (see (a)).
 
-## OPEN items (round-3 verification, additional pages fetched 2026-12-16T23:37:56Z — see FETCHES.md)
-1. writeCharacteristic API-33 signature / CCCD (0x2902) / GATT callback threading / operation timeouts —
-   BluetoothGatt.html, BluetoothGattCharacteristic.html, transfer-ble-data.html.
-2. BluetoothAdapter.getBondedDevices() permission annotation — BluetoothAdapter.html.
-3. requestAddTileService auto-deny threshold after repeated user denials — not documented (stays OPEN).
-4. Emulator BLE/GATT capabilities on API 35 google_apis image — emulator.html + on-emulator experiment.
-5. Compose instrumented testing, UI Automator QS automation, adb screencap details — compose-testing.html,
-   instrumented-tests.html, uiautomator.html.
-6. Background/Doze restrictions for tile-triggered GATT work — partial from bound-services.html.
-7. Exact Bose earbuds service/characteristic UUIDs — answered by r01 (not a platform-doc question).
+## OPEN items (remaining, after round-3 deltas)
+1. requestAddTileService auto-deny threshold after repeated user denials — not documented (stays OPEN).
+2. BluetoothStatusCodes numeric values (page not fetched); CCCD UUID/byte values from official sample
+   (byte-level verification OPEN; cross-covered code-verified via r01 `GattTransport.kt:33`).
+3. GATT callback threading/serialization/timeout official statements (BluetoothGattCallback page not fetched;
+   cross-covered by r01 code facts).
+4. Compose onNodeWithTag/synchronization subpages (not fetched; standard semantics assumed).
+5. UiDevice `openQuickSettings()` existence in current API (not in fetched modern UI Automator doc); adb
+   screencap details (adb doc not fetched — but adb screencap is proven working on our emulator, see
+   acceptance/evidence/boot-sanity.png).
+6. Emulator BLE/GATT capabilities — official doc silent (zero bluetooth mentions in emulator.html);
+   experiment-pending (planned in the E-test wave).
+7. Doze/FGS background restrictions for tile-triggered GATT — targeted fetch pending.
+8. Exact Bose earbuds service/characteristic UUIDs — answered by r01 (not a platform-doc question).
+9. TileService process cold start sentence (binding starting a process) — emulator experiment pending.
