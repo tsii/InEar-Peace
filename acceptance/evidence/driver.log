@@ -1,0 +1,387 @@
+2026-12-17T04:01:46Z E1 fresh install complete; launching visible app via monkey launcher intent
+2026-12-17T04:01:51Z uiautomator e1-01-launch.xml
+2026-12-17T04:01:51Z screenshot e1-01-launch.png
+2026-12-17T04:02:05Z uiautomator e1-02-fresh-launch.xml
+2026-12-17T04:02:05Z screenshot e1-02-fresh-launch.png
+2026-12-17T04:02:09Z uiautomator e1-03-permission-dialog.xml
+2026-12-17T04:02:10Z screenshot v2-permission-dark-candidate.png
+2026-12-17T04:02:16Z uiautomator e1-04-permission-dialog.xml
+2026-12-17T04:02:16Z screenshot v2-permission-light.png
+2026-12-17T04:02:22Z uiautomator e1-04-permission-dialog.xml
+2026-12-17T04:02:23Z screenshot v2-permission-light.png
+2026-12-17T04:02:24Z tap e1-02-fresh-launch text:Meine Bose verbinden 0 @ 540 1003
+2026-12-17T04:02:30Z uiautomator e1-05-permission-dialog.xml
+2026-12-17T04:02:30Z screenshot v2-permission-light.png
+2026-12-17T04:02:34Z E1/V2 deny BLUETOOTH_CONNECT in Android SystemUI permission dialog
+2026-12-17T04:02:34Z tap e1-05-permission-dialog text:Don’t allow 0 @ 540 1535
+2026-12-17T04:02:39Z uiautomator e1-06-permission-denied.xml
+2026-12-17T04:02:39Z screenshot e1-06-permission-denied.png
+2026-12-17T04:02:39Z tap e1-06-permission-denied desc:Diagnose 0 @ 996 220
+2026-12-17T04:02:43Z uiautomator e1-07-diagnostics.xml
+2026-12-17T04:02:44Z screenshot e1-07-diagnostics.png
+2026-12-17T04:02:53Z night yes
+2026-12-17T04:02:55Z E1 consciously enable simulator via diagnostics toggle (no hardware path)
+2026-12-17T04:02:55Z tap e1-07-diagnostics text:Simulation 1 @ 282 1550
+2026-12-17T04:03:01Z uiautomator e1-08-simulator-on.xml
+2026-12-17T04:03:02Z screenshot e1-08-simulator-on.png
+2026-12-17T04:03:02Z tap e1-08-simulator-on desc:Zurück 0 @ 84 325
+2026-12-17T04:03:07Z uiautomator e1-09-main-off.xml
+2026-12-17T04:03:07Z screenshot e1-09-main-off.png
+2026-12-17T04:03:13Z E1 select Sprache profile in main view, then grant EQ consent
+2026-12-17T04:03:13Z tap e1-09-main-off text:Sprache 0 @ 290 2175
+2026-12-17T04:03:18Z uiautomator e1-10-eq-consent.xml
+2026-12-17T04:03:18Z screenshot e1-10-eq-consent.png
+2026-12-17T04:03:19Z tap e1-10-eq-consent text:Verstanden und erlauben 0 @ 661 1581
+2026-12-17T04:03:24Z uiautomator e1-11-main-off-sprache.xml
+2026-12-17T04:03:24Z screenshot v1-off-sprache-sim-dark.png
+2026-12-17T04:03:32Z tap e1-11-main-off-sprache text:OK 0 @ 951 2241
+2026-12-17T04:03:36Z uiautomator e1-12-v1-ready.xml
+2026-12-17T04:03:37Z screenshot v1-off-sprache-sim-dark.png
+2026-12-17T04:03:37Z E1 set level 6 via main-view slider
+2026-12-17T04:03:37Z tap xy 636 1147
+2026-12-17T04:03:44Z uiautomator e1-13-level6.xml
+2026-12-17T04:03:44Z screenshot e1-13-level6.png
+2026-12-17T04:03:48Z tap e1-13-level6 desc:Diagnose 0 @ 996 325
+2026-12-17T04:03:53Z uiautomator e1-14-diag-level6.xml
+2026-12-17T04:03:54Z screenshot e1-14-diag-level6.png
+2026-12-17T04:04:00Z tap e1-14-diag-level6 desc:Zurück 0 @ 84 325
+2026-12-17T04:04:05Z uiautomator e1-15-main-before-drag.xml
+2026-12-17T04:04:05Z E1 drag main-view slider 0 -> 6 (60 percent of 0..10 track)
+2026-12-17T04:04:06Z swipe 100 1147 -> 636 1147
+2026-12-17T04:04:13Z uiautomator e1-16-main-after-drag.xml
+2026-12-17T04:04:13Z screenshot e1-16-main-after-drag.png
+2026-12-17T04:04:14Z tap e1-16-main-after-drag desc:Diagnose 0 @ 996 325
+2026-12-17T04:04:19Z uiautomator e1-17-diag-after-drag.xml
+2026-12-17T04:04:59Z tap e1-17-diag-after-drag desc:Zurück 0 @ 84 325
+2026-12-17T04:05:05Z uiautomator e1-18-main-v3.xml
+2026-12-17T04:05:05Z screenshot v3-active-level6-sprache-dark.png
+2026-12-17T04:05:05Z E1 verified: simulator, level 6, profile Sprache via main view; V3 captured
+2026-12-17T04:05:05Z night no
+2026-12-17T04:05:07Z V4 switch to custom EQ editing in light mode
+2026-12-17T04:05:08Z swipe 700 2000 -> 700 900
+2026-12-17T04:05:11Z uiautomator e1-19-main-scrolled.xml
+2026-12-17T04:05:11Z screenshot e1-19-main-scrolled.png
+2026-12-17T04:05:14Z tap e1-19-main-scrolled text:Eigener EQ (Entwurf) 0 @ 582 1560
+2026-12-17T04:05:19Z uiautomator e1-20-custom-open.xml
+2026-12-17T04:05:20Z screenshot e1-20-custom-open.png
+2026-12-17T04:05:20Z swipe 700 1900 -> 700 1000
+2026-12-17T04:05:23Z uiautomator e1-21-custom-sliders.xml
+2026-12-17T04:05:24Z screenshot v4-custom-eq-edit-light.png
+2026-12-17T04:05:29Z E2 open visible tile help and request system tile-add flow
+2026-12-17T04:05:29Z tap e1-21-custom-sliders text:Kacheln für die Schnelleinstellungen 0 @ 582 2169
+2026-12-17T04:05:34Z uiautomator e2-01-tile-help.xml
+2026-12-17T04:05:35Z swipe 700 2100 -> 700 1100
+2026-12-17T04:05:38Z uiautomator e2-02-tile-help-scrolled.xml
+2026-12-17T04:05:41Z tap e2-02-tile-help-scrolled text:Kacheln hinzufügen 0 @ 582 2169
+2026-12-17T04:05:47Z uiautomator e2-03-tile-add-prompt.xml
+2026-12-17T04:05:47Z screenshot e2-03-tile-add-prompt.png
+2026-12-17T04:05:51Z E2 decline ambient prompt; add only off tile manually via SystemUI edit view
+2026-12-17T04:05:51Z tap e2-03-tile-add-prompt text:Do not add tile 0 @ 584 1433
+2026-12-17T04:05:52Z key KEYCODE_HOME
+2026-12-17T04:05:54Z swipe 900 10 -> 900 1800
+2026-12-17T04:05:59Z uiautomator e2-04-quick-settings.xml
+2026-12-17T04:06:00Z screenshot e2-04-quick-settings.png
+2026-12-17T04:06:04Z swipe 900 400 -> 900 1900
+2026-12-17T04:06:10Z uiautomator e2-05-qs-expanded.xml
+2026-12-17T04:06:10Z screenshot e2-05-qs-expanded.png
+2026-12-17T04:06:13Z tap e2-05-qs-expanded desc:Edit order of settings. 0 @ 970 1501
+2026-12-17T04:06:18Z uiautomator e2-06-tile-edit.xml
+2026-12-17T04:06:19Z screenshot e2-06-tile-edit.png
+2026-12-17T04:06:23Z swipe 700 2200 -> 700 900
+2026-12-17T04:06:26Z uiautomator e2-07-tile-edit-scrolled.xml
+2026-12-17T04:06:26Z screenshot e2-07-tile-edit-scrolled.png
+2026-12-17T04:06:30Z swipe 700 2200 -> 700 900
+2026-12-17T04:06:33Z uiautomator e2-08-tile-edit-scrolled2.xml
+2026-12-17T04:06:45Z E2 dragged only 0/10 · Aus S from available to active tile area
+2026-12-17T04:06:48Z uiautomator e2-09-after-off-drag.xml
+2026-12-17T04:06:48Z screenshot e2-09-after-off-drag.png
+2026-12-17T04:07:03Z uiautomator e2-10-after-off-swipe-drag.xml
+2026-12-17T04:07:03Z screenshot e2-10-after-off-swipe-drag.png
+2026-12-17T04:07:09Z tap xy 286 2147
+2026-12-17T04:07:13Z uiautomator e2-11-after-off-tap.xml
+2026-12-17T04:07:13Z screenshot e2-11-after-off-tap.png
+2026-12-17T04:07:31Z E2 long-press motion drag off tile into active area
+2026-12-17T04:07:34Z uiautomator e2-12-after-motion-drag.xml
+2026-12-17T04:07:34Z screenshot e2-12-after-motion-drag.png
+2026-12-17T04:07:38Z tap e2-12-after-motion-drag desc:Navigate up 0 @ 94 209
+2026-12-17T04:07:43Z uiautomator e2-13-qs-off-only.xml
+2026-12-17T04:07:44Z screenshot e2-13-qs-off-only.png
+2026-12-17T04:07:51Z swipe 900 900 -> 100 900
+2026-12-17T04:07:56Z uiautomator e2-14-qs-page2.xml
+2026-12-17T04:07:56Z screenshot e2-14-qs-page2.png
+2026-12-17T04:08:01Z swipe 900 900 -> 100 900
+2026-12-17T04:08:06Z uiautomator e2-15-qs-page3.xml
+2026-12-17T04:08:06Z screenshot e2-15-qs-page3.png
+2026-12-17T04:08:13Z E2 first direct tap on visible off tile while MainActivity is in background
+2026-12-17T04:08:13Z tap e2-15-qs-page3 desc:0/10 · Aus S 0 @ 793 640
+2026-12-17T04:08:19Z uiautomator e2-17-after-first-off.xml
+2026-12-17T04:08:19Z screenshot e2-17-after-first-off.png
+2026-12-17T04:08:29Z E2 second direct off-tile tap (idempotency check); MainActivity must remain background
+2026-12-17T04:08:29Z tap e2-17-after-first-off desc:0/10 · Aus S 0 @ 793 640
+2026-12-17T04:08:36Z uiautomator e2-18-after-second-off.xml
+2026-12-17T04:08:36Z screenshot e2-18-after-second-off.png
+2026-12-17T04:08:36Z key KEYCODE_HOME
+2026-12-17T04:08:43Z uiautomator e2-19-next-app-open.xml
+2026-12-17T04:08:47Z uiautomator e2-20-diagnostics-after-two-offs.xml
+2026-12-17T04:08:47Z screenshot e2-20-diagnostics-after-two-offs.png
+2026-12-17T04:08:52Z swipe 700 700 -> 700 2100
+2026-12-17T04:08:55Z uiautomator e2-21-main-top.xml
+2026-12-17T04:08:59Z uiautomator e2-22-diagnostics-after-two-offs.xml
+2026-12-17T04:08:59Z screenshot e2-22-diagnostics-after-two-offs.png
+2026-12-17T04:09:04Z swipe 700 600 -> 700 2200
+2026-12-17T04:09:08Z uiautomator e2-23-main-top2.xml
+2026-12-17T04:09:08Z tap e2-23-main-top2 desc:Diagnose 0 @ 996 325
+2026-12-17T04:09:13Z uiautomator e2-24-diagnostics-after-two-offs.xml
+2026-12-17T04:09:13Z screenshot e2-24-diagnostics-after-two-offs.png
+2026-12-17T04:09:18Z swipe 700 2100 -> 700 600
+2026-12-17T04:09:21Z uiautomator e2-25-diag-scrolled.xml
+2026-12-17T04:09:22Z swipe 700 2100 -> 700 600
+2026-12-17T04:09:25Z uiautomator e2-26-diag-scrolled2.xml
+2026-12-17T04:09:28Z E2 export diagnostics after two direct off-tile taps
+2026-12-17T04:09:28Z tap e2-26-diag-scrolled2 text:Diagnose exportieren 0 @ 582 2211
+2026-12-17T04:09:34Z uiautomator e2-27-export-snackbar.xml
+2026-12-17T04:09:35Z screenshot e2-27-export-snackbar.png
+2026-12-17T04:09:43Z uiautomator e2-28-export-snackbar2.xml
+2026-12-17T04:09:56Z E3 start: add ambient tile via SystemUI edit view, then close main view
+2026-12-17T04:09:56Z key KEYCODE_HOME
+2026-12-17T04:09:57Z swipe 900 10 -> 900 1800
+2026-12-17T04:09:59Z swipe 900 400 -> 900 1900
+2026-12-17T04:10:03Z uiautomator e3-01-qs-expanded.xml
+2026-12-17T04:10:03Z tap e3-01-qs-expanded desc:Edit order of settings. 0 @ 970 1501
+2026-12-17T04:10:08Z uiautomator e3-02-edit.xml
+2026-12-17T04:10:08Z screenshot e3-02-edit.png
+2026-12-17T04:10:16Z swipe 700 2200 -> 700 900
+2026-12-17T04:10:18Z swipe 700 2200 -> 700 900
+2026-12-17T04:10:21Z uiautomator e3-03-edit-scrolled.xml
+2026-12-17T04:10:22Z screenshot e3-03-edit-scrolled.png
+2026-12-17T04:10:36Z E3 dragged ambient tile into active area next to off tile
+2026-12-17T04:10:39Z uiautomator e3-04-after-ambient-drag.xml
+2026-12-17T04:10:39Z screenshot e3-04-after-ambient-drag.png
+2026-12-17T04:10:43Z tap e3-04-after-ambient-drag desc:Navigate up 0 @ 94 209
+2026-12-17T04:10:46Z night yes
+2026-12-17T04:10:49Z swipe 900 900 -> 100 900
+2026-12-17T04:10:50Z swipe 900 900 -> 100 900
+2026-12-17T04:10:55Z uiautomator e3-05-qs-both-tiles.xml
+2026-12-17T04:10:56Z screenshot v5-both-real-tiles-qs-dark.png
+2026-12-17T04:11:01Z E3 main view closed; open ambient tile dialog from real quick settings
+2026-12-17T04:11:01Z tap e3-05-qs-both-tiles desc:Umgebung S 0 @ 285 871
+2026-12-17T04:11:06Z uiautomator e3-06-dialog.xml
+2026-12-17T04:11:07Z screenshot e3-06-dialog.png
+2026-12-17T04:11:26Z swipe 900 10 -> 900 1800
+2026-12-17T04:11:28Z swipe 900 400 -> 900 1900
+2026-12-17T04:11:32Z uiautomator e3-07-qs-retry.xml
+2026-12-17T04:11:33Z swipe 900 900 -> 100 900
+2026-12-17T04:11:34Z swipe 900 900 -> 100 900
+2026-12-17T04:11:37Z uiautomator e3-08-qs-retry-page3.xml
+2026-12-17T04:11:39Z tap e3-08-qs-retry-page3 desc:Umgebung S 0 @ 285 871
+2026-12-17T04:11:47Z uiautomator e3-09-dialog-retry.xml
+2026-12-17T04:11:48Z screenshot e3-09-dialog-retry.png
+2026-12-17T04:12:14Z E3 BLOCKED: ambient tile dialog crashes on API 35: ViewTreeLifecycleOwner not found from ComposeView (see e3-crash-logcat.txt)
+2026-12-17T04:12:14Z tap e3-09-dialog-retry text:Close app 0 @ 540 1363
+2026-12-17T04:12:17Z E3 restart app after crash to continue non-dialog checks
+2026-12-17T04:12:22Z uiautomator e3-10-after-crash-relaunch.xml
+2026-12-17T04:12:22Z screenshot e3-10-after-crash-relaunch.png
+2026-12-17T04:12:26Z tap e3-10-after-crash-relaunch text:Erneut verbinden 0 @ 540 828
+2026-12-17T04:12:33Z uiautomator e3-11-sim-reconnected.xml
+2026-12-17T04:12:33Z screenshot e3-11-sim-reconnected.png
+2026-12-17T04:12:49Z E4 feasible setup: active level via main view after E3 dialog blocker; select Sprache
+2026-12-17T04:12:49Z tap e3-11-sim-reconnected text:Sprache 0 @ 290 2175
+2026-12-17T04:12:52Z E4 set level 7 via main-view slider
+2026-12-17T04:12:53Z swipe 100 1147 -> 733 1147
+2026-12-17T04:13:00Z uiautomator e4-01-main-level7.xml
+2026-12-17T04:13:00Z screenshot e4-01-main-level7.png
+2026-12-17T04:13:00Z tap e4-01-main-level7 desc:Diagnose 0 @ 996 325
+2026-12-17T04:13:06Z uiautomator e4-02-diag-active.xml
+2026-12-17T04:13:13Z swipe 700 2100 -> 700 700
+2026-12-17T04:13:16Z uiautomator e4-03-diag-faults.xml
+2026-12-17T04:13:16Z screenshot e4-03-diag-faults.png
+2026-12-17T04:13:21Z E4 inject PERSISTENT_SETTINGS via visible diagnostics fault UI
+2026-12-17T04:13:21Z tap e4-03-diag-faults text:Einstellungen bleiben erhalten 0 @ 540 1623
+2026-12-17T04:13:24Z E4 inject DELAYED_RESPONSE (fault UI timer equivalent) via visible diagnostics
+2026-12-17T04:13:24Z tap e4-03-diag-faults text:Verzögerte Antwort 0 @ 540 1749
+2026-12-17T04:13:29Z uiautomator e4-04-faults-armed.xml
+2026-12-17T04:13:29Z screenshot e4-04-faults-armed.png
+2026-12-17T04:13:32Z E4 inject DISCONNECT fault with persistent settings armed
+2026-12-17T04:13:32Z tap e4-04-faults-armed text:Verbindung trennen 0 @ 540 1371
+2026-12-17T04:13:39Z uiautomator e4-05-after-disconnect.xml
+2026-12-17T04:13:40Z screenshot e4-05-after-disconnect.png
+2026-12-17T04:13:45Z E4 clear DISCONNECT fault before manual reconnect (avoid re-arm on session start)
+2026-12-17T04:13:46Z tap e4-05-after-disconnect text:Verbindung trennen 0 @ 540 1424
+2026-12-17T04:13:53Z uiautomator e4-06-connect-screen.xml
+2026-12-17T04:13:53Z screenshot e4-06-connect-screen.png
+2026-12-17T04:14:08Z key KEYCODE_BACK
+2026-12-17T04:14:11Z uiautomator e4-07-after-back.xml
+2026-12-17T04:14:11Z screenshot e4-07-after-back.png
+2026-12-17T04:14:15Z E4 reconnect after simulated disconnect using visible reconnect button
+2026-12-17T04:14:15Z tap e4-07-after-back text:Erneut verbinden 0 @ 540 828
+2026-12-17T04:14:28Z uiautomator e4-08-after-reconnect.xml
+2026-12-17T04:14:29Z screenshot e4-08-after-reconnect.png
+2026-12-17T04:14:36Z tap e4-08-after-reconnect desc:Diagnose 0 @ 996 325
+2026-12-17T04:14:41Z uiautomator e4-09-diag-after-reconnect.xml
+2026-12-17T04:14:42Z swipe 700 2100 -> 700 700
+2026-12-17T04:14:45Z uiautomator e4-10-diag-after-reconnect-scrolled.xml
+2026-12-17T04:14:57Z key KEYCODE_BACK
+2026-12-17T04:15:00Z uiautomator e4-11-main-after-reconnect.xml
+2026-12-17T04:15:00Z tap e4-11-main-after-reconnect text:Sprache 0 @ 290 2175
+2026-12-17T04:15:06Z E4 re-activate level 7 with DELAYED_RESPONSE armed; measure read-back
+2026-12-17T04:15:07Z swipe 100 1147 -> 733 1147
+2026-12-17T04:15:22Z uiautomator e4-12-main-delayed-active.xml
+2026-12-17T04:15:22Z screenshot e4-12-main-delayed-active.png
+2026-12-17T04:15:28Z tap e4-12-main-delayed-active desc:Diagnose 0 @ 996 325
+2026-12-17T04:15:31Z swipe 700 2100 -> 700 700
+2026-12-17T04:15:35Z uiautomator e4-13-diag-export-ready.xml
+2026-12-17T04:15:35Z E4 export diagnostics timeline (persistent disconnect/reconnect, delayed response, active commands)
+2026-12-17T04:15:35Z tap e4-13-diag-export-ready text:Diagnose exportieren 0 @ 582 2211
+2026-12-17T04:15:38Z screenshot e4-14-export-snackbar-immediate.png
+2026-12-17T04:15:40Z uiautomator e4-14-export-snackbar.xml
+2026-12-17T04:15:56Z E4 check off-tile surface in real SystemUI quick settings
+2026-12-17T04:15:56Z key KEYCODE_HOME
+2026-12-17T04:15:58Z swipe 900 10 -> 900 1800
+2026-12-17T04:16:00Z swipe 900 400 -> 900 1900
+2026-12-17T04:16:01Z swipe 900 900 -> 100 900
+2026-12-17T04:16:02Z swipe 900 900 -> 100 900
+2026-12-17T04:16:07Z uiautomator e4-15-off-tile-surface.xml
+2026-12-17T04:16:07Z screenshot e4-15-off-tile-surface.png
+2026-12-17T04:16:22Z E5 warmstart via explicit am start launcher intent while level 7 is active
+2026-12-17T04:16:28Z uiautomator e5-01-warmstart.xml
+2026-12-17T04:16:28Z screenshot e5-01-warmstart.png
+2026-12-17T04:16:37Z key KEYCODE_HOME
+2026-12-17T04:16:38Z E5 repeat launcher intent with shade collapsed
+2026-12-17T04:16:45Z uiautomator e5-02-warmstart-app.xml
+2026-12-17T04:16:45Z screenshot e5-02-warmstart-app.png
+2026-12-17T04:16:52Z E5 clear E4 PERSISTENT_SETTINGS and DELAYED_RESPONSE faults via visible UI
+2026-12-17T04:16:52Z tap e5-02-warmstart-app text:Einstellungen bleiben erhalten 0 @ 540 1623
+2026-12-17T04:16:55Z tap e5-02-warmstart-app text:Verzögerte Antwort 0 @ 540 1749
+2026-12-17T04:17:00Z uiautomator e5-03-faults-cleared.xml
+2026-12-17T04:17:00Z key KEYCODE_HOME
+2026-12-17T04:17:04Z E5 pid before am kill: 17208
+2026-12-17T04:17:07Z E5 pid after am kill: ''
+2026-12-17T04:17:12Z E5 after real am kill: open real quick settings; no MainActivity before tile re-entry
+2026-12-17T04:17:12Z swipe 900 10 -> 900 1800
+2026-12-17T04:17:14Z swipe 900 400 -> 900 1900
+2026-12-17T04:17:15Z swipe 900 900 -> 100 900
+2026-12-17T04:17:17Z swipe 900 900 -> 100 900
+2026-12-17T04:17:21Z uiautomator e5-04-qs-before-tile-reentry.xml
+2026-12-17T04:17:21Z E5 pid before tile: '17873'
+2026-12-17T04:17:21Z tap e5-04-qs-before-tile-reentry desc:0/10 · Aus S 0 @ 793 640
+2026-12-17T04:17:27Z E5 pid after off-tile cold start: 17873
+2026-12-17T04:17:29Z uiautomator e5-05-after-tile-reentry.xml
+2026-12-17T04:17:30Z screenshot e5-05-after-tile-reentry.png
+2026-12-17T04:17:37Z E5 first MainActivity after tile-service cold start; verify honest OFF/no activation
+2026-12-17T04:17:37Z key KEYCODE_HOME
+2026-12-17T04:17:44Z uiautomator e5-06-first-main-after-kill.xml
+2026-12-17T04:17:45Z screenshot e5-06-first-main-after-kill.png
+2026-12-17T04:17:49Z uiautomator e5-07-diag-after-kill.xml
+2026-12-17T04:17:49Z screenshot e5-07-diag-after-kill.png
+2026-12-17T04:17:55Z E6 setup: reconnect simulator after process-loss verification
+2026-12-17T04:17:55Z key KEYCODE_BACK
+2026-12-17T04:17:58Z uiautomator e6-01-connect.xml
+2026-12-17T04:17:59Z tap e6-01-connect text:Erneut verbinden 0 @ 540 828
+2026-12-17T04:18:07Z uiautomator e6-02-main-off.xml
+2026-12-17T04:18:07Z screenshot e6-02-main-off.png
+2026-12-17T04:18:09Z tap e6-02-main-off text:Sprache 0 @ 290 2175
+2026-12-17T04:18:12Z E6 set active level 6 before arming FAILED_RESTORE
+2026-12-17T04:18:13Z swipe 100 1147 -> 636 1147
+2026-12-17T04:18:20Z uiautomator e6-03-main-active.xml
+2026-12-17T04:18:20Z tap e6-03-main-active desc:Diagnose 0 @ 996 325
+2026-12-17T04:18:25Z uiautomator e6-04-diag-arm.xml
+2026-12-17T04:18:26Z swipe 700 2100 -> 700 700
+2026-12-17T04:18:29Z uiautomator e6-05-diag-faults.xml
+2026-12-17T04:18:32Z E6 arm FAILED_RESTORE via visible diagnostics fault UI
+2026-12-17T04:18:32Z tap e6-05-diag-faults text:Rückkehr schlägt fehl 0 @ 540 2001
+2026-12-17T04:18:35Z key KEYCODE_BACK
+2026-12-17T04:18:40Z uiautomator e6-06-main-before-off.xml
+2026-12-17T04:18:48Z uiautomator e6-07-restore-open.xml
+2026-12-17T04:18:48Z screenshot v7-restore-error-main-dark.png
+2026-12-17T04:18:53Z E6 tap visible Off button in main view with FAILED_RESTORE armed
+2026-12-17T04:18:53Z tap e6-06-main-before-off text:Aus 0 @ 900 882
+2026-12-17T04:19:03Z uiautomator e6-08-restore-open.xml
+2026-12-17T04:19:03Z screenshot v7-restore-error-main-dark.png
+2026-12-17T04:19:18Z E6 clear FAILED_RESTORE fault before manual retry
+2026-12-17T04:19:18Z tap e6-08-restore-open desc:Diagnose 0 @ 996 325
+2026-12-17T04:19:22Z swipe 700 2100 -> 700 700
+2026-12-17T04:19:25Z uiautomator e6-09-diag-clear-fault.xml
+2026-12-17T04:19:25Z tap e6-09-diag-clear-fault text:Rückkehr schlägt fehl 0 @ 540 2001
+2026-12-17T04:19:28Z key KEYCODE_BACK
+2026-12-17T04:19:33Z uiautomator e6-10-main-restore-still-open.xml
+2026-12-17T04:19:33Z screenshot e6-10-main-restore-still-open.png
+2026-12-17T04:19:36Z key KEYCODE_HOME
+2026-12-17T04:19:37Z swipe 900 10 -> 900 1800
+2026-12-17T04:19:39Z swipe 900 400 -> 900 1900
+2026-12-17T04:19:40Z swipe 900 900 -> 100 900
+2026-12-17T04:19:42Z swipe 900 900 -> 100 900
+2026-12-17T04:19:46Z uiautomator e6-11-tile-restore-open-surface.xml
+2026-12-17T04:19:46Z screenshot e6-11-tile-restore-open-surface.png
+2026-12-17T04:19:50Z key KEYCODE_HOME
+2026-12-17T04:19:51Z key KEYCODE_APP_SWITCH
+2026-12-17T04:19:54Z uiautomator e6-12-recents.xml
+2026-12-17T04:19:54Z screenshot e6-12-recents.png
+2026-12-17T04:20:00Z tap xy 540 1100
+2026-12-17T04:20:05Z uiautomator e6-13-main-back-from-recents.xml
+2026-12-17T04:20:05Z screenshot e6-13-main-back-from-recents.png
+2026-12-17T04:20:09Z E6 manual retry via visible restore banner button
+2026-12-17T04:20:09Z tap e6-13-main-back-from-recents text:Erneut versuchen 0 @ 289 993
+2026-12-17T04:20:17Z uiautomator e6-14-after-retry.xml
+2026-12-17T04:20:18Z screenshot e6-14-after-retry.png
+2026-12-17T04:20:18Z tap e6-14-after-retry desc:Diagnose 0 @ 996 325
+2026-12-17T04:20:23Z uiautomator e6-15-diag-after-retry.xml
+2026-12-17T04:20:30Z swipe 700 2100 -> 700 700
+2026-12-17T04:20:33Z uiautomator e6-16-diag-export-ready.xml
+2026-12-17T04:20:33Z E6 export diagnostics via visible button after manual retry
+2026-12-17T04:20:33Z tap e6-16-diag-export-ready text:Diagnose exportieren 0 @ 582 2211
+2026-12-17T04:20:35Z screenshot e6-17-export-snackbar-immediate.png
+2026-12-17T04:20:37Z uiautomator e6-17-export-snackbar.xml
+2026-12-17T04:20:57Z V6 attempt: normal width, light mode; open ambient slider dialog from SystemUI
+2026-12-17T04:20:57Z night no
+2026-12-17T04:20:59Z density 420
+2026-12-17T04:21:01Z font_scale 1.0
+2026-12-17T04:21:03Z key KEYCODE_HOME
+2026-12-17T04:21:05Z swipe 900 10 -> 900 1800
+2026-12-17T04:21:07Z swipe 900 400 -> 900 1900
+2026-12-17T04:21:08Z swipe 900 900 -> 100 900
+2026-12-17T04:21:10Z swipe 900 900 -> 100 900
+2026-12-17T04:21:13Z uiautomator e6-18-v6-qs.xml
+2026-12-17T04:21:13Z tap e6-18-v6-qs desc:Umgebung S 0 @ 285 871
+2026-12-17T04:21:20Z uiautomator v6-slider-dialog-BLOCKED-crash.xml
+2026-12-17T04:21:21Z screenshot v6-slider-dialog-BLOCKED-crash.png
+2026-12-17T04:21:35Z swipe 900 10 -> 900 1800
+2026-12-17T04:21:37Z swipe 900 400 -> 900 1900
+2026-12-17T04:21:38Z swipe 900 900 -> 100 900
+2026-12-17T04:21:40Z swipe 900 900 -> 100 900
+2026-12-17T04:21:43Z uiautomator e6-19-v6-qs-retry.xml
+2026-12-17T04:21:43Z tap e6-19-v6-qs-retry desc:Umgebung S 0 @ 285 871
+2026-12-17T04:21:45Z screenshot v6-slider-dialog-BLOCKED-crash.png
+2026-12-17T04:21:47Z uiautomator v6-slider-dialog-BLOCKED-crash.xml
+2026-12-17T04:21:52Z V8 attempt: narrow width via wm density 540 (320dp), large font via settings put system font_scale 1.3, dark mode
+2026-12-17T04:22:21Z emulator-5570 disappeared after V6; restarting only AVD klangraum-sued on port 5570 without -wipe-data to preserve acceptance state
+2026-12-17T04:23:00Z uiautomator e6-21-after-emulator-restart.xml
+2026-12-17T04:23:00Z screenshot e6-21-after-emulator-restart.png
+2026-12-17T04:23:03Z V8 narrow/large method: wm density 540; settings put system font_scale 1.3; cmd uimode night yes
+2026-12-17T04:23:03Z density 540
+2026-12-17T04:23:05Z font_scale 1.3
+2026-12-17T04:23:07Z night yes
+2026-12-17T04:23:09Z key KEYCODE_HOME
+2026-12-17T04:23:11Z swipe 900 10 -> 900 1800
+2026-12-17T04:23:13Z swipe 900 400 -> 900 1900
+2026-12-17T04:23:14Z swipe 900 900 -> 100 900
+2026-12-17T04:23:16Z swipe 900 900 -> 100 900
+2026-12-17T04:23:19Z uiautomator e6-22-v8-qs.xml
+2026-12-17T04:23:20Z screenshot e6-22-v8-qs.png
+2026-12-17T04:23:24Z V8 tap ambient tile under 320dp/font 1.3 (dialog-usability attempt)
+2026-12-17T04:23:24Z tap e6-22-v8-qs desc:Umgebung S 0 @ 290 1107
+2026-12-17T04:23:26Z screenshot v8-narrow-large-font-BLOCKED-crash.png
+2026-12-17T04:23:28Z uiautomator v8-narrow-large-font-BLOCKED-crash.xml
+2026-12-17T04:23:39Z swipe 900 10 -> 900 1800
+2026-12-17T04:23:40Z swipe 900 400 -> 900 1900
+2026-12-17T04:23:42Z swipe 900 900 -> 100 900
+2026-12-17T04:23:43Z swipe 900 900 -> 100 900
+2026-12-17T04:23:47Z uiautomator e6-23-v8-qs-retry.xml
+2026-12-17T04:23:47Z tap e6-23-v8-qs-retry desc:Umgebung S 0 @ 290 1107
+2026-12-17T04:23:52Z screenshot v8-narrow-large-font-BLOCKED-crash.png
+2026-12-17T04:23:54Z uiautomator v8-narrow-large-font-BLOCKED-crash.xml
+2026-12-17T04:24:44Z cleanup: close crash dialog and restore normal display settings
+2026-12-17T04:24:44Z tap v8-narrow-large-font-BLOCKED-crash text:Close app 0 @ 540 1443
+2026-12-17T04:24:45Z density 420
+2026-12-17T04:24:47Z font_scale 1.0
+2026-12-17T04:24:49Z night no
+2026-12-17T04:25:47Z uiautomator final-driver-smoke.xml

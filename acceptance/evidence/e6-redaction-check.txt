@@ -1,0 +1,9 @@
+PATH=/storage/emulated/0/Android/data/de.klangraum.sued/files/diagnostics/klangraum-diag-1797481232826.txt
+MAC_LIKE_MATCHES
+none
+DEVICE_NAME_MATCHES
+done (only FOUND lines would indicate a leak)
+EXPORT_REDACTION_SECTIONS
+10:deviceLabels=not-collected
+71:deviceLabels=not-collected
+72:statement=No MAC addresses, device names, serial numbers, keys, raw payloads, or audio are stored in this document.

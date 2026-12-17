@@ -1,0 +1,8 @@
+3ba83013a7a25e4ffa92c64efc4ba4dcfc767ae72477f9fd5dff29f80677c82a  acceptance/evidence/v1-off-sprache-sim-dark.png
+2702e24efcd067066175871c50a545badf87a35ba88822064966e1c3bbe91c5f  acceptance/evidence/v2-permission-light.png
+73e559fee5b7d23f6df782ffb81d6dd6487c5e9efa328ae6c926fb67611703d6  acceptance/evidence/v3-active-level6-sprache-dark.png
+6288bd67f0fe5e33f266e93b1de63f58a6b7e34ce2bd8183c8f88f9419bc7397  acceptance/evidence/v4-custom-eq-edit-light.png
+bd8a7c2129b123fd30b5fdabe90691f7c87fc78130be0ca35c61f141697b60ca  acceptance/evidence/v5-both-real-tiles-qs-dark.png
+cfd623bc03a90698a29203b8bc1344902d9c7dfb1a6dd8f3cffa4ba0398d5851  acceptance/evidence/v6-slider-dialog-BLOCKED-crash.png
+8aaf3d19a5fb5dc8e3a51a24ac6c8bb6fc49028b524f41f8fa006f758f860079  acceptance/evidence/v7-restore-error-main-dark.png
+b5555f7f06697bed08905e3e428f1d66f6751756da56363cf16a6dbd83ce72ad  acceptance/evidence/v8-narrow-large-font-BLOCKED-crash.png

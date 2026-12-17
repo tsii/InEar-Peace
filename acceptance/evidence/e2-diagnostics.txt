@@ -1,0 +1,53 @@
+Klangraum Süd — Diagnostics Export
+format=klangraum-diag-v1
+formatVersion=1
+appVersion=unknown
+generatedUtc=2026-12-17T04:09:27.930Z
+transport=SIMULATION
+transportLabel=Simulation
+firmware=unknown
+capabilities=awarenessControl:true,eqControl:true,eqAffectsAmbientKnown:false
+deviceLabels=not-collected
+
+[timeline]
+2026-12-17T04:02:54.970Z event=SESSION_STARTED
+2026-12-17T04:02:54.970Z event=CONNECTED
+2026-12-17T04:02:54.975Z event=READ_CONFIRMED mode=MUSIC attenuation=? eq.BASS=1 eq.MID=0 eq.TREBLE=-1 confirmedUtc=2026-12-17T04:02:54.975Z
+2026-12-17T04:04:05.723Z event=TARGET_SET mode=AWARENESS attenuation=6 eq.BASS=-2 eq.MID=2 eq.TREBLE=1
+2026-12-17T04:04:05.723Z event=READ_CONFIRMED mode=MUSIC attenuation=? eq.BASS=1 eq.MID=0 eq.TREBLE=-1 confirmedUtc=2026-12-17T04:04:05.723Z
+2026-12-17T04:04:05.724Z event=WRITE_ACKNOWLEDGED
+2026-12-17T04:04:05.725Z event=READ_CONFIRMED mode=AWARENESS attenuation=6 eq.BASS=-2 eq.MID=2 eq.TREBLE=1 confirmedUtc=2026-12-17T04:04:05.725Z
+2026-12-17T04:08:12.593Z event=TARGET_SET mode=MUSIC attenuation=? eq.BASS=1 eq.MID=0 eq.TREBLE=-1
+2026-12-17T04:08:12.593Z event=READ_CONFIRMED mode=AWARENESS attenuation=6 eq.BASS=-2 eq.MID=2 eq.TREBLE=1 confirmedUtc=2026-12-17T04:08:12.593Z
+2026-12-17T04:08:12.594Z event=WRITE_ACKNOWLEDGED
+2026-12-17T04:08:12.595Z event=READ_CONFIRMED mode=MUSIC attenuation=? eq.BASS=1 eq.MID=0 eq.TREBLE=-1 confirmedUtc=2026-12-17T04:08:12.595Z
+
+[target-vs-actual]
+record=1 targetUtc=2026-12-17T04:04:05.723Z confirmedUtc=2026-12-17T04:04:05.723Z latencyMs=0
+  mode target=AWARENESS actual=MUSIC
+  attenuation target=6 actual=?
+  eq.BASS target=-2 actual=1
+  eq.MID target=2 actual=0
+  eq.TREBLE target=1 actual=-1
+record=2 targetUtc=2026-12-17T04:08:12.593Z confirmedUtc=2026-12-17T04:08:12.593Z latencyMs=0
+  mode target=MUSIC actual=AWARENESS
+  attenuation target=? actual=6
+  eq.BASS target=1 actual=-2
+  eq.MID target=0 actual=2
+  eq.TREBLE target=-1 actual=1
+
+[errors]
+none
+
+[confirmations]
+2026-12-17T04:02:54.975Z
+2026-12-17T04:04:05.723Z
+2026-12-17T04:04:05.725Z
+2026-12-17T04:08:12.593Z
+2026-12-17T04:08:12.595Z
+
+[redaction]
+deviceLabels=not-collected
+statement=No MAC addresses, device names, serial numbers, keys, raw payloads, or audio are stored in this document.
+
+end=klangraum-diag-v1

@@ -1,0 +1,68 @@
+Klangraum Süd — Diagnostics Export
+format=klangraum-diag-v1
+formatVersion=1
+appVersion=unknown
+generatedUtc=2026-12-17T04:15:34.504Z
+transport=SIMULATION
+transportLabel=Simulation
+firmware=unknown
+capabilities=awarenessControl:true,eqControl:true,eqAffectsAmbientKnown:false
+deviceLabels=not-collected
+
+[timeline]
+2026-12-17T04:12:25.515Z event=SESSION_STARTED
+2026-12-17T04:12:25.515Z event=CONNECTED
+2026-12-17T04:12:25.521Z event=READ_CONFIRMED mode=MUSIC attenuation=? eq.BASS=1 eq.MID=0 eq.TREBLE=-1 confirmedUtc=2026-12-17T04:12:25.521Z
+2026-12-17T04:12:52.574Z event=TARGET_SET mode=AWARENESS attenuation=7 eq.BASS=-2 eq.MID=2 eq.TREBLE=1
+2026-12-17T04:12:52.575Z event=READ_CONFIRMED mode=MUSIC attenuation=? eq.BASS=1 eq.MID=0 eq.TREBLE=-1 confirmedUtc=2026-12-17T04:12:52.575Z
+2026-12-17T04:12:52.576Z event=WRITE_ACKNOWLEDGED
+2026-12-17T04:12:52.577Z event=READ_CONFIRMED mode=AWARENESS attenuation=7 eq.BASS=-2 eq.MID=2 eq.TREBLE=1 confirmedUtc=2026-12-17T04:12:52.577Z
+2026-12-17T04:13:31.935Z event=DISCONNECTED
+2026-12-17T04:14:14.912Z event=SESSION_STARTED
+2026-12-17T04:14:14.912Z event=CONNECTED
+2026-12-17T04:14:14.913Z event=TARGET_SET mode=MUSIC attenuation=? eq.BASS=1 eq.MID=0 eq.TREBLE=-1
+2026-12-17T04:14:14.913Z event=READ_CONFIRMED mode=AWARENESS attenuation=7 eq.BASS=-2 eq.MID=2 eq.TREBLE=1 confirmedUtc=2026-12-17T04:14:14.913Z
+2026-12-17T04:14:14.916Z event=WRITE_ACKNOWLEDGED
+2026-12-17T04:14:15.169Z event=READ_CONFIRMED mode=MUSIC attenuation=? eq.BASS=1 eq.MID=0 eq.TREBLE=-1 confirmedUtc=2026-12-17T04:14:15.169Z
+2026-12-17T04:15:07.004Z event=TARGET_SET mode=AWARENESS attenuation=7 eq.BASS=-2 eq.MID=2 eq.TREBLE=1
+2026-12-17T04:15:07.004Z event=READ_CONFIRMED mode=MUSIC attenuation=? eq.BASS=1 eq.MID=0 eq.TREBLE=-1 confirmedUtc=2026-12-17T04:15:07.004Z
+2026-12-17T04:15:07.256Z event=WRITE_ACKNOWLEDGED
+2026-12-17T04:15:07.507Z event=READ_CONFIRMED mode=AWARENESS attenuation=7 eq.BASS=-2 eq.MID=2 eq.TREBLE=1 confirmedUtc=2026-12-17T04:15:07.507Z
+
+[target-vs-actual]
+record=1 targetUtc=2026-12-17T04:12:52.574Z confirmedUtc=2026-12-17T04:12:52.575Z latencyMs=1
+  mode target=AWARENESS actual=MUSIC
+  attenuation target=7 actual=?
+  eq.BASS target=-2 actual=1
+  eq.MID target=2 actual=0
+  eq.TREBLE target=1 actual=-1
+record=2 targetUtc=2026-12-17T04:14:14.913Z confirmedUtc=2026-12-17T04:14:14.913Z latencyMs=0
+  mode target=MUSIC actual=AWARENESS
+  attenuation target=? actual=7
+  eq.BASS target=1 actual=-2
+  eq.MID target=0 actual=2
+  eq.TREBLE target=-1 actual=1
+record=3 targetUtc=2026-12-17T04:15:07.004Z confirmedUtc=2026-12-17T04:15:07.004Z latencyMs=0
+  mode target=AWARENESS actual=MUSIC
+  attenuation target=7 actual=?
+  eq.BASS target=-2 actual=1
+  eq.MID target=2 actual=0
+  eq.TREBLE target=1 actual=-1
+
+[errors]
+none
+
+[confirmations]
+2026-12-17T04:12:25.521Z
+2026-12-17T04:12:52.575Z
+2026-12-17T04:12:52.577Z
+2026-12-17T04:14:14.913Z
+2026-12-17T04:14:15.169Z
+2026-12-17T04:15:07.004Z
+2026-12-17T04:15:07.507Z
+
+[redaction]
+deviceLabels=not-collected
+statement=No MAC addresses, device names, serial numbers, keys, raw payloads, or audio are stored in this document.
+
+end=klangraum-diag-v1

@@ -1,0 +1,15 @@
+App zu prifen.
+
+Falsches Modell
+
+Verbindung trennen
+Erneut verbinden
+Einstellungen bleiben erhalten
+
+Anderung von aufen
+Riickkehr schlagt fehl
+
+Diagnose exportiert: /storage/emulated/0/Android/
+data/de.klangraum.sued/files/diagnostics/
+klangraum-diag-1797481232826.txt
+
