@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tile icon "Umgebung S": soundwave bars + S motif. Tinted by the system (quick settings). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?android:attr/colorControlNormal">
+    <path
+        android:name="bar_low"
+        android:fillColor="@android:color/white"
+        android:pathData="M1,10 h2.5 v4 H1 z" />
+    <path
+        android:name="bar_mid"
+        android:fillColor="@android:color/white"
+        android:pathData="M4.5,7 h2.5 v10 H4.5 z" />
+    <path
+        android:name="bar_high"
+        android:fillColor="@android:color/white"
+        android:pathData="M8,10 h2.5 v4 H8 z" />
+    <path
+        android:name="s_motif"
+        android:strokeColor="@android:color/white"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M21,8 C21,5.8 19.2,4.5 17,4.5 C14.8,4.5 13,5.8 13,8 C13,10.2 14.8,11.5 17,11.5 C19.2,11.5 21,12.8 21,15 C21,17.2 19.2,18.5 17,18.5 C14.8,18.5 13,17.2 13,15" />
+</vector>

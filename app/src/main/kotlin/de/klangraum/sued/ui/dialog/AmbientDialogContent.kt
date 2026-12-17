@@ -1,0 +1,175 @@
+package de.klangraum.sued.ui.dialog
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Waves
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import de.klangraum.sued.R
+import de.klangraum.sued.app.AppUiState
+import de.klangraum.sued.app.ConnectionState
+import de.klangraum.sued.app.KlangraumActions
+import de.klangraum.sued.ui.components.DeviceLabel
+import de.klangraum.sued.ui.components.EqConsentDialog
+import de.klangraum.sued.ui.components.LevelControls
+import de.klangraum.sued.ui.components.PRESETS
+import de.klangraum.sued.ui.components.PresetChip
+import de.klangraum.sued.ui.components.RestoreOpenBanner
+import de.klangraum.sued.ui.components.StatusLine
+import de.klangraum.sued.ui.components.applyPresetViaContract
+import de.klangraum.sued.ui.components.connectedStatusText
+import de.klangraum.sued.ui.components.connectionStatusLevel
+import de.klangraum.sued.ui.components.connectionStatusText
+import de.klangraum.sued.ui.components.errorCauseText
+import de.klangraum.sued.ui.components.offButtonEnabled
+import de.klangraum.sued.ui.components.rememberEqConsentGate
+
+/**
+ * Shared compact content of the "Umgebung S" tile dialog: level, slider, ±, presets, off.
+ *
+ * Opening the dialog changes nothing: the component calls no action on composition, so the
+ * app-controlled profile is kept exactly as it was (PANEL is not OPEN; the caller never calls
+ * `onLauncherOpen`). Safe at narrow width and large font: single column, wrapping text,
+ * 2×2 preset chips, scrollable. The caller (WS5b AmbientTileService) owns the dialog window
+ * and [onDismiss]; it passes the same [AppUiState] and [KlangraumActions] as MainActivity.
+ */
+@Composable
+fun AmbientDialogContent(
+    state: AppUiState,
+    actions: KlangraumActions,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val gate = rememberEqConsentGate(actions)
+    EqConsentDialog(gate = gate, eqAffectsAmbientKnown = state.capabilities.eqAffectsAmbientKnown)
+
+    Column(
+        modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Filled.Waves, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Spacer(Modifier.width(8.dp))
+            Text(
+                stringResource(R.string.tile_ambient_name),
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.weight(1f),
+            )
+            if (state.isSimulator) {
+                SimulationMark()
+                Spacer(Modifier.width(8.dp))
+            }
+            IconButton(onClick = onDismiss, modifier = Modifier.testTag("btnCloseDialog")) {
+                Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.dialog_close))
+            }
+        }
+
+        DeviceLabel(label = state.deviceLabel)
+
+        if (state.connection == ConnectionState.CONNECTED) {
+            val (statusText, statusLevel) = connectedStatusText(state)
+            StatusLine(text = statusText, level = statusLevel)
+            if (state.restoreOpen) RestoreOpenBanner(onRetry = actions::retryRestore)
+            LevelControls(
+                level = state.intentLevel,
+                restoreOpen = state.restoreOpen,
+                offEnabled = offButtonEnabled(state),
+                onLevel = actions::setLevel,
+                onOff = actions::switchOff,
+                compact = true,
+            )
+            if (state.capabilities.eqControl) {
+                Text(
+                    stringResource(
+                        if (state.capabilities.eqAffectsAmbientKnown) R.string.eq_title_known else R.string.eq_title_device,
+                    ),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                for (pair in PRESETS.chunked(2)) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        for (preset in pair) {
+                            PresetChip(
+                                profile = preset,
+                                selected = state.preselectedProfile == preset,
+                                onClick = { gate.run(state.eqConsentGranted) { actions.applyPresetViaContract(preset) } },
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                    }
+                }
+                if (!state.capabilities.eqAffectsAmbientKnown) {
+                    Text(
+                        stringResource(R.string.eq_hint_unknown),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            } else {
+                Text(
+                    stringResource(R.string.eq_unsupported_text),
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.testTag("txtEqUnsupported"),
+                )
+            }
+        } else {
+            StatusLine(
+                text = connectionStatusText(state),
+                level = connectionStatusLevel(state.connection),
+            )
+            Text(stringResource(R.string.dialog_not_connected), style = MaterialTheme.typography.bodyMedium)
+            if (state.errorCause != null) {
+                Text(
+                    text = errorCauseText(state.errorCause),
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.testTag("txtErrorCause"),
+                )
+            }
+            Button(
+                onClick = onDismiss,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .testTag("btnDismissDialog"),
+            ) { Text(stringResource(R.string.dialog_close)) }
+        }
+    }
+}
+
+/** Small visible "Simulation" mark inside the dialog header. */
+@Composable
+private fun SimulationMark() {
+    Surface(
+        color = MaterialTheme.colorScheme.tertiaryContainer,
+        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+        shape = MaterialTheme.shapes.small,
+    ) {
+        Text(
+            stringResource(R.string.status_sim_prefix),
+            style = MaterialTheme.typography.labelMedium,
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+        )
+    }
+}

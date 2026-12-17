@@ -1,3 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Klangraum Süd</string>
+
+    <!-- Navigation and common answers -->
+    <string name="nav_diagnostics">Diagnose</string>
+    <string name="nav_back">Zurück</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="yes">ja</string>
+    <string name="no">nein</string>
+    <string name="unknown">unbekannt</string>
+
+    <!-- Device and connection status (text always carries the status, never colour alone) -->
+    <string name="device_label">Gerät: %1$s</string>
+    <string name="device_none">Kein Gerät ausgewählt</string>
+    <string name="status_sim_prefix">Simulation</string>
+    <string name="status_no_device">Kein Gerät ausgewählt</string>
+    <string name="status_needs_permission">Berechtigung fehlt</string>
+    <string name="status_connecting">Verbindung wird aufgebaut …</string>
+    <string name="status_connected">Verbunden</string>
+    <string name="status_disconnected">Nicht verbunden</string>
+    <string name="status_offline">Bluetooth ist ausgeschaltet</string>
+    <string name="status_unsupported">Gerät wird nicht unterstützt</string>
+    <string name="status_error">Verbindungsfehler</string>
+
+    <!-- Requested vs confirmed level -->
+    <string name="confirm_restore_open">Aus · Rückkehr offen</string>
+    <string name="confirm_pending_off">Aus wird ausgeführt …</string>
+    <string name="confirm_pending_level">Stufe %1$d wird gesetzt …</string>
+    <string name="confirm_unknown_off">Aus angefordert · Gerätestatus unbekannt</string>
+    <string name="confirm_unknown_level">Stufe %1$d angefordert · Gerätestatus unbekannt</string>
+    <string name="confirm_confirmed_off">Aus · Musik wie zuvor</string>
+    <string name="confirm_confirmed_level">Stufe %1$d bestätigt</string>
+    <string name="confirm_mismatch_off">Aus angefordert · Gerät zeigt Stufe %1$d</string>
+    <string name="confirm_mismatch_level">Stufe %1$d angefordert · Gerät zeigt Stufe %2$d</string>
+
+    <!-- Level controls -->
+    <string name="level_card_title">Umgebung</string>
+    <string name="level_off">Aus</string>
+    <string name="level_off_caption">Musik wie zuvor</string>
+    <string name="level_of">von 10</string>
+    <string name="level_state_description">Stufe %1$d von 10</string>
+    <string name="level_off_state_description">Aus · Musik wie zuvor</string>
+    <string name="level_slider_description">Umgebungsstufe</string>
+    <string name="level_scale_min">wenig</string>
+    <string name="level_scale_max">viel</string>
+    <string name="level_minus">Stufe senken</string>
+    <string name="level_plus">Stufe erhöhen</string>
+    <string name="level_minus_off">Ausschalten</string>
+    <string name="level_minus_to">Stufe senken auf %1$d</string>
+    <string name="level_plus_to">Stufe erhöhen auf %1$d</string>
+
+    <!-- Open restore -->
+    <string name="restore_open_title">Aus · Rückkehr offen</string>
+    <string name="restore_open_text">Die Rückkehr zum vorherigen Musikzustand ist nicht abgeschlossen. Tippe auf „Erneut versuchen“.</string>
+    <string name="restore_retry">Erneut versuchen</string>
+
+    <!-- Connect screen -->
+    <string name="connect_title">Verbindung</string>
+    <string name="connect_intro">Verbinde deine Bose QuietComfort Ultra Earbuds (2. Generation). Die App steuert, wie viel Umgebung du hörst – Stufe 1 bis 10. Deine Medienlautstärke bleibt unverändert.</string>
+    <string name="connect_button">Meine Bose verbinden</string>
+    <string name="connect_button_reconnect">Erneut verbinden</string>
+    <string name="connect_button_other_device">Anderes Gerät verbinden</string>
+    <string name="connect_check">Verbindung prüfen</string>
+    <string name="connect_permission_text">Die Berechtigung „Geräte in der Nähe verbinden“ fehlt. Ohne sie darf die App nicht mit deinen Earbuds sprechen.</string>
+    <string name="connect_permission_retry">Berechtigung erneut anfordern</string>
+    <string name="connect_offline_text">Bluetooth ist auf diesem Telefon ausgeschaltet. Schalte Bluetooth ein und tippe dann auf „Meine Bose verbinden“.</string>
+    <string name="connect_unsupported_text">Dieses Gerät ist nicht das unterstützte Modell (Bose QuietComfort Ultra Earbuds, 2. Generation) oder seine Identität konnte nicht bestätigt werden. Die App nimmt an diesem Gerät keine Einstellungen vor. Verbinde ein anderes Gerät.</string>
+    <string name="connect_connected_text">Verbunden. Die Steuerung öffnet sich automatisch.</string>
+    <string name="error_cause">Fehlerursache: %1$s</string>
+    <string name="error_cause_none">Keine Fehlerursache aufgezeichnet.</string>
+
+    <!-- EQ (presets, Geräte-EQ honesty, consent, custom draft) -->
+    <string name="eq_title_known">EQ-Vorlagen</string>
+    <string name="eq_title_device">Geräte-EQ</string>
+    <string name="eq_hint_unknown">Geräte-EQ: Es ist nicht belegt, dass diese Einstellung die Umgebungswiedergabe ändert. Sie kann deine Musikwiedergabe ändern.</string>
+    <string name="eq_unsupported_text">Dieses Gerät unterstützt keine EQ-Steuerung über die App.</string>
+    <string name="eq_preset_neutral_name">Neutral</string>
+    <string name="eq_preset_neutral_bands">0 / 0 / 0</string>
+    <string name="eq_preset_neutral_purpose">Standard – nichts verändert</string>
+    <string name="eq_preset_sprache_name">Sprache</string>
+    <string name="eq_preset_sprache_bands">−2 / +2 / +1</string>
+    <string name="eq_preset_sprache_purpose">Stimmen klarer, weniger Bass – gut für Gespräche</string>
+    <string name="eq_preset_droehnen_name">Weniger Dröhnen</string>
+    <string name="eq_preset_droehnen_bands">−3 / 0 / 0</string>
+    <string name="eq_preset_droehnen_purpose">Dämpft tiefe Töne</string>
+    <string name="eq_preset_hoehen_name">Sanfte Höhen</string>
+    <string name="eq_preset_hoehen_bands">0 / 0 / −2</string>
+    <string name="eq_preset_hoehen_purpose">Nimmt scharfe Höhen und Zischen zurück</string>
+    <string name="eq_bands_order">Bass / Mitten / Höhen</string>
+    <string name="eq_custom_button">Eigener EQ (Entwurf)</string>
+    <string name="eq_custom_note">Der Entwurf wird gespeichert und nicht automatisch aktiviert.</string>
+    <string name="eq_custom_reset">Entwurf zurücksetzen</string>
+    <string name="eq_band_bass">Bass</string>
+    <string name="eq_band_mid">Mitten</string>
+    <string name="eq_band_treble">Höhen</string>
+    <string name="eq_band_description">%1$s (Entwurf)</string>
+    <string name="eq_consent_title">Geräte-EQ erlauben?</string>
+    <string name="eq_consent_text">Die App darf die EQ-Einstellungen (Bass, Mitten, Höhen) deiner Earbuds ändern – nur dann, wenn du eine Vorlage oder einen eigenen EQ bewusst auswählst.</string>
+    <string name="eq_consent_hint_unknown">Hinweis: Es ist nicht belegt, dass der Geräte-EQ die Umgebungswiedergabe beeinflusst. Er kann deine Musikwiedergabe ändern.</string>
+    <string name="eq_consent_confirm">Verstanden und erlauben</string>
+
+    <!-- Info area and tile help -->
+    <string name="info_title">Informationen</string>
+    <string name="info_levels_text">Stufe 1 bis 10: wenig bis viel Umgebungsklang. „Aus“ beendet die App-Steuerung – deine Earbuds kehren zum vorherigen Musikzustand zurück.</string>
+    <string name="info_volume_text">Die Medienlautstärke wird von der App nie verändert.</string>
+    <string name="tile_help_button">Kacheln für die Schnelleinstellungen</string>
+    <string name="tile_help_intro">Füge beide Kacheln hinzu: „Umgebung S“ öffnet das Bedienfeld, „0/10 · Aus S“ schaltet mit einem Tipp aus.</string>
+    <string name="tile_help_steps">So geht es: Schnelleinstellungen öffnen → Bleistift bzw. „Bearbeiten“ tippen → die Kacheln „Umgebung S“ und „0/10 · Aus S“ in den aktiven Bereich ziehen → fertig.</string>
+    <string name="tile_ambient_name">Umgebung S</string>
+
+    <!-- Simulation and diagnostics -->
+    <string name="sim_banner">Simulation – keine Verbindung zu echten Geräten</string>
+    <string name="diag_title">Diagnose</string>
+    <string name="diag_state_title">Zustand</string>
+    <string name="diag_connection">Verbindung: %1$s</string>
+    <string name="diag_device">Gerät: %1$s</string>
+    <string name="diag_simulator">Simulation: %1$s</string>
+    <string name="diag_level">Stufe – gewünscht: %1$s · bestätigt: %2$s · ausstehend: %3$s</string>
+    <string name="diag_profile">Profil: %1$s</string>
+    <string name="diag_restore_open">Rückkehr offen: %1$s</string>
+    <string name="diag_eq_consent">EQ-Einwilligung: %1$s</string>
+    <string name="diag_caps">Funktionen – Umgebung: %1$s · EQ: %2$s · Wirkung des Geräte-EQ auf die Umgebung belegt: %3$s</string>
+    <string name="diag_sim_title">Simulation</string>
+    <string name="diag_sim_text">Die Simulation ersetzt das echte Gerät durch eine nachgebildete Steuerung. Sie wird nur hier und nur bewusst eingeschaltet – nie automatisch. Am echten Gerät wird dabei nichts verändert.</string>
+    <string name="diag_sim_toggle">Nur hier einschaltbar – nie automatisch</string>
+    <string name="diag_faults_title">Fehlerfälle (nur Simulation)</string>
+    <string name="diag_faults_text">Jeder Fall lässt sich gezielt auslösen, um das Verhalten der App zu prüfen.</string>
+    <string name="diag_faults_unavailable">Fehlerfälle sind nur bei eingeschalteter Simulation verfügbar.</string>
+    <string name="sim_fault_wrong_model">Falsches Modell</string>
+    <string name="sim_fault_no_eq">Kein EQ</string>
+    <string name="sim_fault_disconnect">Verbindung trennen</string>
+    <string name="sim_fault_reconnect">Erneut verbinden</string>
+    <string name="sim_fault_persistent_settings">Einstellungen bleiben erhalten</string>
+    <string name="sim_fault_delayed_response">Verzögerte Antwort</string>
+    <string name="sim_fault_external_change">Änderung von außen</string>
+    <string name="sim_fault_failed_restore">Rückkehr schlägt fehl</string>
+    <string name="diag_export">Diagnose exportieren</string>
+    <string name="diag_export_done">Diagnose exportiert: %1$s</string>
+    <string name="diag_export_failed">Export fehlgeschlagen – keine Datei erstellt.</string>
+
+    <!-- Tile dialog -->
+    <string name="dialog_close">Schließen</string>
+    <string name="dialog_not_connected">Keine Verbindung zum Gerät. Öffne die App, um die Verbindung herzustellen.</string>
+
+    <!-- App shell not wired -->
+    <string name="missing_host_text">Interner Fehler: Die Oberfläche ist nicht mit der Gerätesteuerung verbunden. Bitte die App neu installieren.</string>
 </resources>
