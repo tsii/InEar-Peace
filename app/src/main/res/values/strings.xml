@@ -103,6 +103,7 @@
     <string name="eq_consent_text">Die App darf die EQ-Einstellungen (Bass, Mitten, Höhen) deiner Earbuds ändern – nur dann, wenn du eine Vorlage oder einen eigenen EQ bewusst auswählst.</string>
     <string name="eq_consent_hint_unknown">Hinweis: Es ist nicht belegt, dass der Geräte-EQ die Umgebungswiedergabe beeinflusst. Er kann deine Musikwiedergabe ändern.</string>
     <string name="eq_consent_confirm">Verstanden und erlauben</string>
+    <string name="eq_consent_required_hint">Geräte-EQ erfordert vorherige Zustimmung in der App. Öffne die App und erlaube den Geräte-EQ dort.</string>
 
     <!-- Info area and tile help -->
     <string name="info_title">Informationen</string>

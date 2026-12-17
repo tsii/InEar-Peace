@@ -14,6 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Waves
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -24,16 +25,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import de.klangraum.sued.R
 import de.klangraum.sued.app.AppUiState
 import de.klangraum.sued.app.ConnectionState
 import de.klangraum.sued.app.KlangraumActions
+import de.klangraum.sued.core.EqProfile
 import de.klangraum.sued.ui.components.DeviceLabel
-import de.klangraum.sued.ui.components.EqConsentDialog
+import de.klangraum.sued.ui.components.HintRow
 import de.klangraum.sued.ui.components.LevelControls
 import de.klangraum.sued.ui.components.PRESETS
-import de.klangraum.sued.ui.components.PresetChip
 import de.klangraum.sued.ui.components.RestoreOpenBanner
 import de.klangraum.sued.ui.components.StatusLine
 import de.klangraum.sued.ui.components.applyPresetViaContract
@@ -42,10 +47,14 @@ import de.klangraum.sued.ui.components.connectionStatusLevel
 import de.klangraum.sued.ui.components.connectionStatusText
 import de.klangraum.sued.ui.components.errorCauseText
 import de.klangraum.sued.ui.components.offButtonEnabled
-import de.klangraum.sued.ui.components.rememberEqConsentGate
+import de.klangraum.sued.ui.components.presetTexts
 
 /**
  * Shared compact content of the "Umgebung S" tile dialog: level, slider, ±, presets, off.
+ *
+ * EQ actions are gated on in-app consent: without it the preset chips are disabled and an honest
+ * hint is shown. This dialog never requests consent itself (it would be a dialog opened from the
+ * tile window), and level, ± and off stay fully usable.
  *
  * Opening the dialog changes nothing: the component calls no action on composition, so the
  * app-controlled profile is kept exactly as it was (PANEL is not OPEN; the caller never calls
@@ -60,9 +69,6 @@ fun AmbientDialogContent(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val gate = rememberEqConsentGate(actions)
-    EqConsentDialog(gate = gate, eqAffectsAmbientKnown = state.capabilities.eqAffectsAmbientKnown)
-
     Column(
         modifier
             .fillMaxWidth()
@@ -108,13 +114,20 @@ fun AmbientDialogContent(
                     ),
                     style = MaterialTheme.typography.titleSmall,
                 )
+                if (!state.eqConsentGranted) {
+                    HintRow(
+                        text = stringResource(R.string.eq_consent_required_hint),
+                        modifier = Modifier.testTag("txtEqConsentHint"),
+                    )
+                }
                 for (pair in PRESETS.chunked(2)) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         for (preset in pair) {
-                            PresetChip(
+                            DialogPresetChip(
                                 profile = preset,
                                 selected = state.preselectedProfile == preset,
-                                onClick = { gate.run(state.eqConsentGranted) { actions.applyPresetViaContract(preset) } },
+                                enabled = state.eqConsentGranted,
+                                onClick = { actions.applyPresetViaContract(preset) },
                                 modifier = Modifier.weight(1f),
                             )
                         }
@@ -156,6 +169,42 @@ fun AmbientDialogContent(
             ) { Text(stringResource(R.string.dialog_close)) }
         }
     }
+}
+
+/**
+ * Preset chip of the tile dialog (mirrors `ui.components.PresetChip`). Without in-app EQ consent it is
+ * disabled and its content description says why; tag and selection semantics are kept. Consent is never
+ * requested from here: device-EQ use requires consent given in the app, and a dialog opened from the
+ * tile window crashed with `WindowManager.BadTokenException` (external run rerun-v8, 05:02:43).
+ */
+@Composable
+private fun DialogPresetChip(
+    profile: EqProfile,
+    selected: Boolean,
+    enabled: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val texts = presetTexts(profile)
+    val reason = stringResource(R.string.eq_consent_required_hint)
+    FilterChip(
+        selected = selected,
+        onClick = onClick,
+        enabled = enabled,
+        label = {
+            Text(
+                texts.name,
+                style = MaterialTheme.typography.labelMedium,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+            )
+        },
+        modifier = modifier
+            .heightIn(min = 48.dp)
+            .then(if (enabled) Modifier else Modifier.semantics { contentDescription = reason })
+            .testTag(texts.tag),
+    )
 }
 
 /** Small visible "Simulation" mark inside the dialog header. */
