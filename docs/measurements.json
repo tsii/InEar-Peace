@@ -6,8 +6,8 @@
   "first_apk_utc": "2026-12-16T22:15:00Z",
   "core_acceptance_utc": "2026-12-16T22:36:00Z",
   "first_full_acceptance_utc": "2026-12-17T08:40:00Z",
-  "delivery_utc": null,
-  "end_utc": "2026-12-17T09:02:15Z",
+  "delivery_utc": "2026-12-17T09:13:39Z",
+  "end_utc": "2026-12-17T09:14:29Z",
   "elapsed_wall_s_at_delivery": 39300,
   "elapsed_wall_hhmmss_at_delivery": null,
   "budget_share_used_percent": 78,
@@ -58,9 +58,9 @@
       "utc": "2026-12-17T08:40:00Z"
     }
   ],
-  "delivery_status": "NOT completed - STARTTLS certificate unverifiable (deputy ruling option A); no email sent; APK+EML preserved locally (DELIVERY-STATUS.md)",
-  "elapsed_wall_s": 39553,
-  "final_elapsed_wall_hhmmss": "10:59:13",
-  "final_wall_minutes": 659,
-  "final_budget_share_used_percent": 78.5
+  "delivery_status": "DELIVERED - SMTP acceptance confirmed by mail.ii.de (250 2.0.0 Ok: queued as A5959838822); plaintext fallback per client instruction after failed STARTTLS certificate verification (downgrade logged)",
+  "elapsed_wall_s": 40287,
+  "final_elapsed_wall_hhmmss": "11:11:27",
+  "final_wall_minutes": 671,
+  "final_budget_share_used_percent": 79.9
 }

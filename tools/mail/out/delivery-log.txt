@@ -16,3 +16,18 @@
 2026-12-17T08:42:13Z EHLO pi-playground: 250
 2026-12-17T08:42:13Z connection attempt failed (mail.ii.de): SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:992)
 2026-12-17T08:42:13Z FATAL after 3 attempts: SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:992). APK + prepared EML + this log remain saved locally as the honest record.
+2026-12-17T09:12:56Z === Klangraum Süd APK delivery attempt (client-authorized sender) ===
+2026-12-17T09:12:56Z APK: Klangraum-Sued.apk size=41980953 sha256=0e35255b3be961d290ec3f59c80ab3212ed0a5c781ff79f72b542eeb255a8f8d
+2026-12-17T09:12:56Z sender=lab@ii.de ehlo=pi-playground
+2026-12-17T09:12:56Z NOTE: APK_ALLOW_PLAINTEXT_FALLBACK=1 (client instruction 2026-12-17): if strict STARTTLS verification fails, complete over plaintext port 25 with the downgrade logged.
+2026-12-17T09:12:56Z MX for ii.de: [(10, 'mail.ii.de')]
+2026-12-17T09:12:58Z prepared EML saved: tools/mail/out/klangraum-sued.eml
+2026-12-17T09:12:58Z attempt 1: connecting mail.ii.de:25 (prio 10)
+2026-12-17T09:12:58Z EHLO pi-playground: 250 (host mail.ii.de)
+2026-12-17T09:12:58Z STARTTLS verification failed (SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:992)); client-authorized plaintext fallback engaged — the full transaction restarts over plaintext (downgrade logged)
+2026-12-17T09:12:58Z EHLO pi-playground: 250 (host mail.ii.de)
+2026-12-17T09:12:58Z plaintext fallback transaction (STARTTLS skipped, authorized)
+2026-12-17T09:12:58Z MAIL FROM:<lab@ii.de> accepted
+2026-12-17T09:12:58Z RCPT TO:<ts@ii.de> accepted
+2026-12-17T09:13:39Z DATA result: 250 2.0.0 Ok: queued as A5959838822
+2026-12-17T09:13:39Z SMTP ACCEPTANCE CONFIRMED (post-DATA). No further delivery attempt will be made.
