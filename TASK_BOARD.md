@@ -6,8 +6,8 @@
 | # | Milestone | Target (UTC) | Owner / route | Status |
 |---|---|---|---|---|
 | M1 | Environment ready + first installable APK (skeleton) | 23:33 | Orchestrator (mechanical) | **done 22:15 (00:12)** |
-| M2 | Research: RECHERCHE.md answered (a–d), sources dated, licenses | 23:30 | 4 research seats | r01+r02 done+committed; r03 round 3 + r04 running |
-| M3 | Core state machine + K01–K12 trace harness, SHA match | 12-17 01:00 | implement seat (core) | **done 22:36 (00:33), commit 6d13a68; review #3 (v4-pro) running** |
+| M2 | Research: RECHERCHE.md answered (a–d), sources dated, licenses | 23:30 | 4 research seats | **done 00:55 (02:52), commit 5fc57bc; r01–r04 + RECHERCHE.md consolidated** |
+| M3 | Core state machine + K01–K12 trace harness, SHA match | 12-17 01:00 | implement seat (core) | done 22:36; **P0+P2s fixed 00:45, 12/12 tests + oracle byte-exact; re-review running** |
 | M4 | BMAP codec + BLE adapter + L01–L12 JVM tests | 12-17 02:30 | WS4 (Ergo) | **dispatched 23:50; transport/ files landing** |
 | M5 | UI (Compose), both TileServices, simulator, diagnostics | 12-17 05:30 | WS5a (GLM5.4) + WS5b + WS5c | running deep; ui/, tiles/, sim/, diag/ files landing |
 | M6 | U01–U24 instrumented tests | 12-17 07:00 | implement seat (tests) | pending M5 |
