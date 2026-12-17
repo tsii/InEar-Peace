@@ -736,3 +736,24 @@
 2026-12-17T07:47:12Z 
 2026-12-17T07:47:23Z FIX-V8 evidence final: fix-v8-10..14 (build f8d2c47e); superseded intermediate shots of builds 4f91edb/73eb6bb removed
 2026-12-17T07:51:55Z FIX-V8 connectedDebugAndroidTest on emulator-5570: Tests 24/24 completed. (0 skipped) (0 failed), BUILD SUCCESSFUL 4m10s
+2026-12-17T08:03:04Z FIX-V8b scale-label auto-size (LevelControls.kt), installed 83d29f6a437f5059
+2026-12-17T08:04:45Z uiautomator fix-v8-15-state-check.xml
+2026-12-17T08:06:17Z FIX-V8b method: wm density 540 (320dp), font_scale 1.5, night yes; tiles re-added via cmd statusbar add-tile
+2026-12-17T08:06:17Z density 540
+2026-12-17T08:06:19Z font_scale 1.5
+2026-12-17T08:06:21Z night yes
+2026-12-17T08:06:33Z uiautomator fix-v8-15-qs.xml
+2026-12-17T08:06:33Z tap fix-v8-15-qs desc:Umgebung S 0 @ 789 816
+2026-12-17T08:06:38Z screenshot fix-v8-15-dialog-dark-narrow-largefont.png
+2026-12-17T08:06:40Z uiautomator fix-v8-15-dialog-dark.xml
+2026-12-17T08:06:40Z swipe 540 1650 -> 540 600
+2026-12-17T08:06:43Z screenshot fix-v8-15-dialog-dark-narrow-largefont-scrolled.png
+2026-12-17T08:06:45Z uiautomator fix-v8-15-dialog-dark-scrolled.xml
+2026-12-17T08:06:47Z FIX-V8b cleanup restore display
+2026-12-17T08:06:48Z density 420
+2026-12-17T08:06:50Z font_scale 1.0
+2026-12-17T08:06:52Z night no
+2026-12-17T08:06:59Z screenshot fix-v8-15-main-light-normal.png
+2026-12-17T08:06:59Z font_scale 1.5
+2026-12-17T08:07:04Z screenshot fix-v8-15-main-light-largefont.png
+2026-12-17T08:07:05Z font_scale 1.0

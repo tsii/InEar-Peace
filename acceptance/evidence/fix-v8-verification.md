@@ -1,8 +1,9 @@
 # Tile-dialog visual fix (fix-v8) — implemented and re-shot on emulator-5570
 
 Date: 2026-12-17 (UTC). Seat: implement subagent (visual seat, image-seeing; every PNG below was
-opened and its pixels displayed to this instance). Build under test: `app-debug.apk`
-sha256 `f8d2c47ef442e298…afc734d` (source = this commit). Method identical to rerun V8:
+opened and its pixels displayed to this instance). Builds under test: `app-debug.apk` sha256
+`f8d2c47ef442e298…afc734d` (fix-v8-10..14) and, for the approved scale-label follow-up,
+`83d29f6a437f5059…9aab4da` (fix-v8-15). Method identical to rerun V8:
 `wm density 540` (320dp), `font_scale 1.5`, `cmd uimode night yes`; dialog opened from the real
 QS tile ("Umgebung S" added with `cmd statusbar add-tile` after the previous test run had
 uninstalled the app); state: Simulation · Verbunden · Stufe 7 bestätigt, EQ consent granted.
@@ -43,9 +44,23 @@ Display restored afterwards (density 420, font 1.0, night no).
 | 2 night palette | `v8-…-dark.png` (light surface, dark accents) | `fix-v8-10-…png`, `fix-v8-12-dialog-dark-normal.png`: dark surface, dark accents, no light edge (corner crops inspected at 6×; straight edges transition scrim (11,11,13) → surface (14,21,20) with no intermediate pixel) |
 | 3 contrast | status line, "von 10", scale, "Neutral" faint | `fix-v8-10/11/12`: white / light-grey text on #0E1514; light theme unchanged (`fix-v8-13`, `fix-v8-14`) |
 | 4a scroll / clipping | first chip row cut at the dialog bottom | `fix-v8-11-dialog-dark-narrow-largefont-scrolled.png` + `.xml`: after one swipe all four chips ("Neutral", "Sprache", "Weniger Dröhnen", "Sanfte Höhen") and the disclaimer are visible; no chip ellipsis. The window height cap is SystemUI's (unchanged); the content scrolls from the top (U22 asserts reachability of every interactive tag). |
-| 4b "A…" scale label | `A… 1 2 … 10` | **Still present** (`fix-v8-10`, `fix-v8-14`): lives in `ui/components/LevelControls.kt`, outside the files this task may change. Proposed follow-up: `TextAutoSize.StepBased(minFontSize = 7.sp, maxFontSize = 11.sp)` on the tick labels of `ScaleLabels`. |
+| 4b "A…" scale label | `A… 1 2 … 10` | **Fixed** in the approved follow-up (see below): `fix-v8-15-dialog-dark-narrow-largefont.png` shows `Aus 1 2 … 10`; the label is auto-sized to its cell (glyph 74×30 px inside the 78 px cell), numerals/"wenig"/"viel" unchanged. Main screen unaffected: `fix-v8-15-main-light-normal.png`, `fix-v8-15-main-light-largefont.png` (nominal size kept, layout unchanged). |
 
 Bonus: `fix-v8-14-dialog-light-narrow-largefont.png` (light theme at 320dp/1.5).
+
+## Approved follow-up: slider scale label (scope extension to `ui/components/LevelControls.kt`)
+
+`ScaleLabels`: the 11 tick labels are `BasicText` with `TextAutoSize.StepBased(7.sp, 11.sp)`
+(`maxFontSize` = the `labelSmall` size), same style/colour/alignment/`maxLines = 1` as before.
+Where the label fits at 11 sp nothing changes (main screen at any font scale); where it does not
+fit (tile dialog at 320dp / font scale 1.5) it shrinks instead of ellipsizing to "A…".
+Re-shot in the V8 condition (`wm density 540`, `font_scale 1.5`, night yes, real QS tile, Stufe 7,
+"Sprache" selected): `fix-v8-15-dialog-dark-narrow-largefont.png` (title one line, dark surface,
+straight edges scrim (11,11,13) → surface (14,21,20) with no intermediate pixel, no bright pixel
+in the top-corner bands) and `fix-v8-15-dialog-dark-narrow-largefont-scrolled.png` (all four preset
+chips and the disclaimer reachable). `:app:compileDebugKotlin` + `assembleDebug` green; the
+instrumented suite was not re-run for this step (text semantics unchanged; it would also uninstall
+the app again).
 
 sha256: see `acceptance/evidence/fix-v8-sha256.txt`.
 

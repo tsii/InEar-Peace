@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.PowerSettingsNew
@@ -37,6 +39,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import de.klangraum.sued.R
 import kotlin.math.roundToInt
 
@@ -142,19 +145,29 @@ private fun LevelSlider(
     )
 }
 
-/** 11 tick labels ("Aus", 1 … 10) plus the "wenig … viel" reading aid. */
+/**
+ * 11 tick labels ("Aus", 1 … 10) plus the "wenig … viel" reading aid. A tick label shrinks within
+ * [SCALE_LABEL_MIN_FONT_SIZE]..11 sp instead of ellipsizing: the 11 equal cells of the narrow tile
+ * dialog cannot hold "Aus" at the nominal size once the system font scale is large.
+ */
 @Composable
 private fun ScaleLabels() {
     val off = stringResource(R.string.level_off)
+    val tickStyle = MaterialTheme.typography.labelSmall.copy(
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+    )
     Row(Modifier.fillMaxWidth()) {
         for (position in 0..10) {
-            Text(
+            BasicText(
                 text = if (position == 0) off else position.toString(),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = tickStyle,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                textAlign = TextAlign.Center,
+                autoSize = TextAutoSize.StepBased(
+                    minFontSize = SCALE_LABEL_MIN_FONT_SIZE,
+                    maxFontSize = tickStyle.fontSize,
+                ),
                 modifier = Modifier.weight(1f),
             )
         }
@@ -235,3 +248,6 @@ private fun MinusPlusRow(level: Int, onLevel: (Int) -> Unit, compact: Boolean) {
         }
     }
 }
+
+/** Lower bound of the auto-sized slider tick labels (in sp, so it follows the system font scale). */
+private val SCALE_LABEL_MIN_FONT_SIZE = 7.sp

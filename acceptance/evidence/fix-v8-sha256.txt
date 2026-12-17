@@ -3,6 +3,10 @@ d2bc27bf8879f236bc58d174dd16ce2e69abba77e40a8bbb2a127e338d5cb206  fix-v8-11-dial
 fa7171db7bfee754f394e8fa72c71fe08e77befff46b426875473a3b65db1f83  fix-v8-12-dialog-dark-normal.png
 9cc0cfcbfef52b7f11be1f08f9de2876abb4b80892f0b9dab89fca91244522d1  fix-v8-13-dialog-light-normal.png
 ef967511efb691435749f41bf9876e939fda791cc025c5e21624eabc398bc918  fix-v8-14-dialog-light-narrow-largefont.png
+b86ebfd79002c98180ef3959ee501e4e97a0c509f1d1dd2e5f7fbb3511ffd8de  fix-v8-15-dialog-dark-narrow-largefont-scrolled.png
+389b7ba80668ba7a50bed45b6da59b6840979381f3726a2bad4374bd887574da  fix-v8-15-dialog-dark-narrow-largefont.png
+cbde9598f5178dacb85b39f4d4db41cc17b4e804cf78d830aae8a74dfbbc8408  fix-v8-15-main-light-largefont.png
+b57e1635e3e8a8b9811fa8bd708144e8360fc75dff918fb288184dcea7b936d4  fix-v8-15-main-light-normal.png
 0a1863717eb4c8cca4c87a81c8c5cb8cff4eb011ea39922d68dd4c2bbcda8059  fix-v8-10-dialog-dark.xml
 cc21f42eaeb41e2752de9d47818f8598529132eb6f9c49924fa8679176d7447f  fix-v8-10-qs.xml
 98cd9de552c62ca24602be8d512b4a22f57bee9fd97957155978120d6ef87d07  fix-v8-11-dialog-dark-scrolled.xml
@@ -12,5 +16,8 @@ f6bc476a3685913b98b94d8268082ff96eae91744092904e47c965e3656a6582  fix-v8-13-dial
 f6e4916dda8ed17ac69cc346c3b371f6245fc4d1db55156054aecc0a0ef559df  fix-v8-13-dialog-light-normal.xml
 41cded2914ebe68e3ecdbee2b46f7fef3d109d70a2e7eda30f0f8809cf0ee699  fix-v8-14-dialog-light-narrow-largefont-qs.xml
 0a1863717eb4c8cca4c87a81c8c5cb8cff4eb011ea39922d68dd4c2bbcda8059  fix-v8-14-dialog-light-narrow-largefont.xml
+94aa4de866801f0ddccbf780a4387538d5d8365ed306d713023f3ab3078a87b1  fix-v8-15-dialog-dark-scrolled.xml
+1dd2de7354dc0329a653b04706f3a945d36525ce51d6a2c96b89c737343bf24b  fix-v8-15-dialog-dark.xml
+0fd66239efb8e6ab7178a97162a572b6301958abd40545d01f2b1bdb02130e86  fix-v8-15-qs.xml
 bc5770543cf3289a7fc9447731afb193c8f5392e5f4d603f2ec61441cec2d54f  fix-v8-connected-android-test-results.xml
-8c3f71b1f2e46e33a1d887cf3f455363f3246bd6fdd1bef55ccd0b4bdd2444e9  fix-v8-verification.md
+a380c4599e0cea0b7b2b8453b090a7f2306644661094b916af4148aaf7470874  fix-v8-verification.md
