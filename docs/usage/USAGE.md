@@ -12,10 +12,12 @@
 |---|---|---|---|---|---|---|---|---|
 | Orchestrator (this conversation) | (platform-assigned; not reported) | n. v. | n. v. | n. v. | n. v. | n. v. | n. v. | n. v. |
 | WS3 core implementer | my/work-sipgate-coding-pro (thinking: high) | n. v. | 60.3 k | n. v. | n. v. | n. v. | 69.5 k | 129.8 k |
-| Research R1 (BLE protocol) | (runtime default) | n. v. | pending | n. v. | n. v. | n. v. | pending | — |
-| Research R2 (BMAP commands) | (runtime default) | n. v. | pending | n. v. | n. v. | n. v. | pending | — |
-| Research R3 (Android platform) | (runtime default) | n. v. | pending | n. v. | n. v. | n. v. | pending | — |
-| Research R4 (product/aware) | (runtime default) | n. v. | pending | n. v. | n. v. | n. v. | pending | — |
+| Research R1 (BLE protocol; rounds 1+2) | my/work-sipgate-coding-pro (thinking: high) | n. v. | 108.1 k (42.3 + 65.8) | n. v. | n. v. | n. v. | 75.8 k (30.5 + 45.3) | 183.9 k |
+| Research R2 (BMAP commands) | my/work-sipgate-coding-pro (thinking: high) | n. v. | 115.4 k | n. v. | n. v. | n. v. | 33.4 k | 148.8 k |
+| Research R3 (Android platform; round 2 so far) | my/work-sipgate-coding-pro (thinking: high) | n. v. | 66.0 k | n. v. | n. v. | n. v. | 23.7 k | 89.7 k (partial sum) |
+| Research R4 (product/aware; round 2 running) | (runtime default) | n. v. | pending | n. v. | n. v. | n. v. | pending | — |
+| Review seat attempt 1 (conv-78b) | my/work-deepseek-ai-deepseek-v4.1-flash-1214-nautilus | n. v. | n. v. (no output produced — failed spawn) | n. v. | n. v. | n. v. | n. v. | n. v. |
+| Review seat attempt 2 (conv-ffa) | my/work-deepseek-ai-deepseek-v4.1-flash-1214-nautilus | n. v. | n. v. (no output produced — failed spawn) | n. v. | n. v. | n. v. | n. v. | n. v. |
 | WS5a UI (visual seat) | my/China-GLM5.4 | n. v. | pending | n. v. | n. v. | n. v. | pending | — |
 | WS5b app shell | sipgate/Amazon-FMR/Ergo | n. v. | pending | n. v. | n. v. | n. v. | pending | — |
 | WS5c simulator + diagnostics | sipgate/Amazon-FMR/Ergo | n. v. | pending | n. v. | n. v. | n. v. | pending | — |
@@ -25,14 +27,15 @@
 
 | Provider and model | Calls | Input total | of which cached | Input new | Cache write | Decode / output | Total |
 |---|---|---|---|---|---|---|---|
-| my/work-sipgate-coding-pro (WS3) | n. v. | 60.3 k | n. v. | n. v. | n. v. | 69.5 k | 129.8 k |
-| (further models: pending result reports) | | | | | | | |
+| my/work-sipgate-coding-pro (WS3, R1–R3) | n. v. | 349.8 k (partial sum) | n. v. | n. v. | n. v. | 202.4 k (partial sum) | 552.2 k (partial sum) |
+| my/work-deepseek-ai-deepseek-v4.1-flash-1214-nautilus (2 failed review spawns) | n. v. | n. v. | n. v. | n. v. | n. v. | n. v. | n. v. |
+| my/China-Deepseek-v4-pro (review attempt 3, running) | n. v. | pending | n. v. | n. v. | n. v. | pending | — |
 
 ## 3. Grand total
 
 | Group | Calls | Input total | of which cached | Input new | Cache write | Decode / output | Total |
 |---|---|---|---|---|---|---|---|
-| All project agents (reported so far) | n. v. | 60.3 k (partial sum) | n. v. | n. v. | n. v. | 69.5 k (partial sum) | 129.8 k (partial sum) |
+| All project agents (reported so far) | n. v. | 349.8 k (partial sum) | n. v. | n. v. | n. v. | 202.4 k (partial sum) | 552.2 k (partial sum) |
 
 ## Notes
 
