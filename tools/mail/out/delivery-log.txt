@@ -1,0 +1,18 @@
+2026-12-17T08:40:11Z === Klangraum Süd APK delivery attempt ===
+2026-12-17T08:40:11Z APK: Klangraum-Sued.apk size=41980953 sha256=0e35255b3be961d290ec3f59c80ab3212ed0a5c781ff79f72b542eeb255a8f8d
+2026-12-17T08:40:11Z NOTE: APK_FROM not set in the environment; using the container's own identity as sender (no invented foreign address).
+2026-12-17T08:40:11Z sender=dev@pi-playground ehlo=pi-playground
+2026-12-17T08:40:11Z MX for ii.de: [(10, 'mail.ii.de')]
+2026-12-17T08:40:12Z prepared EML saved: tools/mail/out/klangraum-sued.eml
+2026-12-17T08:40:12Z attempt 1: connecting mail.ii.de:25 (prio 10)
+2026-12-17T08:40:13Z EHLO pi-playground: 250
+2026-12-17T08:40:13Z connection attempt failed (mail.ii.de): SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:992)
+2026-12-17T08:40:13Z temporary-looking failure; bounded retry in 60 s (attempt 2/3)
+2026-12-17T08:41:13Z attempt 2: connecting mail.ii.de:25 (prio 10)
+2026-12-17T08:41:13Z EHLO pi-playground: 250
+2026-12-17T08:41:13Z connection attempt failed (mail.ii.de): SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:992)
+2026-12-17T08:41:13Z temporary-looking failure; bounded retry in 60 s (attempt 3/3)
+2026-12-17T08:42:13Z attempt 3: connecting mail.ii.de:25 (prio 10)
+2026-12-17T08:42:13Z EHLO pi-playground: 250
+2026-12-17T08:42:13Z connection attempt failed (mail.ii.de): SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:992)
+2026-12-17T08:42:13Z FATAL after 3 attempts: SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:992). APK + prepared EML + this log remain saved locally as the honest record.

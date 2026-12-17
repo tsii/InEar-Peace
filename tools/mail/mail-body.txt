@@ -1,0 +1,30 @@
+Klangraum Süd — Android-APK
+
+App: Klangraum Süd (Launcher-Name)
+Application-ID: de.klangraum.sued
+Version: 1.0.0 (versionCode 1)
+Anhang: Klangraum-Sued.apk (application/vnd.android.package-archive), 41.980.953 Bytes
+SHA-256 des Anhangs: 0e35255b3be961d290ec3f59c80ab3212ed0a5c781ff79f72b542eeb255a8f8d
+
+Kurzer Teststand: Alle Abnahmegates grün — trace.txt 78/78 byte-genau (SHA e46e36b3… wie vorgegeben), 12/12 Live-Code-Tests am Testtransport unter dem Produktivcode, 24/24 instrumentierte UI-Tests, 6/6 externe Wege auf dem Emulator (API 35, entsperrt), 6/6 absichtliche Mutationen erkannt (7 erwartete Nachweise: U02; U08+U11; U13; U06; U04; U17), visuelle Prüfung V1–V8 durch eine kanarienverifiziert sehende Instanz, zusammengeführtes Manifest und Signatur geprüft (nur BLUETOOTH_CONNECT; kein INTERNET, kein RECORD_AUDIO; beide Kacheln mit BIND_QUICK_SETTINGS_TILE).
+
+Nur im Emulator geprüft, Hardwaretest offen.
+
+Weitere offene Punkte (Details im Projekt unter GERÄTETEST.md, RECHERCHE.md, ERROR-MATRIX.md, TEST-REPORT.md): (1) Hardware-Bestätigung der offenen Protocol-Items (Identität [0.3] = 0x4062 am Gerät, [1.7]-EQ-Schreibzugriff, LE-Push-Delivery, Idle-Timeout ~40 s, 133-Retry-Verhalten); (2) die Wirkung des Geräte-EQ auf den Umgebungston ist nicht belegt — das Steuerlement ist ehrlich als „Geräte-EQ“ gekennzeichnet und nur nach ausdrücklicher Zustimmung in der App aktiv; (3) zwei Review-Sitze auf DeepSeek v4.1 Flash Nautilus erbrachten in diesem Laufzeitsystem keine Ausgabe — das Kern-Review wurde auf DeepSeek v4 Pro durchgeführt (Autor ≠ Prüfer gewahrt, dokumentiert).
+
+Messstand unmittelbar vor Versand — Start 2026-12-16T22:03:02Z UTC, bisherige Wandzeit 10:47 h von 14 h (parallele Agenten nicht addiert). Token-Angaben sind Teilsummen der von der Laufzeit gemeldeten Sitzungswerte; Cached/Cache-Write/Aufrufzahlen werden vom Router nicht ausgewiesen (n. v., keine Schätzungen); die Orchestrator-Sitzung und reine Shell-/Build-Arbeit sind nicht ausgewiesen (n. v.).
+
+Je Modell (Input / Decode, Teilsummen):
+- sipgate/Amazon-FMR/Ergo: 2.848,6 k / 1.031,9 k (8 Sitze: App-Schale, Simulator, Live-Pfad, Integration, U-Tests, Reparaturen, externe Wege, Kachel-Dialog-Fix)
+- my/work-sipgate-coding-pro: 556,2 k / 256,6 k (Kern-Zustandsmaschine + 4 Recherchesitze + 1 blockierter Bild-Sitz)
+- my/China-GLM5.4: 515,4 k / 280,6 k (UI/Visual-Sitz, Consent-Fix, V8-Fix, visuelle Prüfung, Seh-Kanarien)
+- my/China-Deepseek-v4-pro: 29,9 k / 39,2 k (unabhängiges Kern-Review, 3 Runden)
+- openrouter/meta/muse-spark-1.3: 13,8 k / 2,1 k (unabhängige Designkritik V1/V3/V7)
+- my/work-deepseek-ai-deepseek-v4.1-flash-1214-nautilus: 2 fehlgeschlagene Spawns, keine messbaren Werte (n. v.)
+
+Je Agent (Input / Decode, k):
+WS3-Kern 161,0/93,0 · R1 108,1/75,8 · R2 115,4/33,4 · R3 103,3/35,0 · R4 49,4/17,2 · WS5a-UI 158,8/119,2 · WS5b 385,0/275,2 · WS5c 225,7/143,2 · WS4-Live-Pfad 305,6/184,7 · Integration 131,2/41,0 · U-Tests 479,1/155,8 · U-Reparatur 395,3/50,0 · E-Wege 707,6/119,5 · Kachel-Dialog-Fix 219,1/62,5 · Consent-Fix 42,7/21,0 · V8-Fix 238,4/120,1 · visuelle Prüfung (blockiert) 19,0/2,2 · visuelle Prüfung 66,9/19,7 · Kanarien 8,6/0,6 · Designkritik 13,8/2,1 · Review 29,9/39,2
+
+Summe: Input 3.963,9 k, Decode 1.610,4 k, Total 5.574,3 k (Teilsummen).
+
+Diese Nachricht wurde aus dem Build-System direkt über SMTP übermittelt (MX mail.ii.de, TCP-Port 25, STARTTLS mit Zertifikatsprüfung). Die positive Serverannahme nach DATA belegt nur die SMTP-Annahme, nicht den Posteingang.
