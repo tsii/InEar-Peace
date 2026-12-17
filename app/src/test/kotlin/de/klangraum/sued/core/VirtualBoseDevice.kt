@@ -25,6 +25,13 @@ class VirtualBoseDevice(private val initialDeviceId: String = "edith") : DeviceP
     /** When true, writes are held in flight until [landPendingWrite] is called. */
     var deferWrites: Boolean = false
 
+    /**
+     * When true, writes are applied immediately but their result callbacks are
+     * held until [deliverPendingResults] is called (simulates a foreign change
+     * racing the write between landing and confirm-read).
+     */
+    var deferWriteResults: Boolean = false
+
     var deviceId: String = initialDeviceId
         private set
 
@@ -35,6 +42,9 @@ class VirtualBoseDevice(private val initialDeviceId: String = "edith") : DeviceP
 
     private data class DeferredWrite(val requestId: Long, val generation: Int, val change: ProfileChange)
     private val deferredWrites = ArrayDeque<DeferredWrite>()
+
+    private data class PendingResult(val requestId: Long, val generation: Int, val change: ProfileChange, val success: Boolean)
+    private val pendingResults = ArrayDeque<PendingResult>()
 
     private data class RecordedResponse(val requestId: Long, val generation: Int, val reading: DeviceReading)
     private val responses = mutableListOf<RecordedResponse>()
@@ -112,9 +122,30 @@ class VirtualBoseDevice(private val initialDeviceId: String = "edith") : DeviceP
         if (notify && connected) notifyCurrent()
     }
 
+    /** External change back to the personal music state M (notifies a connected controller). */
+    fun injectPersonalMusicState() {
+        mode = Mode.MUSIC
+        eq = personalEq
+        if (connected) notifyCurrent()
+    }
+
+    /** Deliver all held write results (see [deferWriteResults]). */
+    fun deliverPendingResults() {
+        while (pendingResults.isNotEmpty()) {
+            val result = pendingResults.removeFirst()
+            callback?.onWriteResult(result.requestId, result.generation, result.change, result.success)
+        }
+    }
+
     /** Foreign change of only the EQ while in awareness mode. */
     fun injectEqOnlyExternal(bands: Map<EqBand, Int>) {
         eq = bands
+        if (connected) notifyCurrent()
+    }
+
+    /** Foreign change of only the attenuation while in awareness mode. */
+    fun injectForeignAttenuation(attenuation: Int) {
+        this.attenuation = attenuation
         if (connected) notifyCurrent()
     }
 
@@ -161,7 +192,11 @@ class VirtualBoseDevice(private val initialDeviceId: String = "edith") : DeviceP
             forcedSuccess
         }
         if (ok) applyChange(change)
-        callback?.onWriteResult(requestId, generation, change, ok)
+        if (deferWriteResults) {
+            pendingResults += PendingResult(requestId, generation, change, ok)
+        } else {
+            callback?.onWriteResult(requestId, generation, change, ok)
+        }
     }
 
     private fun applyChange(change: ProfileChange) {

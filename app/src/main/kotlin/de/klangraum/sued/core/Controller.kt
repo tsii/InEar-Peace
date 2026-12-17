@@ -50,6 +50,9 @@ class Controller(
     private var intentState: IntentState = IntentState.Off
     private var appProfile: EqProfile = EqProfile.NEUTRAL
 
+    /** EQ profile preselected for the next activation (see [preselectedProfile]). */
+    private var preselection: EqProfile = EqProfile.NEUTRAL
+
     /** Last confirmed device profile; null = unknown ("?"). */
     private var deviceCache: DeviceReading? = null
 
@@ -63,7 +66,7 @@ class Controller(
     private var openRestore = false
 
     /** A foreign change touched only the EQ; EQ is excluded from the restore. */
-    private var eqForeign = false
+    private var eqForeign: Boolean = durable?.eqForeign ?: false
 
     /** A cancelled APPLY write that may still land on the device. */
     private var possiblyLanding: ProfileChange? = null
@@ -106,6 +109,15 @@ class Controller(
             IntentState.OffOpenRestore -> "0N!"
         }
 
+    /**
+     * EQ profile preselected for the next activation. While OFF the intent
+     * label always shows "0N" (Neutral preselected per SPEC); a profile chosen
+     * while off is a PRESELECTION only (no write, no activation) and becomes
+     * the profile of the next conscious activation.
+     */
+    val preselectedProfile: EqProfile
+        get() = preselection
+
     /** Trace/UI label of the confirmed device profile ("M", "X", "?", "6N", "2S"). */
     val deviceProfileLabel: String
         get() = deviceCache?.let(::labelFor) ?: "?"
@@ -125,12 +137,13 @@ class Controller(
      */
     fun onOpen() {
         val active = intentState as? IntentState.Active ?: run {
-            appProfile = EqProfile.NEUTRAL
+            preselection = EqProfile.NEUTRAL // preselection only: no write, no activation
             return
         }
         if (appProfile == EqProfile.NEUTRAL) return
         cancelDraft()
         appProfile = EqProfile.NEUTRAL
+        preselection = EqProfile.NEUTRAL
         applyLevel(active.level)
     }
 
@@ -150,8 +163,17 @@ class Controller(
             return
         }
         cancelDraft()
-        // A new conscious activation supersedes any unresolved restore epoch.
-        if (possiblyLanding != null || openRestore) clearRestore()
+        if (openRestore) {
+            // A conscious activation resolves the open-restore flag but KEEPS
+            // the original pre-activation snapshot as restore baseline: never
+            // re-baseline to the failed-restore device state (P2-3).
+            openRestore = false
+            intentState = IntentState.Off
+        } else if (possiblyLanding != null) {
+            // A new conscious activation supersedes the unresolved landing.
+            clearRestore()
+        }
+        appProfile = preselection
         if (snapshot == null) {
             // Snapshot rule: read before the first write of the activation.
             issueRead(ReadPurpose.SNAPSHOT_FOR_SET, level = level)
@@ -163,11 +185,12 @@ class Controller(
     /** Choose Sprache (SPEECH): keep level, switch the app profile to S. */
     fun onSpeech() {
         val active = intentState as? IntentState.Active ?: run {
-            appProfile = EqProfile.SPRACHE // preselection only; never activates
+            preselection = EqProfile.SPRACHE // preselection only; never activates, label stays "0N"
             return
         }
         cancelDraft()
         appProfile = EqProfile.SPRACHE
+        preselection = EqProfile.SPRACHE
         applyLevel(active.level)
     }
 
@@ -199,13 +222,14 @@ class Controller(
     }
 
     /** Durable state for COLD restarts. */
-    fun exportDurable(): DurableState = DurableState(deviceId, snapshot, lastAppWrite)
+    fun exportDurable(): DurableState = DurableState(deviceId, snapshot, lastAppWrite, eqForeign)
 
     // ------------------------------------------------------------------ OFF path
 
     private fun offRequested() {
         intentState = IntentState.Off
         appProfile = EqProfile.NEUTRAL
+        preselection = EqProfile.NEUTRAL
         restoreCorrections = 0
         cancelTransient()
         if (snapshot != null) {
@@ -274,13 +298,14 @@ class Controller(
 
     // ------------------------------------------------------------- port events
 
-    override fun onConnected(id: String) {
-        if (deviceId == null) deviceId = id
+    override fun onConnected(deviceId: String) {
+        if (this.deviceId == null) this.deviceId = deviceId
         // Never apply an old snapshot to a newly identified device.
-        if (snapshot != null && id != deviceId) clearRestore()
+        if (snapshot != null && deviceId != this.deviceId) clearRestore()
         // Every real reconnect (LINK, COLD, PAIR) starts logically OFF.
         intentState = IntentState.Off
         appProfile = EqProfile.NEUTRAL
+        preselection = EqProfile.NEUTRAL
         generation = port.createGeneration()
         cancelTransient()
         issueRead(ReadPurpose.RECOVERY)
@@ -291,6 +316,7 @@ class Controller(
         // The snapshot and lastAppWrite are durable and survive DOWN.
         intentState = IntentState.Off
         appProfile = EqProfile.NEUTRAL
+        preselection = EqProfile.NEUTRAL
         deviceCache = null
         cancelTransient()
     }
@@ -335,6 +361,7 @@ class Controller(
         if (deviceId != this.deviceId) return // OTHER: unrelated device
         if (generation != this.generation) return // STALE: old generation
         if (pendingOps.isNotEmpty()) return // mid-operation: notifications change nothing
+        if (reading == deviceCache) return // DUP: a duplicate changes nothing (rule 2)
         when (intentState) {
             is IntentState.Active -> handleNotificationActive(reading)
             IntentState.Off -> handleNotificationOff(reading)
@@ -365,9 +392,27 @@ class Controller(
     }
 
     private fun handleConfirmApply(expected: ProfileChange, reading: DeviceReading, level: Int) {
-        if (!expected.matches(reading)) return // write did not land: keep confirmed state
+        // Per-field confirm: mode+attenuation landed is enough for the write to
+        // count as landed; a deviating EQ means a foreign EQ change raced the
+        // write and is excluded from the coming restore (rule 10).
+        val modeAttenuationLanded =
+            (expected.mode == null || reading.mode == expected.mode) &&
+                (expected.attenuation == null || reading.attenuation == expected.attenuation)
+        if (!modeAttenuationLanded) return // write did not land: keep confirmed state
+        if (expected.eq.isNotEmpty()) {
+            if (reading.eq == expected.eq) {
+                // The app re-asserted its own EQ and it confirmed: the EQ is
+                // app-controlled again — a previous foreign EQ change is
+                // resolved (P1-B), the next restore includes the EQ.
+                eqForeign = false
+            } else {
+                // A foreign EQ change raced the write: the EQ is excluded from
+                // the coming restore (rule 10).
+                eqForeign = true
+            }
+        }
         lastAppWrite = expected
-        EqProfile.forBands(reading.eq)?.let { appProfile = it }
+        if (!eqForeign) EqProfile.forBands(reading.eq)?.let { appProfile = it }
         intentState = IntentState.Active(level, appProfile)
     }
 
@@ -408,21 +453,32 @@ class Controller(
     private fun handleNotificationActive(reading: DeviceReading) {
         when {
             lastAppWrite?.matches(reading) == true -> deviceCache = reading // own state / DUP
-            reading == snapshot -> deviceCache = reading // device back at the original
             reading.mode == Mode.MUSIC -> {
-                // EXTERNAL: foreign music state. Intent off, foreign values win,
-                // no write, the saved restore is discarded.
+                // EXTERNAL: any foreign music state while active — including an
+                // external return to the snapshot M (P0: the app never fights a
+                // foreign music state, even its own original one). Intent off,
+                // foreign values win, no write, the saved restore is discarded.
                 intentState = IntentState.Off
                 appProfile = EqProfile.NEUTRAL
+                preselection = EqProfile.NEUTRAL
                 deviceCache = reading
                 clearRestore()
             }
             else -> {
+                // Awareness-mode deviation from what the app wrote.
                 val last = lastAppWrite
-                // Foreign change of only the EQ: must not block reverting the
-                // attenuation; the EQ is excluded from the coming restore.
                 if (last != null && reading.attenuation == last.attenuation) {
+                    // Foreign change of only the EQ: must not block reverting the
+                    // attenuation; the EQ is excluded from the coming restore.
                     eqForeign = true
+                } else {
+                    // Foreign change of the attenuation (or of the whole
+                    // awareness state): foreign values win, no fighting back.
+                    // The app stops being active; the snapshot is kept so OFF can
+                    // still undo the app's own still-effective changes.
+                    intentState = IntentState.Off
+                    appProfile = EqProfile.NEUTRAL
+                    preselection = EqProfile.NEUTRAL
                 }
                 deviceCache = reading
             }
@@ -436,8 +492,11 @@ class Controller(
                 deviceCache = reading
                 if (possiblyLanding == null) clearRestore()
             }
-            snapshot != null && reading.mode == Mode.AWARENESS -> {
-                // Post-landing correction: a cancelled write landed after OFF.
+            possiblyLanding != null && snapshot != null && reading.mode == Mode.AWARENESS -> {
+                // Post-landing correction — ONLY for a cancelled own write that
+                // landed after OFF (P1-A). Any other awareness echo in the
+                // off state (e.g. a foreign attenuation state) is cache-only:
+                // no unsolicited write without a user action (rule 2/8).
                 possiblyLanding = null
                 startRestore()
             }

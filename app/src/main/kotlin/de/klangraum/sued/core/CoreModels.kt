@@ -85,10 +85,12 @@ data class ProfileChange(
 
 /**
  * Data that must survive process loss (COLD): device identity, the restore
- * snapshot of the current activation and the last app-applied profile change.
+ * snapshot of the current activation, the last app-applied profile change and
+ * whether a foreign EQ change excluded the EQ from the restore.
  */
 data class DurableState(
     val deviceId: String?,
     val snapshot: DeviceReading?,
     val lastAppWrite: ProfileChange?,
+    val eqForeign: Boolean = false,
 )
