@@ -43,6 +43,25 @@ Every interactive element gets a `Modifier.testTag`/contentDescription with thes
 `btnExportDiag`, `btnRetryRestore`, `txtLevel`, `txtStatus`, `txtErrorCause`, `labelDeviceName`,
 `btnTileHelp`. Status is never conveyed by color alone.
 
+## Amendment 2026-12-17 — tile-add user action and custom EQ activation
+
+Authorized by the orchestrator in integration wave 1. `KlangraumActions` gains two
+entry points; no existing signature, state field or test tag changes.
+
+1. `fun requestAddTiles()` — the tile-help user action. On API 33+ it calls
+   `StatusBarManager.requestAddTileService` for **both** tile services from the
+   foreground activity (the app owns the activity-bound launcher in
+   `KlangraumApplication`). Result codes 2 (added), 1 (already added), 0
+   (declined) and errors 1000–1005 are handled; decline/error and API < 33 show
+   the honest manual Quick-Settings edit-view instructions. The app never
+   re-prompts on its own after a decline.
+2. `fun applyCustomEq()` — conscious activation of the stored custom 3-band EQ
+   draft through the same consent-gated write path as presets. The draft is
+   never auto-activated; `resetCustomEq()` remains a draft-only reset.
+
+UI glue is limited to the two buttons in the existing tile-help / custom-EQ
+sections (`btnAddTiles`, `btnApplyCustomEq`); all binding tags are unchanged.
+
 ## Client rules restated (most-violated risks)
 
 1. Simulator: only after conscious selection in the diagnostics area; never default on fresh

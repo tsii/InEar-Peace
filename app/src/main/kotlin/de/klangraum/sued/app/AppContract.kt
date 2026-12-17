@@ -112,6 +112,23 @@ interface KlangraumActions {
     /** Reset the custom EQ draft to 0/0/0. */
     fun resetCustomEq()
 
+    /**
+     * Consciously activate the stored custom EQ draft on the device (amendment
+     * 2026-12-17). Uses the same consent-gated EQ write path as presets; the
+     * draft is never activated automatically and [resetCustomEq] stays
+     * draft-only. No-op without an active session or EQ consent.
+     */
+    fun applyCustomEq()
+
+    /**
+     * User-action entry point for adding both Quick Settings tiles (amendment
+     * 2026-12-17). On API 33+ this asks the system via
+     * StatusBarManager.requestAddTileService from the foreground activity; on
+     * older systems, decline or error it surfaces the honest manual
+     * edit-view instructions instead. Never re-prompts on its own.
+     */
+    fun requestAddTiles()
+
     /** "Meine Bose verbinden": conscious connect incl. permission flow. */
     fun requestConnect()
 
