@@ -625,3 +625,114 @@
 2026-12-17T05:12:50Z density 420
 2026-12-17T05:12:52Z font_scale 1.0
 2026-12-17T05:12:54Z night no
+2026-12-17T07:18:53Z FIX-V8 start: rebuilt dialog (Surface + auto-size title), installed 4f91edba1949b733
+2026-12-17T07:18:59Z uiautomator fix-v8-00-app-initial.xml
+2026-12-17T07:19:25Z tap fix-v8-00-app-initial desc:Diagnose 0 @ 996 220
+2026-12-17T07:19:29Z uiautomator fix-v8-00-diag.xml
+2026-12-17T07:19:54Z tap xy 540 1516
+2026-12-17T07:20:01Z uiautomator fix-v8-00-diag-on.xml
+2026-12-17T07:20:08Z tap fix-v8-00-diag-on desc:Zurück 0 @ 84 325
+2026-12-17T07:20:13Z uiautomator fix-v8-00-main.xml
+2026-12-17T07:20:25Z tap fix-v8-00-main text:Sprache 0 @ 290 2175
+2026-12-17T07:20:29Z uiautomator fix-v8-00-consent.xml
+2026-12-17T07:20:37Z tap fix-v8-00-consent text:Verstanden und erlauben 0 @ 661 1581
+2026-12-17T07:20:40Z tap fix-v8-00-main desc~Stufe erhöhen 0 @ 776 1362
+2026-12-17T07:20:42Z tap fix-v8-00-main desc~Stufe erhöhen 0 @ 776 1362
+2026-12-17T07:20:43Z tap fix-v8-00-main desc~Stufe erhöhen 0 @ 776 1362
+2026-12-17T07:20:45Z tap fix-v8-00-main desc~Stufe erhöhen 0 @ 776 1362
+2026-12-17T07:20:47Z tap fix-v8-00-main desc~Stufe erhöhen 0 @ 776 1362
+2026-12-17T07:20:49Z tap fix-v8-00-main desc~Stufe erhöhen 0 @ 776 1362
+2026-12-17T07:20:50Z tap fix-v8-00-main desc~Stufe erhöhen 0 @ 776 1362
+2026-12-17T07:20:54Z uiautomator fix-v8-00-level7.xml
+2026-12-17T07:21:12Z uiautomator fix-v8-00-qs.xml
+2026-12-17T07:21:29Z tap fix-v8-00-level7 text:Sprache 0 @ 290 2126
+2026-12-17T07:21:33Z uiautomator fix-v8-00-sprache.xml
+2026-12-17T07:21:46Z FIX-V8 method: wm density 540 (320dp), font_scale 1.5, night yes (same as rerun V8)
+2026-12-17T07:21:47Z density 540
+2026-12-17T07:21:49Z font_scale 1.5
+2026-12-17T07:21:51Z night yes
+2026-12-17T07:22:04Z uiautomator fix-v8-01-qs.xml
+2026-12-17T07:22:23Z uiautomator fix-v8-01-qs-p2.xml
+2026-12-17T07:22:51Z uiautomator fix-v8-01-app-bottom.xml
+2026-12-17T07:22:58Z tap fix-v8-01-app-bottom text:Kacheln für die Schnelleinstellungen 0 @ 594 1994
+2026-12-17T07:23:03Z uiautomator fix-v8-01-tile-prompt.xml
+2026-12-17T07:23:19Z tap fix-v8-01-qs desc:Edit order of settings. 0 @ 938 1965
+2026-12-17T07:23:25Z uiautomator fix-v8-01-qs-edit.xml
+2026-12-17T07:23:41Z uiautomator fix-v8-01-qs-edit-bottom.xml
+2026-12-17T07:24:06Z uiautomator fix-v8-01-qs-edit-afterdrag.xml
+2026-12-17T07:24:40Z uiautomator fix-v8-01-qs-edit-afterdrag2.xml
+2026-12-17T07:24:46Z screenshot fix-v8-01-qs-edit-state.png
+2026-12-17T07:25:24Z uiautomator fix-v8-01-qs-added.xml
+2026-12-17T07:25:46Z uiautomator fix-v8-01-qs-over-settings.xml
+2026-12-17T07:25:46Z tap fix-v8-01-qs-over-settings desc:Umgebung S 0 @ 789 816
+2026-12-17T07:25:50Z screenshot fix-v8-01-dialog-dark-narrow-largefont.png
+2026-12-17T07:25:52Z uiautomator fix-v8-01-dialog-dark.xml
+2026-12-17T07:26:36Z swipe 540 1650 -> 540 700
+2026-12-17T07:26:39Z swipe 540 1650 -> 540 500
+2026-12-17T07:26:42Z screenshot fix-v8-02-dialog-dark-scrolled.png
+2026-12-17T07:26:44Z uiautomator fix-v8-02-dialog-dark-scrolled.xml
+2026-12-17T07:28:39Z tap fix-v8-01-dialog-dark desc:Schließen 0 @ 891 325
+2026-12-17T07:28:43Z FIX-V8 rebuild (transparent window background), installed 4f91edba1949b733
+2026-12-17T07:29:00Z FIX-V8 rebuild (transparent window background), installed 1fe44fbd4146c18e
+2026-12-17T07:29:16Z uiautomator fix-v8-03-app.xml
+2026-12-17T07:29:27Z uiautomator fix-v8-03-app2.xml
+2026-12-17T07:29:36Z tap fix-v8-03-app2 text:Erneut verbinden 0 @ 540 1406
+2026-12-17T07:29:43Z uiautomator fix-v8-03-app3.xml
+2026-12-17T07:29:59Z uiautomator fix-v8-03-level7.xml
+2026-12-17T07:30:10Z uiautomator fix-v8-03-main-scrolled.xml
+2026-12-17T07:30:21Z tap fix-v8-03-main-scrolled desc~Stufe erhöhen 0 @ 766 1257
+2026-12-17T07:30:23Z tap fix-v8-03-main-scrolled desc~Stufe erhöhen 0 @ 766 1257
+2026-12-17T07:30:25Z tap fix-v8-03-main-scrolled desc~Stufe erhöhen 0 @ 766 1257
+2026-12-17T07:30:27Z tap fix-v8-03-main-scrolled desc~Stufe erhöhen 0 @ 766 1257
+2026-12-17T07:30:28Z tap fix-v8-03-main-scrolled desc~Stufe erhöhen 0 @ 766 1257
+2026-12-17T07:30:30Z tap fix-v8-03-main-scrolled desc~Stufe erhöhen 0 @ 766 1257
+2026-12-17T07:30:32Z tap fix-v8-03-main-scrolled desc~Stufe erhöhen 0 @ 766 1257
+2026-12-17T07:30:38Z uiautomator fix-v8-03-level7.xml
+2026-12-17T07:32:40Z uiautomator fix-v8-03-qs-over-settings.xml
+2026-12-17T07:32:40Z tap fix-v8-03-qs-over-settings desc:Umgebung S 0 @ 789 816
+2026-12-17T07:32:45Z screenshot fix-v8-03-dialog-dark-narrow-largefont.png
+2026-12-17T07:32:47Z uiautomator fix-v8-03-dialog-dark.xml
+2026-12-17T07:35:38Z FIX-V8 rebuild (surface corners inside dialogCornerRadius), installed 73eb6bb6f35e3ddb
+2026-12-17T07:36:03Z FIX-V8 final build, installed 73eb6bb6f35e3ddb
+2026-12-17T07:37:25Z uiautomator fix-v8-10-qs.xml
+2026-12-17T07:37:26Z tap fix-v8-10-qs desc:Umgebung S 0 @ 789 816
+2026-12-17T07:37:30Z screenshot fix-v8-10-dialog-dark-narrow-largefont.png
+2026-12-17T07:37:32Z uiautomator fix-v8-10-dialog-dark.xml
+2026-12-17T07:37:33Z swipe 540 1650 -> 540 600
+2026-12-17T07:37:36Z screenshot fix-v8-11-dialog-dark-narrow-largefont-scrolled.png
+2026-12-17T07:37:38Z uiautomator fix-v8-11-dialog-dark-scrolled.xml
+2026-12-17T07:41:10Z FIX-V8 rebuild (window background re-coloured to theme surface), installed f8d2c47ef442e298
+2026-12-17T07:42:24Z uiautomator fix-v8-10-qs.xml
+2026-12-17T07:42:24Z tap fix-v8-10-qs desc:Umgebung S 0 @ 789 816
+2026-12-17T07:42:29Z screenshot fix-v8-10-dialog-dark-narrow-largefont.png
+2026-12-17T07:42:31Z uiautomator fix-v8-10-dialog-dark.xml
+2026-12-17T07:42:32Z swipe 540 1650 -> 540 600
+2026-12-17T07:42:34Z screenshot fix-v8-11-dialog-dark-narrow-largefont-scrolled.png
+2026-12-17T07:42:37Z uiautomator fix-v8-11-dialog-dark-scrolled.xml
+2026-12-17T07:42:54Z FIX-V8 dark, normal display (density 420, font 1.0, night yes)
+2026-12-17T07:42:54Z density 420
+2026-12-17T07:42:56Z font_scale 1.0
+2026-12-17T07:43:07Z uiautomator fix-v8-12-dialog-dark-normal-qs.xml
+2026-12-17T07:43:07Z tap fix-v8-12-dialog-dark-normal-qs desc:Umgebung S 0 @ 793 640
+2026-12-17T07:43:12Z screenshot fix-v8-12-dialog-dark-normal.png
+2026-12-17T07:43:14Z uiautomator fix-v8-12-dialog-dark-normal.xml
+2026-12-17T07:43:16Z FIX-V8 V6 condition light, normal display (density 420, font 1.0, night no)
+2026-12-17T07:43:16Z night no
+2026-12-17T07:43:27Z uiautomator fix-v8-13-dialog-light-normal-qs.xml
+2026-12-17T07:43:28Z tap fix-v8-13-dialog-light-normal-qs desc:Umgebung S 0 @ 793 640
+2026-12-17T07:43:32Z screenshot fix-v8-13-dialog-light-normal.png
+2026-12-17T07:43:34Z uiautomator fix-v8-13-dialog-light-normal.xml
+2026-12-17T07:43:36Z FIX-V8 light, narrow large font (density 540, font 1.5, night no)
+2026-12-17T07:43:36Z density 540
+2026-12-17T07:43:38Z font_scale 1.5
+2026-12-17T07:43:50Z uiautomator fix-v8-14-dialog-light-narrow-largefont-qs.xml
+2026-12-17T07:43:51Z tap fix-v8-14-dialog-light-narrow-largefont-qs desc:Umgebung S 0 @ 789 816
+2026-12-17T07:43:55Z screenshot fix-v8-14-dialog-light-narrow-largefont.png
+2026-12-17T07:43:57Z uiautomator fix-v8-14-dialog-light-narrow-largefont.xml
+2026-12-17T07:43:59Z FIX-V8 cleanup restore display
+2026-12-17T07:43:59Z density 420
+2026-12-17T07:44:01Z font_scale 1.0
+2026-12-17T07:44:03Z night no
+2026-12-17T07:47:12Z 
+2026-12-17T07:47:23Z FIX-V8 evidence final: fix-v8-10..14 (build f8d2c47e); superseded intermediate shots of builds 4f91edb/73eb6bb removed
+2026-12-17T07:51:55Z FIX-V8 connectedDebugAndroidTest on emulator-5570: Tests 24/24 completed. (0 skipped) (0 failed), BUILD SUCCESSFUL 4m10s

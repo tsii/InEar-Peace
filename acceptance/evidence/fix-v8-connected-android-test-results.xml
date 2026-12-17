@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="de.klangraum.sued.KlangraumU01U24Test" tests="24" failures="0" errors="0" skipped="0" time="240.584" timestamp="2026-12-17T07:51:42" hostname="localhost">
+  <properties>
+    <property name="device" value="klangraum-sued(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="u01_ersterStartOhneHardwareBerechtigungVerweigert" classname="de.klangraum.sued.KlangraumU01U24Test" time="6.962" />
+  <testcase name="u02_simulationAuswaehlenUndStufeSechs" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.674" />
+  <testcase name="u03_minusPlusUndGrenzen" classname="de.klangraum.sued.KlangraumU01U24Test" time="11.955" />
+  <testcase name="u04_neutralZuSpracheGeraeteEqKorrekt" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.58" />
+  <testcase name="u05_droehnenSanfteHoehenCustomEqUndReset" classname="de.klangraum.sued.KlangraumU01U24Test" time="11.476" />
+  <testcase name="u06_launcherOeffnenSetztNeutralGenauEinmal" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.818" />
+  <testcase name="u07_rotationResumeUndKachelDialogSchreibenNicht" classname="de.klangraum.sued.KlangraumU01U24Test" time="11.121" />
+  <testcase name="u08_ausStelltMWiederholtKeinSchreiben" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.967" />
+  <testcase name="u09_schiebereglerAufNullStelltBaselineWieder" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.564" />
+  <testcase name="u10_kachelDialogSteuertUndHauptansichtUebernimmt" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.992" />
+  <testcase name="u11_produktiverAusKachelPfad" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.768" />
+  <testcase name="u12_bewussterAppAufrufAusAusSchreibtNicht" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.969" />
+  <testcase name="u13_verbindungswegGeraetBehaeltAnpassungRueckkehrNachM" classname="de.klangraum.sued.KlangraumU01U24Test" time="10.195" />
+  <testcase name="u14_fremdprofilBleibtUndAusStelltXWieder" classname="de.klangraum.sued.KlangraumU01U24Test" time="11.071" />
+  <testcase name="u15_ausWaehrendSchiebereglerEntwurfKeineWiederbelebung" classname="de.klangraum.sued.KlangraumU01U24Test" time="11.629" />
+  <testcase name="u16_fremdwechselKeineGegenwehrUndSichtbarerStatus" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.943" />
+  <testcase name="u17_gestoerteRueckkehrOffenUndRetry" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.793" />
+  <testcase name="u18_geraetOhneEqReglerNutzbarKeinEqKommando" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.34" />
+  <testcase name="u19_falschesModellSichereGrenzenUndWegZurueck" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.794" />
+  <testcase name="u20_dupUndOtherOhneWirkung" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.739" />
+  <testcase name="u21_simulationZurueckKeineSimuliertenErfolge" classname="de.klangraum.sued.KlangraumU01U24Test" time="10.443" />
+  <testcase name="u23_diagnoseRedaktionUndLokalerExport" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.591" />
+  <testcase name="u24_beideKachelnHinzufuegenSystemdialogUndFallback" classname="de.klangraum.sued.KlangraumU01U24Test" time="15.715" />
+  <testcase name="u22_schmalerDialogGrosserSchriftAlleAktionenErreichbar" classname="de.klangraum.sued.U22DialogLayoutTest" time="1.559" />
+</testsuite>

@@ -1,13 +1,19 @@
 package de.klangraum.sued.tiles
 
 import android.app.Dialog
+import android.content.res.Configuration
+import android.graphics.Rect
+import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.Icon
+import android.graphics.drawable.InsetDrawable
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
+import android.util.TypedValue
 import android.view.Window
 import androidx.activity.ComponentDialog
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.lifecycle.ViewModelStore
@@ -20,6 +26,8 @@ import de.klangraum.sued.app.ConnectionState
 import de.klangraum.sued.ui.UiHost
 import de.klangraum.sued.ui.UiHostRegistry
 import de.klangraum.sued.ui.dialog.AmbientDialogContent
+import de.klangraum.sued.ui.theme.DarkColors
+import de.klangraum.sued.ui.theme.LightColors
 import de.klangraum.sued.ui.theme.KlangraumTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -87,6 +95,29 @@ class AmbientTileService : TileService() {
     private fun currentHost(): UiHost =
         UiHostRegistry.host ?: AppViewModel.getInstance(applicationContext)
 
+    /**
+     * Re-colours the dialog window background to the Compose theme's surface colour, keeping the
+     * theme drawable's insets and `?android:attr.dialogCornerRadius`. The XML theme is light-only
+     * (no night variant), so in night mode the window background would otherwise show as a light
+     * hairline around the content's dark Surface. No-op where the theme defines no corner radius.
+     */
+    private fun matchWindowBackgroundToTheme(dialog: Dialog) {
+        val window = dialog.window ?: return
+        val radiusValue = TypedValue()
+        if (!theme.resolveAttribute(android.R.attr.dialogCornerRadius, radiusValue, true)) return
+        val padding = Rect()
+        window.decorView.background?.getPadding(padding)
+        val night = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+            Configuration.UI_MODE_NIGHT_YES
+        val shape = GradientDrawable().apply {
+            cornerRadius = TypedValue.complexToDimension(radiusValue.data, resources.displayMetrics)
+            setColor((if (night) DarkColors.surface else LightColors.surface).toArgb())
+        }
+        window.setBackgroundDrawable(
+            InsetDrawable(shape, padding.left, padding.top, padding.right, padding.bottom),
+        )
+    }
+
     private fun createDialog(host: UiHost): Dialog {
         val dialog = ComponentDialog(this)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -107,6 +138,7 @@ class AmbientTileService : TileService() {
         // ComponentDialog.setContentView installs the real lifecycle and
         // saved-state owners on the decor view; add the ViewModelStore owner.
         dialog.setContentView(composeView)
+        matchWindowBackgroundToTheme(dialog)
         dialog.window?.decorView?.let { decorView ->
             decorView.setViewTreeViewModelStoreOwner(viewModelStoreOwner)
         }
