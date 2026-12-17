@@ -79,6 +79,11 @@ class KlangraumApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         val viewModel = AppViewModel.getInstance(this)
+        // WS4 live path: install the real BLE/GATT Bose adapter (bonded devices only;
+        // harmless on devices without suitable targets — the registry surfaces a
+        // concrete cause, never a fallback to the simulator).
+        SessionBus.getInstance(this).devicePortSource =
+            de.klangraum.sued.device.adapter.BoseAdapterFactory(applicationContext)
         registerActivityLifecycleCallbacks(lifecycleCallbacks)
         installTileAddLauncher()
         appScope.launch {
