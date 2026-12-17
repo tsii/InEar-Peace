@@ -92,6 +92,9 @@
     <string name="eq_custom_button">Eigener EQ (Entwurf)</string>
     <string name="eq_custom_note">Der Entwurf wird gespeichert und nicht automatisch aktiviert.</string>
     <string name="eq_custom_reset">Entwurf zurücksetzen</string>
+    <string name="custom_eq_apply">Eigenen EQ aktivieren</string>
+    <string name="custom_eq_applied">Eigener EQ wurde an das Gerät gesendet.</string>
+    <string name="custom_eq_armed">Eigener EQ vorgemerkt – er wird mit der nächsten Stufe gesendet.</string>
     <string name="eq_band_bass">Bass</string>
     <string name="eq_band_mid">Mitten</string>
     <string name="eq_band_treble">Höhen</string>
@@ -108,6 +111,9 @@
     <string name="tile_help_button">Kacheln für die Schnelleinstellungen</string>
     <string name="tile_help_intro">Füge beide Kacheln hinzu: „Umgebung S“ öffnet das Bedienfeld, „0/10 · Aus S“ schaltet mit einem Tipp aus.</string>
     <string name="tile_help_steps">So geht es: Schnelleinstellungen öffnen → Bleistift bzw. „Bearbeiten“ tippen → die Kacheln „Umgebung S“ und „0/10 · Aus S“ in den aktiven Bereich ziehen → fertig.</string>
+    <string name="tile_add_button">Kacheln hinzufügen</string>
+    <string name="tile_add_success">Beide Kacheln wurden hinzugefügt.</string>
+    <string name="tile_add_already">Beide Kacheln waren bereits vorhanden.</string>
     <string name="tile_ambient_name">Umgebung S</string>
 
     <!-- Simulation and diagnostics -->

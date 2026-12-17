@@ -108,6 +108,7 @@ fun MainScreen(
             InfoSection(
                 tileHelpOpen = tileHelpOpen,
                 onToggleTileHelp = { tileHelpOpen = !tileHelpOpen },
+                onRequestAddTiles = actions::requestAddTiles,
             )
         }
     }
@@ -153,6 +154,20 @@ private fun EqSection(
                     onChange = actions::setCustomEq,
                     onReset = actions::resetCustomEq,
                 )
+                OutlinedButton(
+                    onClick = {
+                        gate.run(state.eqConsentGranted) { actions.applyCustomEq() }
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .testTag("btnApplyCustomEq"),
+                ) {
+                    Text(
+                        stringResource(R.string.custom_eq_apply),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                }
             }
         }
     }
@@ -160,7 +175,11 @@ private fun EqSection(
 
 /** Info area: what the level means, the volume promise, and the tile help (binding `btnTileHelp`). */
 @Composable
-private fun InfoSection(tileHelpOpen: Boolean, onToggleTileHelp: () -> Unit) {
+private fun InfoSection(
+    tileHelpOpen: Boolean,
+    onToggleTileHelp: () -> Unit,
+    onRequestAddTiles: () -> Unit,
+) {
     SectionCard(title = stringResource(R.string.info_title)) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.info_levels_text), style = MaterialTheme.typography.bodyMedium)
@@ -188,6 +207,20 @@ private fun InfoSection(tileHelpOpen: Boolean, onToggleTileHelp: () -> Unit) {
                     modifier = Modifier.testTag("txtTileHelp"),
                 )
                 Text(stringResource(R.string.tile_help_steps), style = MaterialTheme.typography.bodyMedium)
+                OutlinedButton(
+                    onClick = onRequestAddTiles,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .testTag("btnAddTiles"),
+                ) {
+                    Icon(Icons.Filled.Dashboard, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        stringResource(R.string.tile_add_button),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                }
             }
         }
     }

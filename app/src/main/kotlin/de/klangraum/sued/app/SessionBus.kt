@@ -14,6 +14,32 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
+/** Aggregated outcome of the API-33+ system add-tile flow for both tiles. */
+enum class TileAddOutcome {
+    /** At least one tile was added; both tiles are present afterwards. */
+    ADDED,
+
+    /** Both tiles were already present; the system showed no prompt. */
+    ALREADY_ADDED,
+
+    /** The user declined a system prompt; do not prompt again. */
+    DECLINED,
+
+    /** The system reported an error (1000–1005) or the flow could not start. */
+    FAILED,
+}
+
+/**
+ * Activity-bound launcher for the API-33+ add-tile flow (amendment 2026-12-17).
+ *
+ * Implemented by [KlangraumApplication]: `requestAddTileService` requires the
+ * calling app to be foreground and must be invoked from the Activity context.
+ */
+fun interface TileAddLauncher {
+    /** Starts the system flow for both tiles; false = no foreground activity. */
+    fun requestAddTiles(onResult: (TileAddOutcome) -> Unit): Boolean
+}
+
 /**
  * Process-wide command bus (activity + both tiles share one AppViewModel).
  *
@@ -72,6 +98,10 @@ class SessionBus internal constructor(
     /** WS5c installs the diagnostics collector/exporter here. */
     @Volatile
     var diagnosticsExporter: DiagnosticsExporter? = null
+
+    /** KlangraumApplication installs the Activity-bound add-tile flow here. */
+    @Volatile
+    var tileAddLauncher: TileAddLauncher? = null
 
     fun submit(command: Command) {
         var cancelRunning: Job? = null

@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.content.ContextCompat
+import de.klangraum.sued.R
 import de.klangraum.sued.core.Controller
 import de.klangraum.sued.core.DevicePort
 import de.klangraum.sued.core.DeviceReading
@@ -118,6 +119,18 @@ class AppViewModel internal constructor(
 
     private var confirmationJob: Job? = null
     private var pendingPermissionAction: PermissionAction = PermissionAction.CONNECT
+
+    /**
+     * Custom EQ bands consciously activated for the current session, or null.
+     * Set only by [applyCustomEq]; cleared by presets, OFF and session teardown.
+     * The stored draft itself is never activated automatically.
+     */
+    @Volatile
+    private var activeCustomEq: Map<EqBand, Int>? = null
+
+    /** After an explicit system-tile decline, further taps show manual steps only. */
+    @Volatile
+    private var tileAddDeclined: Boolean = false
 
     private val pendingChecks = ConcurrentHashMap<Long, CompletableDeferred<DeviceReading?>>()
     private val nextCheckId = AtomicLong(-1L)
@@ -442,6 +455,7 @@ class AppViewModel internal constructor(
     }
 
     override fun resetCustomEq() {
+        // Draft only: a previously activated custom EQ is not changed here.
         val reset = mapOf(
             EqBand.BASS to 0,
             EqBand.MID to 0,
@@ -449,6 +463,32 @@ class AppViewModel internal constructor(
         )
         store.customEq = reset
         _uiState.update { it.copy(customEq = reset) }
+    }
+
+    override fun applyCustomEq() {
+        bus.submit(
+            normalCommand(tag = "custom-eq") { executeApplyCustomEq() },
+        )
+    }
+
+    override fun requestAddTiles() {
+        // Pre-33, after a decline, or without a foreground activity: the
+        // honest manual edit-view instructions are the only path.
+        if (Build.VERSION.SDK_INT < 33 || tileAddDeclined) {
+            showManualTileInstructions()
+            return
+        }
+        val launcher = bus.tileAddLauncher
+        if (launcher == null) {
+            showManualTileInstructions()
+            return
+        }
+        val started = try {
+            launcher.requestAddTiles(::onTileAddOutcome)
+        } catch (_: Throwable) {
+            false
+        }
+        if (!started) showManualTileInstructions()
     }
 
     override fun requestConnect() {
@@ -514,6 +554,47 @@ class AppViewModel internal constructor(
 
     override fun dismissMessage() {
         _uiState.update { it.copy(message = null) }
+    }
+
+    // ------------------------------------------------------------- tile-add flow
+
+    private fun onTileAddOutcome(outcome: TileAddOutcome) {
+        when (outcome) {
+            TileAddOutcome.ADDED -> {
+                tileAddDeclined = false
+                _uiState.update {
+                    it.copy(
+                        message = appContext.getString(R.string.tile_add_success),
+                        errorCause = null,
+                    )
+                }
+            }
+            TileAddOutcome.ALREADY_ADDED -> {
+                tileAddDeclined = false
+                _uiState.update {
+                    it.copy(
+                        message = appContext.getString(R.string.tile_add_already),
+                        errorCause = null,
+                    )
+                }
+            }
+            TileAddOutcome.DECLINED -> {
+                // No re-prompt spam: later taps show the manual path only.
+                tileAddDeclined = true
+                showManualTileInstructions()
+            }
+            TileAddOutcome.FAILED -> showManualTileInstructions()
+        }
+    }
+
+    /** Honest fallback: the manual Quick-Settings edit-view instructions. */
+    private fun showManualTileInstructions() {
+        _uiState.update {
+            it.copy(
+                message = appContext.getString(R.string.tile_help_steps),
+                errorCause = null,
+            )
+        }
     }
 
     // ------------------------------------------------------------- extra glue for WS5a
@@ -648,6 +729,7 @@ class AppViewModel internal constructor(
 
     private suspend fun executeSwitchOff() {
         confirmationJob?.cancel()
+        activeCustomEq = null
         val session = currentSession
         if (session == null) {
             _uiState.update {
@@ -726,6 +808,7 @@ class AppViewModel internal constructor(
         preselectedProfile = EqProfile.NEUTRAL
         coreProfile = EqProfile.NEUTRAL
         lastPhysicalEq = null
+        activeCustomEq = null
         session.port.applyEqOverride = null
         session.port.stripEq = false
         session.port.logicalBands = EqProfile.NEUTRAL.bands
@@ -801,6 +884,7 @@ class AppViewModel internal constructor(
 
     private suspend fun executeLauncherOpen() {
         preselectedProfile = EqProfile.NEUTRAL
+        activeCustomEq = null
         _uiState.update { it.copy(preselectedProfile = EqProfile.NEUTRAL) }
         val session = currentSession ?: return
         if (!session.connected) return
@@ -843,6 +927,7 @@ class AppViewModel internal constructor(
             return
         }
         coreProfile = EqProfile.SPRACHE
+        activeCustomEq = null
         onDevice {
             session.port.applyEqOverride = null
             session.port.logicalBands = EqProfile.SPRACHE.bands
@@ -874,6 +959,7 @@ class AppViewModel internal constructor(
             return
         }
 
+        activeCustomEq = null
         when (profile) {
             EqProfile.NEUTRAL -> {
                 val wasCoreProfile = coreProfile
@@ -918,12 +1004,66 @@ class AppViewModel internal constructor(
         }
     }
 
+    /**
+     * Conscious custom-EQ activation (amendment 2026-12-17). Reuses the
+     * port-level override mechanism of the D/H presets: the core keeps its
+     * logical profile, the physical write carries the stored draft, and the
+     * read-back is mapped back to the logical bands. Draft edits/reset alone
+     * never reach this path.
+     */
+    private suspend fun executeApplyCustomEq() {
+        val session = currentSession
+        if (session == null || !session.connected) {
+            setError("No active device session")
+            return
+        }
+        if (!session.supported) {
+            setError("Unsupported device model")
+            return
+        }
+        if (!store.eqConsentGranted) {
+            setError("EQ consent required before writing device settings")
+            return
+        }
+        if (session.port.stripEq) {
+            setError("Device EQ is not supported")
+            return
+        }
+
+        val custom = store.customEq
+        activeCustomEq = custom
+        val logical = coreProfile
+        val level = onDevice {
+            session.port.logicalBands = logical.bands
+            session.port.applyEqOverride = custom
+            val current = parseIntentLevel(session.controller.intentLabel)
+            if (current > 0) {
+                if (session.controller.exportDurable().snapshot == null) {
+                    session.port.rawReadPassThrough = true
+                }
+                session.controller.onSetLevel(current)
+            }
+            syncFromController()
+            persistDurable(session)
+            current
+        }
+        _uiState.update {
+            it.copy(
+                message = appContext.getString(
+                    if (level > 0) R.string.custom_eq_applied else R.string.custom_eq_armed,
+                ),
+                errorCause = null,
+            )
+        }
+    }
+
     private suspend fun executeRetryRestore() {
         val session = currentSession ?: return
         if (!session.connected) return
         if (!session.supported) return
         preselectedProfile = EqProfile.NEUTRAL
         coreProfile = EqProfile.NEUTRAL
+        activeCustomEq = null
         onDevice {
             session.port.applyEqOverride = null
             session.port.logicalBands = EqProfile.NEUTRAL.bands
@@ -1366,6 +1506,7 @@ class AppViewModel internal constructor(
         confirmationJob?.cancel()
         preselectedProfile = EqProfile.NEUTRAL
         coreProfile = EqProfile.NEUTRAL
+        activeCustomEq = null
         _uiState.update {
             it.copy(
                 connection = ConnectionState.DISCONNECTED,
@@ -1398,6 +1539,7 @@ class AppViewModel internal constructor(
             scope.launch(deviceDispatcher) { simHandle.close() }
         }
         confirmationJob?.cancel()
+        activeCustomEq = null
         _uiState.update {
             it.copy(
                 requestedLevel = null,
@@ -1412,9 +1554,12 @@ class AppViewModel internal constructor(
 
     // ------------------------------------------------------------- state helpers
 
-    private fun overrideForPreselection(): Map<EqBand, Int>? = when (preselectedProfile) {
-        EqProfile.WENIGER_DROEHNEN, EqProfile.SANFTE_HOEHEN -> preselectedProfile.bands
-        else -> null
+    private fun overrideForPreselection(): Map<EqBand, Int>? {
+        activeCustomEq?.let { return it }
+        return when (preselectedProfile) {
+            EqProfile.WENIGER_DROEHNEN, EqProfile.SANFTE_HOEHEN -> preselectedProfile.bands
+            else -> null
+        }
     }
 
     private fun syncFromController() {
