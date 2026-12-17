@@ -1,0 +1,2 @@
+0e79671f72f4ae269e269275dd397e7daea5a7ed0d532199d606ada299f79eed  acceptance/evidence/v6-slider-dialog-rerun-light.png
+377f79a2bdcd9782fdc495e8d519cec3f29fa3760fee3bc489c83d51c4fcaa83  acceptance/evidence/v8-narrow-large-font-rerun-dark.png

@@ -385,3 +385,243 @@
 2026-12-17T04:24:47Z font_scale 1.0
 2026-12-17T04:24:49Z night no
 2026-12-17T04:25:47Z uiautomator final-driver-smoke.xml
+2026-12-17T05:01:38Z uiautomator rerun-00-start.xml
+2026-12-17T05:01:39Z screenshot rerun-00-start.png
+2026-12-17T05:01:44Z tap rerun-00-start desc:Schließen 0 @ 813 994
+2026-12-17T05:01:46Z key KEYCODE_HOME
+2026-12-17T05:01:52Z uiautomator rerun-01-app.xml
+2026-12-17T05:01:53Z screenshot rerun-01-app.png
+2026-12-17T05:01:53Z tap rerun-01-app desc:Diagnose 0 @ 996 220
+2026-12-17T05:01:58Z uiautomator rerun-02-diag.xml
+2026-12-17T05:01:58Z screenshot rerun-02-diag.png
+2026-12-17T05:02:06Z RERUN E3 setup: enable simulator via visible diagnostics
+2026-12-17T05:02:06Z tap rerun-02-diag text:Simulation 1 @ 282 1497
+2026-12-17T05:02:13Z uiautomator rerun-03-sim-on.xml
+2026-12-17T05:02:13Z tap rerun-03-sim-on desc:Zurück 0 @ 84 325
+2026-12-17T05:02:18Z uiautomator rerun-04-main-connected.xml
+2026-12-17T05:02:18Z screenshot rerun-04-main-connected.png
+2026-12-17T05:02:19Z key KEYCODE_HOME
+2026-12-17T05:02:20Z RERUN E3 main view closed; opening real QS
+2026-12-17T05:02:20Z swipe 900 10 -> 900 1800
+2026-12-17T05:02:22Z swipe 900 400 -> 900 1900
+2026-12-17T05:02:23Z swipe 900 900 -> 100 900
+2026-12-17T05:02:25Z swipe 900 900 -> 100 900
+2026-12-17T05:02:29Z uiautomator rerun-e3-01-qs.xml
+2026-12-17T05:02:29Z screenshot rerun-e3-01-qs.png
+2026-12-17T05:02:33Z RERUN E3 open ambient dialog from real QS with main view closed
+2026-12-17T05:02:33Z tap rerun-e3-01-qs desc:Umgebung S 0 @ 285 871
+2026-12-17T05:02:39Z uiautomator rerun-e3-02-dialog.xml
+2026-12-17T05:02:40Z screenshot rerun-e3-02-dialog.png
+2026-12-17T05:02:44Z tap rerun-e3-02-dialog text:Sprache 0 @ 653 1632
+2026-12-17T05:02:49Z uiautomator rerun-e3-03-consent.xml
+2026-12-17T05:02:50Z screenshot rerun-e3-03-consent.png
+2026-12-17T05:02:54Z uiautomator rerun-e3-04-sprache.xml
+2026-12-17T05:02:55Z screenshot rerun-e3-04-sprache.png
+2026-12-17T05:03:07Z RERUN E3 setup: grant EQ consent via main view so tile dialog can change profile
+2026-12-17T05:03:12Z uiautomator rerun-e3-05-main-for-consent.xml
+2026-12-17T05:03:17Z uiautomator rerun-e3-06-main-consent.xml
+2026-12-17T05:03:21Z uiautomator rerun-e3-07-main-consent-granted.xml
+2026-12-17T05:03:21Z screenshot rerun-e3-07-main-consent-granted.png
+2026-12-17T05:03:26Z tap rerun-e3-07-main-consent-granted text:Erneut verbinden 0 @ 540 828
+2026-12-17T05:03:34Z uiautomator rerun-e3-08-main-reconnected.xml
+2026-12-17T05:03:34Z tap rerun-e3-08-main-reconnected text:Sprache 0 @ 290 2175
+2026-12-17T05:03:39Z uiautomator rerun-e3-09-consent.xml
+2026-12-17T05:03:39Z screenshot rerun-e3-09-consent.png
+2026-12-17T05:03:46Z tap rerun-e3-09-consent text:Verstanden und erlauben 0 @ 661 1581
+2026-12-17T05:03:49Z key KEYCODE_HOME
+2026-12-17T05:03:55Z uiautomator rerun-e3-10-main-neutral.xml
+2026-12-17T05:03:56Z screenshot rerun-e3-10-main-neutral.png
+2026-12-17T05:03:56Z key KEYCODE_HOME
+2026-12-17T05:03:57Z swipe 900 10 -> 900 1800
+2026-12-17T05:03:59Z swipe 900 400 -> 900 1900
+2026-12-17T05:04:00Z swipe 900 900 -> 100 900
+2026-12-17T05:04:02Z swipe 900 900 -> 100 900
+2026-12-17T05:04:05Z uiautomator rerun-e3-11-qs.xml
+2026-12-17T05:04:05Z tap rerun-e3-11-qs desc:Umgebung S 0 @ 285 871
+2026-12-17T05:04:11Z uiautomator rerun-e3-12-dialog.xml
+2026-12-17T05:04:11Z screenshot rerun-e3-12-dialog.png
+2026-12-17T05:04:17Z RERUN E3 choose Sprache in ambient dialog
+2026-12-17T05:04:17Z tap rerun-e3-12-dialog text:Sprache 0 @ 653 1632
+2026-12-17T05:04:23Z uiautomator rerun-e3-13-dialog-sprache.xml
+2026-12-17T05:04:23Z screenshot rerun-e3-13-dialog-sprache.png
+2026-12-17T05:04:23Z RERUN E3 choose level 7 via ambient dialog slider
+2026-12-17T05:04:24Z swipe 218 1184 -> 685 1184
+2026-12-17T05:04:32Z uiautomator rerun-e3-14-dialog-7-sprache.xml
+2026-12-17T05:04:32Z screenshot rerun-e3-14-dialog-7-sprache.png
+2026-12-17T05:04:38Z RERUN E3 collapse dialog via close button
+2026-12-17T05:04:38Z tap rerun-e3-14-dialog-7-sprache desc:Schließen 0 @ 813 527
+2026-12-17T05:04:43Z uiautomator rerun-e3-15-after-close.xml
+2026-12-17T05:04:44Z screenshot rerun-e3-15-after-close.png
+2026-12-17T05:04:49Z RERUN E3 reopen ambient dialog to verify 7 + Sprache retained
+2026-12-17T05:04:49Z swipe 900 10 -> 900 1800
+2026-12-17T05:04:51Z swipe 900 400 -> 900 1900
+2026-12-17T05:04:52Z swipe 900 900 -> 100 900
+2026-12-17T05:04:54Z swipe 900 900 -> 100 900
+2026-12-17T05:04:57Z uiautomator rerun-e3-16-qs-reopen.xml
+2026-12-17T05:04:57Z tap rerun-e3-16-qs-reopen desc:Umgebung S 0 @ 285 871
+2026-12-17T05:05:03Z uiautomator rerun-e3-17-dialog-retained.xml
+2026-12-17T05:05:04Z screenshot rerun-e3-17-dialog-retained.png
+2026-12-17T05:05:12Z RERUN E3 close reopened dialog then end immediately via off tile
+2026-12-17T05:05:12Z tap rerun-e3-17-dialog-retained desc:Schließen 0 @ 813 527
+2026-12-17T05:05:14Z swipe 900 10 -> 900 1800
+2026-12-17T05:05:16Z swipe 900 400 -> 900 1900
+2026-12-17T05:05:17Z swipe 900 900 -> 100 900
+2026-12-17T05:05:19Z swipe 900 900 -> 100 900
+2026-12-17T05:05:22Z uiautomator rerun-e3-18-qs-before-off.xml
+2026-12-17T05:05:22Z screenshot rerun-e3-18-qs-before-off.png
+2026-12-17T05:05:22Z tap rerun-e3-18-qs-before-off desc:0/10 · Aus S 0 @ 793 640
+2026-12-17T05:05:28Z uiautomator rerun-e3-19-after-off.xml
+2026-12-17T05:05:29Z screenshot rerun-e3-19-after-off.png
+2026-12-17T05:05:44Z RERUN E4 start: ambient -> level 5, then off tile, then ambient -> level 7
+2026-12-17T05:05:44Z tap rerun-e3-19-after-off desc:Umgebung S 0 @ 285 871
+2026-12-17T05:05:50Z uiautomator rerun-e4-01-dialog-off.xml
+2026-12-17T05:05:51Z screenshot rerun-e4-01-dialog-off.png
+2026-12-17T05:05:57Z tap rerun-e4-01-dialog-off text:Sprache 0 @ 653 1632
+2026-12-17T05:06:00Z swipe 218 1184 -> 540 1184
+2026-12-17T05:06:07Z uiautomator rerun-e4-02-dialog-level5.xml
+2026-12-17T05:06:08Z screenshot rerun-e4-02-dialog-level5.png
+2026-12-17T05:06:08Z tap rerun-e4-02-dialog-level5 desc:Schließen 0 @ 813 527
+2026-12-17T05:06:10Z swipe 900 10 -> 900 1800
+2026-12-17T05:06:12Z swipe 900 400 -> 900 1900
+2026-12-17T05:06:13Z swipe 900 900 -> 100 900
+2026-12-17T05:06:15Z swipe 900 900 -> 100 900
+2026-12-17T05:06:18Z uiautomator rerun-e4-03-qs-off.xml
+2026-12-17T05:06:18Z tap rerun-e4-03-qs-off desc:0/10 · Aus S 0 @ 793 640
+2026-12-17T05:06:24Z uiautomator rerun-e4-04-qs-after-off.xml
+2026-12-17T05:06:24Z screenshot rerun-e4-04-qs-after-off.png
+2026-12-17T05:06:28Z RERUN E4 reopen ambient after off, set active 7 + Sprache for persistent-state test
+2026-12-17T05:06:29Z tap rerun-e4-04-qs-after-off desc:Umgebung S 0 @ 285 871
+2026-12-17T05:06:35Z uiautomator rerun-e4-05-dialog-reopened.xml
+2026-12-17T05:06:35Z tap rerun-e4-05-dialog-reopened text:Sprache 0 @ 653 1632
+2026-12-17T05:06:38Z swipe 218 1184 -> 685 1184
+2026-12-17T05:06:46Z uiautomator rerun-e4-06-dialog-active7.xml
+2026-12-17T05:06:46Z screenshot rerun-e4-06-dialog-active7.png
+2026-12-17T05:06:52Z tap rerun-e4-06-dialog-active7 desc:Schließen 0 @ 813 527
+2026-12-17T05:07:00Z uiautomator rerun-e4-07-main-active.xml
+2026-12-17T05:07:00Z screenshot rerun-e4-07-main-active.png
+2026-12-17T05:07:00Z tap rerun-e4-07-main-active desc:Diagnose 0 @ 996 325
+2026-12-17T05:07:05Z uiautomator rerun-e4-08-diag.xml
+2026-12-17T05:07:06Z swipe 700 2100 -> 700 700
+2026-12-17T05:07:09Z uiautomator rerun-e4-09-faults.xml
+2026-12-17T05:07:09Z screenshot rerun-e4-09-faults.png
+2026-12-17T05:07:15Z RERUN E4 enable PERSISTENT_SETTINGS and DELAYED_RESPONSE via visible fault UI
+2026-12-17T05:07:15Z tap rerun-e4-09-faults text:Einstellungen bleiben erhalten 0 @ 540 1623
+2026-12-17T05:07:17Z tap rerun-e4-09-faults text:Verzögerte Antwort 0 @ 540 1749
+2026-12-17T05:07:19Z RERUN E4 inject DISCONNECT with persistent state armed
+2026-12-17T05:07:19Z tap rerun-e4-09-faults text:Verbindung trennen 0 @ 540 1371
+2026-12-17T05:07:26Z uiautomator rerun-e4-10-disconnected.xml
+2026-12-17T05:07:26Z screenshot rerun-e4-10-disconnected.png
+2026-12-17T05:07:31Z RERUN E4 clear DISCONNECT fault, reconnect via visible app
+2026-12-17T05:07:31Z tap rerun-e4-10-disconnected text:Verbindung trennen 0 @ 540 1424
+2026-12-17T05:07:33Z key KEYCODE_BACK
+2026-12-17T05:07:38Z uiautomator rerun-e4-11-connect.xml
+2026-12-17T05:07:38Z tap rerun-e4-11-connect text:Erneut verbinden 0 @ 540 828
+2026-12-17T05:07:51Z uiautomator rerun-e4-12-after-reconnect.xml
+2026-12-17T05:07:52Z screenshot rerun-e4-12-after-reconnect.png
+2026-12-17T05:07:58Z RERUN E4 check three surfaces: main, off tile QS subtitle, ambient dialog
+2026-12-17T05:07:58Z key KEYCODE_HOME
+2026-12-17T05:08:00Z swipe 900 10 -> 900 1800
+2026-12-17T05:08:01Z swipe 900 400 -> 900 1900
+2026-12-17T05:08:03Z swipe 900 900 -> 100 900
+2026-12-17T05:08:04Z swipe 900 900 -> 100 900
+2026-12-17T05:08:07Z uiautomator rerun-e4-14-off-surface.xml
+2026-12-17T05:08:08Z screenshot rerun-e4-14-off-surface.png
+2026-12-17T05:08:08Z tap rerun-e4-14-off-surface desc:Umgebung S 0 @ 285 871
+2026-12-17T05:08:14Z uiautomator rerun-e4-15-ambient-surface.xml
+2026-12-17T05:08:14Z screenshot rerun-e4-15-ambient-surface.png
+2026-12-17T05:08:21Z tap rerun-e4-15-ambient-surface desc:Schließen 0 @ 813 496
+2026-12-17T05:08:28Z uiautomator rerun-e4-16-main-for-export.xml
+2026-12-17T05:08:28Z tap rerun-e4-16-main-for-export desc:Diagnose 0 @ 996 325
+2026-12-17T05:08:32Z swipe 700 2100 -> 700 700
+2026-12-17T05:08:35Z uiautomator rerun-e4-17-export-ready.xml
+2026-12-17T05:08:35Z RERUN E4 export diagnostics timeline
+2026-12-17T05:08:35Z tap rerun-e4-17-export-ready text:Diagnose exportieren 0 @ 582 2211
+2026-12-17T05:08:37Z screenshot rerun-e4-18-export-snackbar.png
+2026-12-17T05:08:39Z uiautomator rerun-e4-18-export-snackbar.xml
+2026-12-17T05:08:58Z RERUN E6 setup: clear E4 persistent/delayed faults via visible UI
+2026-12-17T05:08:58Z swipe 700 700 -> 700 2100
+2026-12-17T05:09:01Z uiautomator rerun-e6-01-faults.xml
+2026-12-17T05:09:03Z key KEYCODE_BACK
+2026-12-17T05:09:09Z uiautomator rerun-e6-02-main.xml
+2026-12-17T05:09:09Z screenshot rerun-e6-02-main.png
+2026-12-17T05:09:14Z tap rerun-e6-02-main desc:Diagnose 0 @ 996 325
+2026-12-17T05:09:17Z swipe 700 2100 -> 700 700
+2026-12-17T05:09:21Z uiautomator rerun-e6-03-faults.xml
+2026-12-17T05:09:21Z tap rerun-e6-03-faults text:Einstellungen bleiben erhalten 0 @ 540 1623
+2026-12-17T05:09:23Z tap rerun-e6-03-faults text:Verzögerte Antwort 0 @ 540 1749
+2026-12-17T05:09:27Z uiautomator rerun-e6-04-faults-cleared.xml
+2026-12-17T05:09:31Z key KEYCODE_BACK
+2026-12-17T05:09:36Z uiautomator rerun-e6-05-main-before-active.xml
+2026-12-17T05:09:36Z tap rerun-e6-05-main-before-active text:Sprache 0 @ 290 2175
+2026-12-17T05:09:39Z swipe 100 1147 -> 636 1147
+2026-12-17T05:09:46Z uiautomator rerun-e6-06-main-active.xml
+2026-12-17T05:09:46Z screenshot rerun-e6-06-main-active.png
+2026-12-17T05:09:46Z tap rerun-e6-06-main-active desc:Diagnose 0 @ 996 325
+2026-12-17T05:09:50Z swipe 700 2100 -> 700 700
+2026-12-17T05:09:53Z uiautomator rerun-e6-07-faults.xml
+2026-12-17T05:09:53Z tap rerun-e6-07-faults text:Rückkehr schlägt fehl 0 @ 540 2001
+2026-12-17T05:09:56Z key KEYCODE_BACK
+2026-12-17T05:10:01Z uiautomator rerun-e6-08-main-before-off.xml
+2026-12-17T05:10:01Z tap rerun-e6-08-main-before-off text:Aus 0 @ 900 882
+2026-12-17T05:10:09Z uiautomator rerun-e6-09-restore-open-main.xml
+2026-12-17T05:10:10Z screenshot rerun-e6-09-restore-open-main.png
+2026-12-17T05:10:15Z RERUN E6 capture QS tile state with restore open
+2026-12-17T05:10:15Z key KEYCODE_HOME
+2026-12-17T05:10:17Z swipe 900 10 -> 900 1800
+2026-12-17T05:10:18Z swipe 900 400 -> 900 1900
+2026-12-17T05:10:20Z swipe 900 900 -> 100 900
+2026-12-17T05:10:21Z swipe 900 900 -> 100 900
+2026-12-17T05:10:24Z uiautomator rerun-e6-10-qs-restore-open.xml
+2026-12-17T05:10:24Z screenshot rerun-e6-10-qs-restore-open.png
+2026-12-17T05:10:25Z tap rerun-e6-10-qs-restore-open desc:Umgebung S 0 @ 285 871
+2026-12-17T05:10:31Z uiautomator rerun-e6-11-dialog-restore-open.xml
+2026-12-17T05:10:31Z screenshot rerun-e6-11-dialog-restore-open.png
+2026-12-17T05:10:42Z RERUN E6 cleanup: clear FAILED_RESTORE and retry via main view
+2026-12-17T05:10:42Z tap rerun-e6-11-dialog-restore-open desc:Schließen 0 @ 813 291
+2026-12-17T05:10:50Z uiautomator rerun-e6-12-main.xml
+2026-12-17T05:10:50Z tap rerun-e6-12-main desc:Diagnose 0 @ 996 325
+2026-12-17T05:10:53Z swipe 700 2100 -> 700 700
+2026-12-17T05:10:56Z uiautomator rerun-e6-13-faults.xml
+2026-12-17T05:10:56Z tap rerun-e6-13-faults text:Rückkehr schlägt fehl 0 @ 540 2001
+2026-12-17T05:10:59Z key KEYCODE_BACK
+2026-12-17T05:11:04Z uiautomator rerun-e6-14-main-retry.xml
+2026-12-17T05:11:04Z tap rerun-e6-14-main-retry text:Erneut versuchen 0 @ 289 993
+2026-12-17T05:11:11Z uiautomator rerun-e6-15-after-retry.xml
+2026-12-17T05:11:11Z screenshot rerun-e6-15-after-retry.png
+2026-12-17T05:11:17Z RERUN V6 setup: active 7 + Sprache, then open dialog over Settings
+2026-12-17T05:11:17Z tap rerun-e6-15-after-retry text:Sprache 0 @ 290 2175
+2026-12-17T05:11:19Z swipe 100 1147 -> 733 1147
+2026-12-17T05:11:27Z uiautomator rerun-v6-01-main-active.xml
+2026-12-17T05:11:27Z screenshot rerun-v6-01-main-active.png
+2026-12-17T05:11:27Z night no
+2026-12-17T05:11:34Z uiautomator rerun-v6-02-settings.xml
+2026-12-17T05:11:34Z screenshot rerun-v6-02-settings.png
+2026-12-17T05:11:40Z RERUN V6 real QS opened over Android Settings; open ambient dialog
+2026-12-17T05:11:40Z swipe 900 10 -> 900 1800
+2026-12-17T05:11:42Z swipe 900 400 -> 900 1900
+2026-12-17T05:11:43Z swipe 900 900 -> 100 900
+2026-12-17T05:11:45Z swipe 900 900 -> 100 900
+2026-12-17T05:11:48Z uiautomator rerun-v6-03-qs-over-settings.xml
+2026-12-17T05:11:48Z tap rerun-v6-03-qs-over-settings desc:Umgebung S 0 @ 285 871
+2026-12-17T05:11:54Z uiautomator rerun-v6-04-dialog-over-settings.xml
+2026-12-17T05:11:54Z screenshot v6-slider-dialog-rerun-light.png
+2026-12-17T05:12:06Z tap rerun-v6-04-dialog-over-settings desc:Schließen 0 @ 813 527
+2026-12-17T05:12:08Z RERUN V8 method: wm density 540 (320dp), font_scale 1.5, night yes
+2026-12-17T05:12:08Z density 540
+2026-12-17T05:12:10Z font_scale 1.5
+2026-12-17T05:12:12Z night yes
+2026-12-17T05:12:18Z swipe 900 10 -> 900 1800
+2026-12-17T05:12:20Z swipe 900 400 -> 900 1900
+2026-12-17T05:12:21Z swipe 900 900 -> 100 900
+2026-12-17T05:12:22Z swipe 900 900 -> 100 900
+2026-12-17T05:12:26Z uiautomator rerun-v8-01-qs.xml
+2026-12-17T05:12:26Z screenshot rerun-v8-01-qs.png
+2026-12-17T05:12:30Z RERUN V8 open ambient dialog at 320dp/font 1.5
+2026-12-17T05:12:30Z tap rerun-v8-01-qs desc:Umgebung S 0 @ 290 1125
+2026-12-17T05:12:37Z uiautomator rerun-v8-02-dialog.xml
+2026-12-17T05:12:37Z screenshot v8-narrow-large-font-rerun-dark.png
+2026-12-17T05:12:48Z tap rerun-v8-02-dialog desc:Schließen 0 @ 891 414
+2026-12-17T05:12:50Z RERUN V8 cleanup restore display
+2026-12-17T05:12:50Z density 420
+2026-12-17T05:12:52Z font_scale 1.0
+2026-12-17T05:12:54Z night no

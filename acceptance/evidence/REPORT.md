@@ -210,9 +210,9 @@ is still pending. OCR was used only to index evidence, not as visual acceptance.
 | V3 | `v3-active-level6-sprache-dark.png` | Dark | Main view `Stufe 6 bestätigt` with Sprache row visible. |
 | V4 | `v4-custom-eq-edit-light.png` | Light | Custom EQ editing view: Bass/Mitten/Höhen sliders, reset and activate buttons. |
 | V5 | `v5-both-real-tiles-qs-dark.png` | Dark | Real SystemUI QS page showing both `0/10 · Aus S` and `Umgebung S`. |
-| V6 | `v6-slider-dialog-BLOCKED-crash.png` | Light | **Blocked**: instead of a slider dialog, SystemUI/launcher background with `Klangraum Süd keeps stopping`; see `v6-crash-logcat.txt`. |
+| V6 | `v6-slider-dialog-rerun-light.png` | Light | **RERUN PASS**: fixed slider dialog over Android Settings. The earlier `v6-slider-dialog-BLOCKED-crash.png` is retained only as pre-fix history. |
 | V7 | `v7-restore-error-main-dark.png` | Dark | Main restore-error banner `Aus · Rückkehr offen` and retry button. |
-| V8 | `v8-narrow-large-font-BLOCKED-crash.png` | Dark, 540 density (320 dp), font 1.3 | **Blocked**: narrow/large-font crash dialog, not a usable slider dialog; see `v8-logcat.txt`. |
+| V8 | `v8-narrow-large-font-rerun-dark.png` | Dark, 540 density (320 dp), font 1.5 | **RERUN PASS**: usable fixed dialog with close, slider, level buttons and profile chips visible. The earlier `v8-narrow-large-font-BLOCKED-crash.png` is retained only as pre-fix history. |
 
 ## Android limits / blockers and environment notes
 
@@ -231,3 +231,111 @@ is still pending. OCR was used only to index evidence, not as visual acceptance.
    restored to 420 density, font 1.0, night no after V8.
 5. V6 and V8 are intentionally named `BLOCKED`: they are honest evidence of the
    failed dialog attempt, not successful acceptance screenshots.
+
+
+## RERUN — fixed tile dialog (2026-12-17 05:01–05:13 UTC)
+
+Fix under test: commit `82dd6d8` (`ComponentDialog` with a dialog-scoped
+`LifecycleRegistry` and `ViewModelStore` in `AmbientTileService`). Installed APK
+SHA-256 `c07d4dc771e089df60cc405a90951bc99b5b28e8050377e0c50d9636ef103f4b`
+(`rerun-apk.sha256`). External rules unchanged: emulator-5570 only, `adb -s`,
+real SystemUI, `exec-out screencap`, uiautomator dumps, no app-private commands.
+The original E1 baseline had already granted EQ consent; the rerun restored that
+baseline through the main view before operating the dialog.
+
+### E3 completion — PASS
+
+- Main view closed; opened real QS on the unlocked screen and opened
+  **Umgebung S**.
+- Chose **Sprache** and level **7** in the dialog:
+  `rerun-e3-14-dialog-7-sprache.xml` contains
+  `Simulation · Verbunden · Stufe 7 bestätigt` and the checked Sprache chip.
+- Closed the dialog, reopened QS/dialog:
+  `rerun-e3-17-dialog-retained.xml` still contains level 7 and checked Sprache.
+- Closed again, reopened QS and immediately tapped **0/10 · Aus S**:
+  `rerun-e3-18-qs-before-off.xml`, `rerun-e3-19-after-off.xml`,
+  `rerun-e3-19-after-off.png`.
+- Main view never started: `rerun-e3-19-window-after-off.txt` has
+  `mCurrentFocus=NotificationShade` and
+  `mFocusedApp=...NexusLauncherActivity`;
+  `rerun-e3-19-activities-after-off.txt` has no Klangraum MainActivity in the
+  resumed activity.
+
+### E4 completion — PASS
+
+Alternation:
+- Ambient dialog set level 5 + Sprache:
+  `rerun-e4-02-dialog-level5.xml`.
+- Off tile ended it: `rerun-e4-03-qs-off.xml`,
+  `rerun-e4-04-qs-after-off.xml`.
+- Ambient dialog set level 7 + Sprache again:
+  `rerun-e4-06-dialog-active7.xml`.
+- Visible diagnostics fault UI enabled PERSISTENT_SETTINGS and
+  DELAYED_RESPONSE, then DISCONNECT:
+  `rerun-e4-09-faults.xml`, `rerun-e4-10-disconnected.xml`. Cleared the
+  disconnect fault and used the visible reconnect button:
+  `rerun-e4-11-connect.xml`, `rerun-e4-12-after-reconnect.xml`.
+
+All three surfaces after reconnect:
+1. Main view: `rerun-e4-13-main-surface.png` — connected, honest OFF.
+2. Off tile in QS: `rerun-e4-14-off-surface.xml` /
+   `rerun-e4-14-off-surface.png` — label `0/10 · Aus S`, subtitle
+   `Simulation · Verbunden`.
+3. Ambient dialog via QS: `rerun-e4-15-ambient-surface.xml` /
+   `rerun-e4-15-ambient-surface.png` —
+   `Simulation · Verbunden · Aus angefordert · Gerätestatus unbekannt`, no
+   auto-activation.
+
+Actual command timeline (`rerun-e4-diagnostics.txt`, local copy of
+`/sdcard/Android/data/de.klangraum.sued/files/diagnostics/klangraum-diag-1797484114498.txt`;
+visible snackbar in `rerun-e4-18-export-snackbar.png`):
+- 05:04:23 TARGET_SET AWARENESS/7 → WRITE_ACKNOWLEDGED;
+- 05:05:22 TARGET_SET MUSIC (off) → WRITE_ACKNOWLEDGED;
+- 05:05:59 TARGET_SET AWARENESS/5 → WRITE_ACKNOWLEDGED;
+- 05:06:18 TARGET_SET MUSIC (off) → WRITE_ACKNOWLEDGED;
+- 05:06:37 TARGET_SET AWARENESS/7 → WRITE_ACKNOWLEDGED;
+- 05:06:54 neutral-profile write → WRITE_ACKNOWLEDGED;
+- 05:07:18 DISCONNECTED;
+- 05:07:37 reconnect, persistent read `AWARENESS attenuation=7`, then app
+  restore target MUSIC and final `READ_CONFIRMED mode=MUSIC` at 05:07:38.314.
+
+### E6 tile-display portion — PASS
+
+- Armed FAILED_RESTORE through the visible diagnostics UI, then tapped OFF.
+- Main: `rerun-e6-09-restore-open-main.xml` /
+  `rerun-e6-09-restore-open-main.png` —
+  `Simulation · Verbunden · Aus · Rückkehr offen`, banner and retry.
+- Real QS: `rerun-e6-10-qs-restore-open.xml` /
+  `rerun-e6-10-qs-restore-open.png` — off tile label `0/10 · Aus S` and
+  subtitle **`Aus · Rückkehr offen`**. The QS ambient tile itself keeps the
+  constant label `Umgebung S`.
+- Ambient dialog from QS: `rerun-e6-11-dialog-restore-open.xml` /
+  `rerun-e6-11-dialog-restore-open.png` — `Aus · Rückkehr offen`, explanatory
+  text and `Erneut versuchen`.
+- Cleared the fault and retried via the main view:
+  `rerun-e6-15-after-retry.xml`.
+
+### V6 and V8 confirmation
+
+- **V6** `v6-slider-dialog-rerun-light.png`: light mode, real QS opened over
+  Android Settings (`rerun-v6-02-settings.xml`,
+  `rerun-v6-03-qs-over-settings.xml`), fixed ambient dialog visible over that
+  non-Klangraum background. `rerun-v6-04-dialog-over-settings.xml` shows
+  level 7, slider, close, level buttons and profiles.
+- **V8** `v8-narrow-large-font-rerun-dark.png`: dark mode, method
+  `adb shell wm density 540` (1080 px / 540 dpi = 320 dp), `settings put
+  system font_scale 1.5`, `cmd uimode night yes`. The dialog opens and its
+  close button, level display, slider, ± controls and profile chips are
+  reachable; see `rerun-v8-02-dialog.xml`. Display restored to 420 / 1.0 /
+  night no (`rerun-final-display-settings.txt`).
+
+### Remaining limits
+
+- For a fresh/no-consent state, opening the EQ consent dialog from inside the
+  tile dialog can throw `WindowManager.BadTokenException` and kill the app
+  (`rerun-v8-logcat.txt` 05:02:43). The E1 baseline already had EQ consent, so
+  this rerun restored that consent through the main view before the dialog
+  tests; no later FATAL appears in the log. The consent-from-tile path remains
+  an app defect outside the completed acceptance baseline.
+- The ambient QS tile itself has no dynamic subtitle; honest restore detail is
+  exposed by the off-tile subtitle and by the ambient dialog.

@@ -1,0 +1,2 @@
+total 12
+-rw-rw---- 1 u0_a257 ext_data_rw 5927 2026-12-17 05:08 klangraum-diag-1797484114498.txt
