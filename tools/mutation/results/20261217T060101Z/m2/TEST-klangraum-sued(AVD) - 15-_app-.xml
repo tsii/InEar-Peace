@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="de.klangraum.sued.KlangraumU01U24Test" tests="24" failures="4" errors="0" skipped="0" time="268.99" timestamp="2026-12-17T06:14:59" hostname="localhost">
+  <properties>
+    <property name="device" value="klangraum-sued(AVD) - 15" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="u01_ersterStartOhneHardwareBerechtigungVerweigert" classname="de.klangraum.sued.KlangraumU01U24Test" time="7.111" />
+  <testcase name="u02_simulationAuswaehlenUndStufeSechs" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.62" />
+  <testcase name="u03_minusPlusUndGrenzen" classname="de.klangraum.sued.KlangraumU01U24Test" time="11.925" />
+  <testcase name="u04_neutralZuSpracheGeraeteEqKorrekt" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.57" />
+  <testcase name="u05_droehnenSanfteHoehenCustomEqUndReset" classname="de.klangraum.sued.KlangraumU01U24Test" time="11.175" />
+  <testcase name="u06_launcherOeffnenSetztNeutralGenauEinmal" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.823" />
+  <testcase name="u07_rotationResumeUndKachelDialogSchreibenNicht" classname="de.klangraum.sued.KlangraumU01U24Test" time="11.047" />
+  <testcase name="u08_ausStelltMWiederholtKeinSchreiben" classname="de.klangraum.sued.KlangraumU01U24Test" time="17.256">
+    <failure>androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 8000 ms
+at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+at de.klangraum.sued.Harness.waitUntil(TestHarness.kt:347)
+at de.klangraum.sued.Harness.waitForSim(TestHarness.kt:546)
+at de.klangraum.sued.Harness.waitForSim$default(TestHarness.kt:545)
+at de.klangraum.sued.KlangraumU01U24Test.u08_ausStelltMWiederholtKeinSchreiben(KlangraumU01U24Test.kt:319)
+</failure>
+  </testcase>
+  <testcase name="u09_schiebereglerAufNullStelltBaselineWieder" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.515" />
+  <testcase name="u10_kachelDialogSteuertUndHauptansichtUebernimmt" classname="de.klangraum.sued.KlangraumU01U24Test" time="10.067" />
+  <testcase name="u11_produktiverAusKachelPfad" classname="de.klangraum.sued.KlangraumU01U24Test" time="17.127">
+    <failure>androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 8000 ms
+at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+at de.klangraum.sued.Harness.waitUntil(TestHarness.kt:347)
+at de.klangraum.sued.Harness.waitForSim(TestHarness.kt:546)
+at de.klangraum.sued.Harness.waitForSim$default(TestHarness.kt:545)
+at de.klangraum.sued.KlangraumU01U24Test.u11_produktiverAusKachelPfad(KlangraumU01U24Test.kt:404)
+</failure>
+  </testcase>
+  <testcase name="u12_bewussterAppAufrufAusAusSchreibtNicht" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.769" />
+  <testcase name="u13_verbindungswegGeraetBehaeltAnpassungRueckkehrNachM" classname="de.klangraum.sued.KlangraumU01U24Test" time="10.095" />
+  <testcase name="u14_fremdprofilBleibtUndAusStelltXWieder" classname="de.klangraum.sued.KlangraumU01U24Test" time="10.895" />
+  <testcase name="u15_ausWaehrendSchiebereglerEntwurfKeineWiederbelebung" classname="de.klangraum.sued.KlangraumU01U24Test" time="18.532">
+    <failure>androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 8000 ms
+at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+at de.klangraum.sued.Harness.waitUntil(TestHarness.kt:347)
+at de.klangraum.sued.Harness.waitUntil$default(TestHarness.kt:346)
+at de.klangraum.sued.KlangraumU01U24Test.u15_ausWaehrendSchiebereglerEntwurfKeineWiederbelebung(KlangraumU01U24Test.kt:532)
+</failure>
+  </testcase>
+  <testcase name="u16_fremdwechselKeineGegenwehrUndSichtbarerStatus" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.87" />
+  <testcase name="u17_gestoerteRueckkehrOffenUndRetry" classname="de.klangraum.sued.KlangraumU01U24Test" time="17.624">
+    <failure>androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 8000 ms
+at androidx.compose.ui.test.AndroidComposeUiTestEnvironment$AndroidComposeUiTestImpl.waitUntil(ComposeUiTest.android.kt:504)
+at androidx.compose.ui.test.junit4.AndroidComposeTestRule.waitUntil(AndroidComposeTestRule.android.kt:339)
+at de.klangraum.sued.Harness.waitUntil(TestHarness.kt:347)
+at de.klangraum.sued.Harness.waitUntil$default(TestHarness.kt:346)
+at de.klangraum.sued.KlangraumU01U24Test.u17_gestoerteRueckkehrOffenUndRetry(KlangraumU01U24Test.kt:586)
+</failure>
+  </testcase>
+  <testcase name="u18_geraetOhneEqReglerNutzbarKeinEqKommando" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.514" />
+  <testcase name="u19_falschesModellSichereGrenzenUndWegZurueck" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.788" />
+  <testcase name="u20_dupUndOtherOhneWirkung" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.763" />
+  <testcase name="u21_simulationZurueckKeineSimuliertenErfolge" classname="de.klangraum.sued.KlangraumU01U24Test" time="10.317" />
+  <testcase name="u23_diagnoseRedaktionUndLokalerExport" classname="de.klangraum.sued.KlangraumU01U24Test" time="9.642" />
+  <testcase name="u24_beideKachelnHinzufuegenSystemdialogUndFallback" classname="de.klangraum.sued.KlangraumU01U24Test" time="15.565" />
+  <testcase name="u22_schmalerDialogGrosserSchriftAlleAktionenErreichbar" classname="de.klangraum.sued.U22DialogLayoutTest" time="1.433" />
+</testsuite>

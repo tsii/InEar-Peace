@@ -1,0 +1,58 @@
+mutation run start 2026-12-17T06:01:01Z emulator=emulator-5570 out=tools/mutation/results/20261217T060101Z
+=== [original] 06:01:01Z ===
+  gradle rc=0 (rc!=0 means failures/crashes present)
+=== [m1] 06:05:13Z ===
+  FAIL KlangraumU01U24Test.u02_simulationAuswaehlenUndStufeSechs: 
+  FAIL KlangraumU01U24Test.u03_minusPlusUndGrenzen: 
+  FAIL KlangraumU01U24Test.u08_ausStelltMWiederholtKeinSchreiben: 
+  FAIL KlangraumU01U24Test.u11_produktiverAusKachelPfad: 
+  FAIL KlangraumU01U24Test.u13_verbindungswegGeraetBehaeltAnpassungRueckkehrNachM: 
+  FAIL KlangraumU01U24Test.u14_fremdprofilBleibtUndAusStelltXWieder: 
+  FAIL KlangraumU01U24Test.u17_gestoerteRueckkehrOffenUndRetry: 
+  FAIL KlangraumU01U24Test.u18_geraetOhneEqReglerNutzbarKeinEqKommando: 
+  gradle rc=1 (rc!=0 means failures/crashes present)
+=== [m2] 06:10:20Z ===
+  FAIL KlangraumU01U24Test.u08_ausStelltMWiederholtKeinSchreiben: 
+  FAIL KlangraumU01U24Test.u11_produktiverAusKachelPfad: 
+  FAIL KlangraumU01U24Test.u15_ausWaehrendSchiebereglerEntwurfKeineWiederbelebung: 
+  FAIL KlangraumU01U24Test.u17_gestoerteRueckkehrOffenUndRetry: 
+  gradle rc=1 (rc!=0 means failures/crashes present)
+=== [m3] 06:15:00Z ===
+  FAIL KlangraumU01U24Test.u02_simulationAuswaehlenUndStufeSechs: 
+  FAIL KlangraumU01U24Test.u03_minusPlusUndGrenzen: 
+  FAIL KlangraumU01U24Test.u04_neutralZuSpracheGeraeteEqKorrekt: 
+  FAIL KlangraumU01U24Test.u05_droehnenSanfteHoehenCustomEqUndReset: 
+  FAIL KlangraumU01U24Test.u06_launcherOeffnenSetztNeutralGenauEinmal: 
+  FAIL KlangraumU01U24Test.u07_rotationResumeUndKachelDialogSchreibenNicht: 
+  FAIL KlangraumU01U24Test.u08_ausStelltMWiederholtKeinSchreiben: 
+  FAIL KlangraumU01U24Test.u09_schiebereglerAufNullStelltBaselineWieder: 
+  FAIL KlangraumU01U24Test.u10_kachelDialogSteuertUndHauptansichtUebernimmt: 
+  FAIL KlangraumU01U24Test.u11_produktiverAusKachelPfad: 
+  FAIL KlangraumU01U24Test.u12_bewussterAppAufrufAusAusSchreibtNicht: 
+  FAIL KlangraumU01U24Test.u13_verbindungswegGeraetBehaeltAnpassungRueckkehrNachM: 
+  FAIL KlangraumU01U24Test.u14_fremdprofilBleibtUndAusStelltXWieder: 
+  FAIL KlangraumU01U24Test.u15_ausWaehrendSchiebereglerEntwurfKeineWiederbelebung: 
+  FAIL KlangraumU01U24Test.u16_fremdwechselKeineGegenwehrUndSichtbarerStatus: 
+  FAIL KlangraumU01U24Test.u17_gestoerteRueckkehrOffenUndRetry: 
+  FAIL KlangraumU01U24Test.u18_geraetOhneEqReglerNutzbarKeinEqKommando: 
+  FAIL KlangraumU01U24Test.u19_falschesModellSichereGrenzenUndWegZurueck: 
+  FAIL KlangraumU01U24Test.u20_dupUndOtherOhneWirkung: 
+  FAIL KlangraumU01U24Test.u21_simulationZurueckKeineSimuliertenErfolge: 
+  FAIL KlangraumU01U24Test.u23_diagnoseRedaktionUndLokalerExport: 
+  FAIL KlangraumU01U24Test.u24_beideKachelnHinzufuegenSystemdialogUndFallback: 
+  gradle rc=1 (rc!=0 means failures/crashes present)
+=== [m4] 06:22:31Z ===
+  FAIL KlangraumU01U24Test.u06_launcherOeffnenSetztNeutralGenauEinmal: 
+  gradle rc=1 (rc!=0 means failures/crashes present)
+=== [m5] 06:26:48Z ===
+  FAIL KlangraumU01U24Test.u04_neutralZuSpracheGeraeteEqKorrekt: 
+  FAIL KlangraumU01U24Test.u06_launcherOeffnenSetztNeutralGenauEinmal: 
+  FAIL KlangraumU01U24Test.u07_rotationResumeUndKachelDialogSchreibenNicht: 
+  FAIL KlangraumU01U24Test.u09_schiebereglerAufNullStelltBaselineWieder: 
+  gradle rc=1 (rc!=0 means failures/crashes present)
+=== [m6] 06:31:26Z ===
+  FAIL KlangraumU01U24Test.u17_gestoerteRueckkehrOffenUndRetry: 
+  gradle rc=1 (rc!=0 means failures/crashes present)
+=== [original-final] 06:35:47Z ===
+  gradle rc=0 (rc!=0 means failures/crashes present)
+mutation run end 2026-12-17T06:39:54Z
