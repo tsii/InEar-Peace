@@ -1,0 +1,81 @@
+Tile-dialog lifecycle fix — external verification summary
+========================================================
+Date: 2026-12-17 (UTC)
+Device: emulator-5570 only, AVD klangraum-sued, API 35.
+APK: app/build/outputs/apk/debug/app-debug.apk
+SHA-256: c07d4dc771e089df60cc405a90951bc99b5b28e8050377e0c50d9636ef103f4b
+
+Root cause
+----------
+AmbientTileService hosted a ComposeView in a plain android.app.Dialog created
+from the TileService context. Such a dialog has no ViewTreeLifecycleOwner, so
+Compose crashed as soon as the ComposeView was attached:
+  java.lang.IllegalStateException: ViewTreeLifecycleOwner not found from
+  androidx.compose.ui.platform.ComposeView
+Existing evidence: e3-crash-logcat.txt:180111-180145 and
+v6-crash-logcat.txt:177897-177931 (FATAL EXCEPTION on the real QS tap path).
+
+Fix
+---
+AmbientTileService.kt:90-118 now uses androidx.activity.ComponentDialog.
+ComponentDialog owns a real dialog-scoped LifecycleRegistry driven by the
+actual dialog window (ON_CREATE/ON_RESUME/ON_DESTROY) and installs the ViewTree
+lifecycle and saved-state owners on the decor view. A real dialog-owned
+ViewModelStore is additionally installed via setViewTreeViewModelStoreOwner
+(AmbientTileService.kt:31-34, 107-115) and cleared on dismiss. No fake
+lifecycle is involved. The isLocked guard is unchanged (line 83).
+
+OffTileService.kt:68-105 now maps the real AppUiState to the Tile API:
+  - STATE_ACTIVE when connected and ambient is on (level > 0),
+  - STATE_INACTIVE when connected and ambient is off,
+  - STATE_UNAVAILABLE when no connection can carry the off action,
+  - setStateDescription + QS subtitle with non-level connection/simulator text
+    ("Simulation · Verbunden", "Kein Gerät ausgewählt", ...), plus
+    "Aus · Rückkehr offen" when a restore is open.
+The action label stays constant "0/10 · Aus S" and never shows the level.
+
+Both tile services are non-active (no META_DATA_ACTIVE_TILE): the system binds
+them whenever QS is visible, onStartListening renders the current state and
+every later AppViewModel emission calls updateTile() (AmbientTileService.kt:
+65-73, OffTileService.kt:44-52). requestListeningState is only honoured for
+active tiles and is therefore intentionally not used.
+
+External QS verification (unlocked screen, real SystemUI)
+---------------------------------------------------------
+1. Added/located both real QS tiles on page 3, tapped "Umgebung S".
+   - fix-dialog-04-dialog-open.png/.xml — dialog opens (first smoke).
+   - fix-dialog-09-dialog-connected.png/.xml — dialog opens while connected.
+   - fix-dialog-17-final-dialog.png/.xml — final smoke after reinstall.
+   - fix-dialog-04-logcat.txt, fix-dialog-09-logcat.txt,
+     fix-dialog-12-logcat.txt, fix-dialog-17-final-logcat.txt:
+     no FATAL EXCEPTION, no ViewTreeLifecycleOwner-not-found, no app crash.
+2. Operated level and profile inside the dialog:
+   - fix-dialog-10-level7.png/.xml — "Stufe 7 bestätigt" after slider drag.
+   - fix-dialog-11-profile.png/.xml — "Sprache" radio checked (level 7 stays).
+   - fix-dialog-12-after-close.png/.xml — dialog collapsed/closed; main view
+     shows 7 and Sprache; no crash.
+3. Off-tile honest state in real QS:
+   - fix-dialog-08-qs-connected.png/.xml — label "0/10 · Aus S", subtitle
+     "Simulation · Verbunden" (no level).
+   - fix-dialog-13-systemui-dump.txt:836 — off tile state=2 (STATE_ACTIVE)
+     while level 7 was on; stateDescription/secondaryLabel carry no level.
+   - fix-dialog-14-qs-after-off.png/.xml and fix-dialog-14-systemui-dump.txt:836
+     — after tapping the off tile, state=1 (STATE_INACTIVE); label unchanged.
+   - fix-dialog-16-qs-unavailable.png/.xml and
+     fix-dialog-16-systemui-dump.txt:836 — without a selected/connected device,
+     state=0 (STATE_UNAVAILABLE), subtitle "Kein Gerät ausgewählt".
+   - fix-dialog-15-dialog-after-off.* — reopened dialog after off; no crash.
+4. The connected test task removed the target package afterwards; the same APK
+   was reinstalled (adb install -r, Success) and the final QS dialog smoke was
+   repeated (fix-dialog-17-*).
+
+Test suites (ANDROID_SERIAL=emulator-5570)
+------------------------------------------
+Command:
+  ANDROID_SERIAL=emulator-5570 ./gradlew :app:connectedDebugAndroidTest :app:testDebugUnitTest --no-daemon
+Result: BUILD SUCCESSFUL
+- connectedDebugAndroidTest: 24/24, 0 failures, 0 skipped
+  (app/build/outputs/androidTest-results/connected/debug/TEST-klangraum-sued(AVD) - 15-_app-.xml)
+- testDebugUnitTest: 49/49, 0 failures, 0 skipped
+  (app/build/test-results/testDebugUnitTest/TEST-*.xml)
+Raw Gradle output: fix-dialog-tests.txt

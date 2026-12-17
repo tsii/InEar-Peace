@@ -5,10 +5,14 @@ import android.graphics.drawable.Icon
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import android.view.Window
+import androidx.activity.ComponentDialog
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import de.klangraum.sued.R
 import de.klangraum.sued.app.AppUiState
 import de.klangraum.sued.app.AppViewModel
@@ -24,6 +28,11 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 
+/** A dialog-scoped, real [ViewModelStoreOwner]; cleared when the dialog goes away. */
+private class DialogViewModelStoreOwner : ViewModelStoreOwner {
+    override val viewModelStore: ViewModelStore = ViewModelStore()
+}
+
 /**
  * "Umgebung S" quick-settings tile (WS5b).
  *
@@ -32,6 +41,20 @@ import kotlinx.coroutines.launch
  * - Unlocked tap opens the WS5a [AmbientDialogContent] in a dialog; locked tap
  *   does nothing (no dialog, no activation).
  * - onStopListening cancels the state collector.
+ *
+ * Lifecycle fix: the dialog is an [androidx.activity.ComponentDialog], not a
+ * plain [android.app.Dialog]. ComponentDialog owns a real dialog-scoped
+ * LifecycleRegistry (ON_CREATE/ON_RESUME/ON_DESTROY driven by the actual
+ * dialog window) and installs the ViewTree lifecycle + saved-state owners that
+ * Compose requires on the decor view. It does not install a
+ * ViewModelStoreOwner, so a real [ViewModelStore] owned by this dialog is set
+ * on the decor view as well. No fake lifecycle is involved.
+ *
+ * Refresh: this is a non-active tile (no META_DATA_ACTIVE_TILE), so the system
+ * binds it whenever QS is visible. onStartListening renders the current state
+ * and every later AppViewModel emission calls updateTile(). The static
+ * requestListeningState API is only honoured for active tiles and is therefore
+ * intentionally not used here.
  */
 class AmbientTileService : TileService() {
 
@@ -65,8 +88,9 @@ class AmbientTileService : TileService() {
         UiHostRegistry.host ?: AppViewModel.getInstance(applicationContext)
 
     private fun createDialog(host: UiHost): Dialog {
-        val dialog = Dialog(this)
+        val dialog = ComponentDialog(this)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        val viewModelStoreOwner = DialogViewModelStoreOwner()
         val composeView = ComposeView(this).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow)
             setContent {
@@ -80,8 +104,16 @@ class AmbientTileService : TileService() {
                 }
             }
         }
+        // ComponentDialog.setContentView installs the real lifecycle and
+        // saved-state owners on the decor view; add the ViewModelStore owner.
         dialog.setContentView(composeView)
-        dialog.setOnDismissListener { composeView.disposeComposition() }
+        dialog.window?.decorView?.let { decorView ->
+            decorView.setViewTreeViewModelStoreOwner(viewModelStoreOwner)
+        }
+        dialog.setOnDismissListener {
+            composeView.disposeComposition()
+            viewModelStoreOwner.viewModelStore.clear()
+        }
         return dialog
     }
 

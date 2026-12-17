@@ -1,0 +1,203 @@
+--------- beginning of main
+12-17 04:41:17.024   441   441 D audioserver: logFgsApiBegin: FGS Logger Transaction failed, -129
+12-17 04:41:17.025   580   880 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 15
+12-17 04:41:17.026   441   544 D AudioFlinger: mixer(0x70258a0cf8e0) throttle end: throttle time(39)
+12-17 04:41:17.043   817  1008 D EGL_emulation: app_time_stats: avg=17.84ms min=15.23ms max=82.23ms count=59
+12-17 04:41:17.044  4176  4176 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-17 04:41:17.096  1279  1509 D EGL_emulation: app_time_stats: avg=1493.69ms min=11.87ms max=10370.46ms count=7
+--------- beginning of system
+12-17 04:41:17.107   580  1473 D CoreBackPreview: Window{d2d3d6e u0 de.klangraum.sued}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@7883e88, mPriority=0, mIsAnimationCallback=false}
+12-17 04:41:17.184   441   544 D audioserver: logFgsApiEnd: FGS Logger Transaction failed, -129
+12-17 04:41:17.236   580   693 I ImeTracker: de.klangraum.sued:2d1318e: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-17 04:41:17.236   580   693 I ImeTracker: de.klangraum.sued:2d1318e: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-17 04:41:17.237  1282  1282 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():3157 
+12-17 04:41:17.237  1282  1282 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 0, locked = false
+12-17 04:41:17.237  1282  1282 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=de.klangraum.sued, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-17 04:41:17.237  1282  1282 I GoogleInputMethodService: GoogleInputMethodService.updateDeviceLockedStatus():2248 repeatCheckTimes = 1, locked = false
+12-17 04:41:17.237  1282  1282 I AndroidIME: InputBundleManager.loadActiveInputBundleId():450 loadActiveInputBundleId: und-Latn-x-password, password
+12-17 04:41:17.238   580   880 W PackageConfigPersister: App-specific configuration not found for packageName: de.klangraum.sued and userId: 0
+12-17 04:41:17.305   452   452 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-17 04:41:17.546   817  1008 D EGL_emulation: app_time_stats: avg=12989.60ms min=12989.60ms max=12989.60ms count=1
+12-17 04:41:17.710   817   817 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=com.android.systemui.back.domain.interactor.BackActionInteractor$callback$2@84a8df
+12-17 04:41:17.711   580  1821 D CoreBackPreview: Window{8ea7061 u0 NotificationShade}: Setting back callback null
+12-17 04:41:17.712   487  2549 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:17.730   817   817 D ZenModeController: Removed callback class com.android.systemui.qs.tiles.DndTile$3
+12-17 04:41:17.731   381   448 I netd    : tetherGetStats() -> {[]} <0.47ms>
+12-17 04:41:17.733   817   972 D ControlsListingControllerImpl: Unsubscribing callback
+12-17 04:41:17.733   817   817 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@3e82269
+12-17 04:41:17.734   817   817 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@a88d4ee
+12-17 04:41:17.734   817   972 D ControlsListingControllerImpl: Unsubscribing callback
+12-17 04:41:17.735   817   817 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@61dd05e
+12-17 04:41:17.735   817   817 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@6e28c3f
+12-17 04:41:17.736   817   972 D ControlsListingControllerImpl: Unsubscribing callback
+12-17 04:41:17.737   817   817 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@ceb190c
+12-17 04:41:17.738   817   817 D DLObserver: remove listener: com.android.systemui.dock.DockManagerExtensionsKt$retrieveIsDocked$1$callback$1@d038255
+12-17 04:41:20.063   390  3523 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 892160
+12-17 04:41:20.120  4462  4462 W BpBinder: Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-17 04:41:20.120  4462  4462 W ProcessState: Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-17 04:41:20.131   172   172 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-17 04:41:20.131  4462  4463 I Gralloc4: mapper 4.x is not supported
+--------- beginning of kernel
+12-17 04:41:20.266     0     0 I servicemanager: Caller(pid=4462,uid=2000,sid=u:r:shell:s0) Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest. No alternative instances declared in VINTF.
+12-17 04:41:20.409  4464  4464 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-17 04:41:20.413  4464  4464 I AndroidRuntime: Using default boot image
+12-17 04:41:20.413  4464  4464 I AndroidRuntime: Leaving lock profiling enabled
+12-17 04:41:20.415  4464  4464 I app_process: Core platform API reporting enabled, enforcing=false
+12-17 04:41:20.415  4464  4464 I app_process: Using CollectorTypeCMC GC.
+12-17 04:41:20.468  4464  4464 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-17 04:41:20.475  4464  4464 D nativeloader: Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-17 04:41:20.475  4464  4464 D app_process: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+12-17 04:41:20.475  4464  4464 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+12-17 04:41:20.476  4464  4464 D nativeloader: Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-17 04:41:20.476  4464  4464 D nativeloader: Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+12-17 04:41:20.477  4464  4464 W app_process: Unexpected CPU variant for x86: x86_64.
+12-17 04:41:20.477  4464  4464 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-17 04:41:20.478  4464  4464 W app_process: ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*724373495]#PCL[/system/framework/android.test.mock.jar*1452759902]} | PCL[])
+12-17 04:41:20.479  4464  4464 W app_process: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*2496447986]#PCL[/system/framework/android.test.base.jar*724373495]} | PCL[/system/framework/android.test.runner.jar*2496447986])
+12-17 04:41:20.492  4464  4464 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-17 04:41:20.492  4464  4464 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-17 04:41:20.494  4464  4464 D UiAutomationConnection: Created on user UserHandle{0}
+12-17 04:41:20.494  4464  4464 I UiAutomation: Initialized for user 0 on display 0
+12-17 04:41:20.494  4464  4464 W UiAutomation: Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-17 04:41:20.495   580  1473 D AccessibilityManagerService: changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-17 04:41:20.495   580  1473 I UiAutomationManager: Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation, flags=0x0) when called by user 0
+12-17 04:41:20.495   580  1473 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-17 04:41:20.496  1380  2977 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-17 04:41:20.496  1380  1525 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-17 04:41:20.496  1380  1525 I AiAiEcho: EchoTargets: 
+12-17 04:41:20.496  1380  1525 I AiAiEcho: Filtered by AiAi flag check: 
+12-17 04:41:20.496  1380  1525 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-17 04:41:20.496  1380  1525 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-17 04:41:20.496   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.496   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.496   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.497  1380  1525 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-17 04:41:20.497   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.497  1380  1525 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-17 04:41:20.497   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.497  1380  1525 I AiAiEcho: EchoTargets: 
+12-17 04:41:20.497  1380  1525 I AiAiEcho: Filtered by AiAi flag check: 
+12-17 04:41:20.497  1380  1525 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-17 04:41:20.497   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.497  1380  1525 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-17 04:41:20.497  4464  4476 V UiAutomation: Init UiAutomation@ecb655f[id=15, displayId=0, flags=0]
+12-17 04:41:20.497   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.497   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.497  1380  1525 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-17 04:41:20.497  1380  1525 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-17 04:41:20.497   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.497  1380  1525 I AiAiEcho: EchoTargets: 
+12-17 04:41:20.497  1380  1525 I AiAiEcho: Filtered by AiAi flag check: 
+12-17 04:41:20.497  1380  1525 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-17 04:41:20.497   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.498  1380  1525 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-17 04:41:20.498  1380  1525 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-17 04:41:20.498   580  1473 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-17 04:41:20.499   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.499   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.499   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.499  1380  1525 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-17 04:41:20.499   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.499   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.499  1380  2204 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-17 04:41:20.499   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.499   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.499   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.499  1380  1525 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-17 04:41:20.499   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.499   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.499   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.499   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.499   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.499   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.499   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:20.499   580   580 D BatterySaverPolicy: accessibility changed to true, updating policy.
+12-17 04:41:20.499  1380  1525 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-17 04:41:20.500  1380  1525 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-17 04:41:20.500  1380  1525 I AiAiEcho: EchoTargets: 
+12-17 04:41:20.500  1380  1525 I AiAiEcho: Filtered by AiAi flag check: 
+12-17 04:41:20.500  1380  1525 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-17 04:41:20.501  1380  1525 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-17 04:41:20.501  1380  1525 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-17 04:41:20.501  1380  1525 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-17 04:41:20.501  1380  1525 I AiAiEcho: EchoTargets: 
+12-17 04:41:20.501  1380  1525 I AiAiEcho: Filtered by AiAi flag check: 
+12-17 04:41:20.501  1380  1525 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-17 04:41:20.501  1121  1177 D AccessibilitySourceService: enabled a11y services count 0
+12-17 04:41:20.501  1380  1525 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-17 04:41:20.501  1121  1177 D AccessibilitySourceService: a11y source sending 0 issue to sc
+12-17 04:41:20.501  1380  1525 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-17 04:41:20.502   580  1473 D SafetySourceDataValidat: No cert check requested for package com.google.android.permissioncontroller
+12-17 04:41:20.502  1380  1525 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-17 04:41:20.502  1380  1525 I AiAiEcho: EchoTargets: 
+12-17 04:41:20.502  1380  1525 I AiAiEcho: Filtered by AiAi flag check: 
+12-17 04:41:20.502  1380  1525 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-17 04:41:20.502  1380  1525 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-17 04:41:20.502  1380  1525 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-17 04:41:20.503  1380  1525 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-17 04:41:20.503  1380  1525 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-17 04:41:20.503  1279  1279 D SsBaseTemplateCard: No text view can be set up
+12-17 04:41:20.503  1279  1279 D SsBaseTemplateCard: Passed-in item info is null
+12-17 04:41:20.503  1279  1279 D SsBaseTemplateCard: Passed-in item info is null
+12-17 04:41:20.503  1279  1279 D SsBaseTemplateCard: Passed-in item info is null
+12-17 04:41:20.503  1279  1279 I SsBaseTemplateCard: Secondary card pane is null
+12-17 04:41:20.503  1380  1525 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-17 04:41:20.504   817   817 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-17 04:41:20.504   817   817 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-17 04:41:20.504   817   817 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-17 04:41:20.504   817   817 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-17 04:41:20.504  1279  1279 D SsBaseTemplateCard: No text view can be set up
+12-17 04:41:20.504  1279  1279 D SsBaseTemplateCard: Passed-in item info is null
+12-17 04:41:20.504  1279  1279 D SsBaseTemplateCard: Passed-in item info is null
+12-17 04:41:20.504  1279  1279 D SsBaseTemplateCard: Passed-in item info is null
+12-17 04:41:20.504  1279  1279 I SsBaseTemplateCard: Secondary card pane is null
+12-17 04:41:21.184   817  1008 D EGL_emulation: app_time_stats: avg=3637.28ms min=3637.28ms max=3637.28ms count=1
+12-17 04:41:21.560  4464  4464 W AccessibilityNodeInfoDumper: Fetch time: 53ms
+12-17 04:41:21.561   580  1473 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-17 04:41:21.561   580  1473 D AccessibilityManagerService: restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-17 04:41:21.561  1380  1392 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-17 04:41:21.562   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:21.562   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:21.562   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:21.562   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:21.562   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:21.562   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:21.562   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:21.562   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:21.562   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:21.562   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:21.562   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:21.562   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:21.562   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:21.562   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:21.562   580   580 W IPCThreadState: Sending oneway calls to frozen process.
+12-17 04:41:21.562   580   580 D BatterySaverPolicy: accessibility changed to false, updating policy.
+12-17 04:41:21.562  4464  4464 D AndroidRuntime: Shutting down VM
+12-17 04:41:21.563  1380  1525 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-17 04:41:21.563  1380  1525 I AiAiEcho: EchoTargets: 
+12-17 04:41:21.563  1380  1525 I AiAiEcho: Filtered by AiAi flag check: 
+12-17 04:41:21.563  1380  1525 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-17 04:41:21.564  1380  1525 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-17 04:41:21.564  1380  1525 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-17 04:41:21.564  1380  1525 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-17 04:41:21.564  1380  1525 I AiAiEcho: EchoTargets: 
+12-17 04:41:21.564  1380  1525 I AiAiEcho: Filtered by AiAi flag check: 
+12-17 04:41:21.564  1380  1525 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-17 04:41:21.564  1380  1525 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-17 04:41:21.564  1380  1525 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-17 04:41:21.564  1380  1525 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-17 04:41:21.565  1380  1525 I AiAiEcho: EchoTargets: 
+12-17 04:41:21.565  1380  1525 I AiAiEcho: Filtered by AiAi flag check: 
+12-17 04:41:21.565  1380  1525 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-17 04:41:21.565  1380  1525 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+12-17 04:41:21.565  1380  1525 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-17 04:41:21.565  1380  1525 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-17 04:41:21.565   817   817 D SsMediaDataProvider: Forwarding Smartspace updates []
+12-17 04:41:21.565  1380  1525 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-17 04:41:21.566   817   817 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-17 04:41:21.566  1380  1525 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-17 04:41:21.566  1279  1279 D SsBaseTemplateCard: No text view can be set up
+12-17 04:41:21.566  1279  1279 D SsBaseTemplateCard: Passed-in item info is null
+12-17 04:41:21.566  1279  1279 D SsBaseTemplateCard: Passed-in item info is null
+12-17 04:41:21.566  1279  1279 D SsBaseTemplateCard: Passed-in item info is null
+12-17 04:41:21.566  1279  1279 I SsBaseTemplateCard: Secondary card pane is null
