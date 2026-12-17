@@ -72,6 +72,24 @@ class StateStore(context: Context) {
         }.apply()
     }
 
+    /**
+     * Simulator-scoped durable controller snapshot. Lives only in the separate
+     * [PREFS_SIM] namespace so simulated restores can never leak into the
+     * real-device namespace (and vice versa).
+     */
+    fun loadSimDurable(): DurableState? =
+        DurableCodec.decode(simPrefs.getString(KEY_SIM_DURABLE_SNAPSHOT, null))
+
+    fun saveSimDurable(state: DurableState?) {
+        simPrefs.edit().apply {
+            if (state == null) {
+                remove(KEY_SIM_DURABLE_SNAPSHOT)
+            } else {
+                putString(KEY_SIM_DURABLE_SNAPSHOT, DurableCodec.encode(state))
+            }
+        }.apply()
+    }
+
     /** Simulator selection — only ever set by a conscious diagnostics action. */
     var simulatorEnabled: Boolean
         get() = simPrefs.getBoolean(KEY_SIM_ENABLED, false)
@@ -104,5 +122,6 @@ class StateStore(context: Context) {
         private const val KEY_CUSTOM_TREBLE = "custom_eq_treble"
         private const val KEY_SIM_ENABLED = "simulator_enabled"
         private const val KEY_SIM_FAULTS = "simulator_fault_config"
+        private const val KEY_SIM_DURABLE_SNAPSHOT = "sim_durable_controller_snapshot_json"
     }
 }

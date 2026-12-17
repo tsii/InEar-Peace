@@ -19,6 +19,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -58,6 +59,9 @@ fun LevelControls(
     compact: Boolean = false,
 ) {
     var draft by remember { mutableStateOf<Float?>(null) }
+    // An externally observed level change (e.g. OFF) invalidates the local drag
+    // draft; otherwise the display would keep showing a dead draft value.
+    LaunchedEffect(level) { draft = null }
     val shown = draft?.roundToInt() ?: level
     Column(modifier = modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {

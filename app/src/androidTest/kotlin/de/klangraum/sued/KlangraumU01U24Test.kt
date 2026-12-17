@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
@@ -102,7 +103,9 @@ class KlangraumU01U24Test {
         h.waitUntil { h.viewModel.uiState.value.confirmedLevel == 6 }
 
         h.node("txtLevel").assertTextContains("6")
-        assertStatusContains("Stufe 6")
+        assertNull(h.viewModel.uiState.value.requestedLevel)
+        assertEquals(6, h.viewModel.uiState.value.confirmedLevel)
+        assertStatusContains("Stufe 6 bestätigt")
         println(
             "U02_STATE requested=${h.viewModel.uiState.value.requestedLevel} " +
                 "confirmed=${h.viewModel.uiState.value.confirmedLevel} " +
@@ -196,6 +199,7 @@ class KlangraumU01U24Test {
         h.setEqSlider(EqBand.BASS, -4)
         h.setEqSlider(EqBand.MID, 3)
         h.setEqSlider(EqBand.TREBLE, -2)
+        val baselineEq = h.simProvider.lastPort!!.snapshot().eq
         h.click("btnApplyCustomEq")
         h.waitForSim { it.eq == SimEqState(-4, 3, -2) }
         val customWrite = h.simProvider.lastPort!!.writes.last()
@@ -204,18 +208,33 @@ class KlangraumU01U24Test {
             customWrite.eq,
         )
 
-        // Contract: reset is draft-only. It must not touch the device.
+        // Applied custom EQ: reset must be a real device change back to the
+        // session baseline (the preset active before the custom activation).
         val writesBeforeReset = h.writeCount()
-        val deviceBeforeReset = h.simProvider.lastPort!!.snapshot().eq
+        h.click("btnResetCustomEq")
+        h.waitUntil { h.viewModel.uiState.value.customEq.values.all { it == 0 } }
+        h.waitForSim { it.eq == baselineEq }
+        h.awaitBusIdle()
+        assertTrue("applied reset must write the device", h.writeCount() > writesBeforeReset)
+        assertEquals(baselineEq, h.simProvider.lastPort!!.snapshot().eq)
+        val resetWrite = h.simProvider.lastPort!!.writes.last()
+        assertEquals(baselineEq.bass, resetWrite.eq[EqBand.BASS])
+        assertEquals(baselineEq.mid, resetWrite.eq[EqBand.MID])
+        assertEquals(baselineEq.treble, resetWrite.eq[EqBand.TREBLE])
+
+        // Draft-only reset (no custom EQ applied): no device write at all.
+        h.setEqSlider(EqBand.BASS, -4)
+        val writesBeforeDraftReset = h.writeCount()
+        val deviceBeforeDraftReset = h.simProvider.lastPort!!.snapshot().eq
         h.click("btnResetCustomEq")
         h.waitUntil { h.viewModel.uiState.value.customEq.values.all { it == 0 } }
         h.awaitBusIdle()
         Thread.sleep(300)
-        assertEquals(writesBeforeReset, h.writeCount())
-        assertEquals(deviceBeforeReset, h.simProvider.lastPort!!.snapshot().eq)
+        assertEquals(writesBeforeDraftReset, h.writeCount())
+        assertEquals(deviceBeforeDraftReset, h.simProvider.lastPort!!.snapshot().eq)
         println(
-            "U05_RESET draft-only per frozen contract; device EQ unchanged " +
-                "(writes $writesBeforeReset -> ${h.writeCount()}).",
+            "U05_RESET applied reset restored baseline $baselineEq with a real write; " +
+                "draft-only reset left the device unchanged.",
         )
     }
 
@@ -434,33 +453,31 @@ class KlangraumU01U24Test {
         // Clear the injected fault, otherwise the new session would inject it
         // again. Reconnect through the regular UI path.
         h.injectFault(SimFault.DISCONNECT)
+        val writesBeforeReconnect = h.allWrites().size
         h.click("btnConnect")
         h.waitUntil(12_000) { h.viewModel.uiState.value.connection == ConnectionState.CONNECTED }
 
-        // Client expectation: saved baseline M is restored on reconnect, without
-        // any activation by the app. The "no activation" half is asserted
-        // strictly; the restore half is checked against the real device state
-        // and the known app defect is recorded explicitly.
-        val writesBeforeReconnect = h.allWrites().size
+        // Client expectation: the saved baseline M is restored on reconnect by
+        // the controller's recovery path, without any activation by the app.
+        h.waitForSim { it.mode == SimMode.MUSIC && it.eq == SimEqState.PERSONAL }
         h.awaitBusIdle()
         Thread.sleep(300)
-        assertEquals(writesBeforeReconnect, h.allWrites().size)
+        val reconnectWrites = h.allWrites().drop(writesBeforeReconnect)
+        assertTrue("recovery must restore the saved baseline", reconnectWrites.isNotEmpty())
+        assertTrue(
+            "reconnect must not activate awareness",
+            reconnectWrites.none { it.mode == Mode.AWARENESS },
+        )
+        val restore = reconnectWrites.last()
+        assertEquals(Mode.MUSIC, restore.mode)
+        assertNull(restore.attenuation)
+        assertEquals(SimEqState.PERSONAL.bass, restore.eq[EqBand.BASS])
+        assertEquals(SimEqState.PERSONAL.mid, restore.eq[EqBand.MID])
+        assertEquals(SimEqState.PERSONAL.treble, restore.eq[EqBand.TREBLE])
         assertEquals(0, h.viewModel.uiState.value.intentLevel)
         val device = h.simProvider.lastPort!!.snapshot()
-        val restored = device.mode == SimMode.MUSIC && device.eq == SimEqState.PERSONAL
-        if (!restored) {
-            println(
-                "U13_DEFECT: after reconnect device mode=${device.mode} " +
-                    "attenuation=${device.attenuation} eq=${device.eq}; expected MUSIC/M. " +
-                    "No activation write occurred (intent=0).",
-            )
-            assertEquals(SimMode.AWARENESS, device.mode)
-            assertEquals(6, device.attenuation)
-            assertEquals(SimEqState.NEUTRAL, device.eq)
-        } else {
-            assertEquals(SimMode.MUSIC, device.mode)
-            assertEquals(SimEqState.PERSONAL, device.eq)
-        }
+        assertEquals(SimMode.MUSIC, device.mode)
+        assertEquals(SimEqState.PERSONAL, device.eq)
         assertEquals(7, device.mediaVolume)
     }
 
@@ -528,13 +545,9 @@ class KlangraumU01U24Test {
             },
         )
         assertEquals(0, h.viewModel.uiState.value.intentLevel)
-        // Documented UI defect: the local slider draft remains visible after
-        // OFF because LevelControls does not clear its draft on external OFF.
-        h.node("txtLevel").assertTextContains("8")
-        println(
-            "U15_DEFECT: device restored M and no 8N write occurred, but the " +
-                "level display still shows the stale local draft 8 after OFF.",
-        )
+        // The external OFF must clear the local slider draft: the display shows
+        // the confirmed off state, never the dead draft 8.
+        h.node("txtLevel").assertTextEquals("Aus")
     }
 
     // ------------------------------------------------------------------ U16
@@ -707,9 +720,12 @@ class KlangraumU01U24Test {
         assertTrue("export file must exist: $exportPath", file.exists())
         println("U23_EXPORT_PATH=$exportPath")
         val externalRoot = h.instrumentation.targetContext.getExternalFilesDir(null)
-        val isExternal = externalRoot != null &&
-            file.absolutePath.startsWith(externalRoot.absolutePath)
-        println("U23_EXTERNAL_PATH=$isExternal path=${file.absolutePath}")
+        assertNotNull("app-specific external files dir unavailable", externalRoot)
+        assertTrue(
+            "export must live in the app-specific external files dir: $exportPath",
+            file.absolutePath.startsWith(externalRoot!!.absolutePath),
+        )
+        println("U23_EXTERNAL_PATH=true path=${file.absolutePath}")
         val content = file.readText(Charsets.UTF_8)
         assertTrue(content.contains("klangraum-diag-v1"))
         assertFalse(mac.containsMatchIn(content))

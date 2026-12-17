@@ -62,6 +62,36 @@ entry points; no existing signature, state field or test tag changes.
 UI glue is limited to the two buttons in the existing tile-help / custom-EQ
 sections (`btnAddTiles`, `btnApplyCustomEq`); all binding tags are unchanged.
 
+## Amendment 2026-12-17 (M6 U-test defect fixes)
+
+Authorized by the orchestrator in the M6 defect-fix wave. No existing action
+signature, state field or test tag changes.
+
+1. **Simulator durable snapshot.** Simulator sessions persist the controller
+   `DurableState` in the separate `klangraum_sim` SharedPreferences namespace
+   (`sim_durable_controller_snapshot_json`), never in the real-device
+   `klangraum_state` namespace. A simulator session therefore restores the
+   saved baseline across reconnects and process death exactly like the real
+   path; the simulator's own settings store is unchanged.
+2. **Level draft.** `LevelControls` clears its local slider draft whenever the
+   externally observed level changes, so an external OFF can never leave a
+   stale draft number on the display.
+3. **Requested level.** `syncFromController` writes the recomputed
+   `requestedLevel` back into `AppUiState`; the status switches from
+   "wird gesetzt" to "bestätigt" after the confirming read-back.
+4. **Custom EQ reset.** `resetCustomEq()` remains draft-only while no custom EQ
+   is applied. When a custom EQ is currently APPLIED (`activeCustomEq != null`),
+   reset must revert the device EQ: it restores the session baseline captured
+   before the first custom activation (port-level EQ override and logical
+   bands), re-writes the current level and confirms by read-back exactly like
+   the preset path, then clears `activeCustomEq`. The draft is reset in both
+   cases.
+5. **Diagnostics export.** The local fallback export writes to the app-specific
+   external files directory (`getExternalFilesDir`, no permission required,
+   user-accessible via file manager/USB). If external storage is unavailable it
+   falls back to app-internal storage and says so in the surfaced export path
+   message. Redaction is unchanged.
+
 ## Client rules restated (most-violated risks)
 
 1. Simulator: only after conscious selection in the diagnostics area; never default on fresh

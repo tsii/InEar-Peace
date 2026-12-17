@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.Environment
 import androidx.core.content.ContextCompat
 import de.klangraum.sued.R
 import de.klangraum.sued.core.Controller
@@ -127,6 +128,18 @@ class AppViewModel internal constructor(
      */
     @Volatile
     private var activeCustomEq: Map<EqBand, Int>? = null
+
+    /**
+     * Port-level EQ state captured before the first custom activation of the
+     * current custom-EQ episode. Reset restores this baseline physically.
+     */
+    private data class CustomEqBaseline(
+        val logicalBands: Map<EqBand, Int>?,
+        val applyEqOverride: Map<EqBand, Int>?,
+    )
+
+    @Volatile
+    private var customEqBaseline: CustomEqBaseline? = null
 
     /** After an explicit system-tile decline, further taps show manual steps only. */
     @Volatile
@@ -455,7 +468,6 @@ class AppViewModel internal constructor(
     }
 
     override fun resetCustomEq() {
-        // Draft only: a previously activated custom EQ is not changed here.
         val reset = mapOf(
             EqBand.BASS to 0,
             EqBand.MID to 0,
@@ -463,6 +475,15 @@ class AppViewModel internal constructor(
         )
         store.customEq = reset
         _uiState.update { it.copy(customEq = reset) }
+        if (activeCustomEq == null) return
+        // Amendment 2026-12-17: an APPLIED custom EQ is reverted on the device
+        // through the same write + read-back path as a preset. Without an
+        // applied custom EQ the reset stays draft-only.
+        bus.submit(
+            normalCommand(tag = "custom-eq-reset", timeoutMs = requestTimeoutMs + 5_000L) {
+                executeResetCustomEq()
+            },
+        )
     }
 
     override fun applyCustomEq() {
@@ -1031,6 +1052,12 @@ class AppViewModel internal constructor(
         }
 
         val custom = store.customEq
+        if (activeCustomEq == null) {
+            customEqBaseline = CustomEqBaseline(
+                logicalBands = session.port.logicalBands,
+                applyEqOverride = session.port.applyEqOverride,
+            )
+        }
         activeCustomEq = custom
         val logical = coreProfile
         val level = onDevice {
@@ -1054,6 +1081,34 @@ class AppViewModel internal constructor(
                 ),
                 errorCause = null,
             )
+        }
+    }
+
+    /**
+     * Restores the pre-custom session baseline on the device (amendment
+     * 2026-12-17): the port-level EQ override and logical bands are put back,
+     * then the current level is re-written so the physical baseline is
+     * restored and confirmed by read-back, exactly like the preset path.
+     */
+    private suspend fun executeResetCustomEq() {
+        val session = currentSession
+        val baseline = customEqBaseline
+        activeCustomEq = null
+        customEqBaseline = null
+        if (session == null || !session.connected || baseline == null) return
+        if (!session.supported || !store.eqConsentGranted || session.port.stripEq) return
+        onDevice {
+            session.port.logicalBands = baseline.logicalBands
+            session.port.applyEqOverride = baseline.applyEqOverride
+            val level = parseIntentLevel(session.controller.intentLabel)
+            if (level > 0) {
+                if (session.controller.exportDurable().snapshot == null) {
+                    session.port.rawReadPassThrough = true
+                }
+                session.controller.onSetLevel(level)
+            }
+            syncFromController()
+            persistDurable(session)
         }
     }
 
@@ -1379,7 +1434,7 @@ class AppViewModel internal constructor(
             capabilities = handle.capabilities,
             isSimulator = true,
             target = null,
-            durable = null,
+            durable = store.loadSimDurable(),
             simHandle = handle,
         )
         currentSession = session
@@ -1495,7 +1550,7 @@ class AppViewModel internal constructor(
     private fun handleSessionDisconnected(session: Session) {
         if (currentSession !== session) return
         currentSession = null
-        if (!session.isSimulator) persistDurable(session)
+        persistDurable(session)
         val wasConnected = session.connected
         if (!wasConnected) session.connectError = "Connection lost during setup"
         session.active = false
@@ -1526,10 +1581,9 @@ class AppViewModel internal constructor(
     private fun stopCurrentSession() {
         val session = currentSession ?: return
         currentSession = null
-        if (!session.isSimulator) {
-            // Controller state is confined to the device thread.
-            scope.launch(deviceDispatcher) { persistDurable(session) }
-        }
+        // Controller state is confined to the device thread. The store routes
+        // simulator sessions into their own namespace.
+        scope.launch(deviceDispatcher) { persistDurable(session) }
         session.active = false
         session.connected = false
         session.connectedDeferred.complete(false)
@@ -1591,6 +1645,7 @@ class AppViewModel internal constructor(
             }
             state.copy(
                 intentLevel = intentLevel,
+                requestedLevel = requested,
                 confirmedLevel = confirmedLevel,
                 restoreOpen = restoreOpen,
                 preselectedProfile = preselectedProfile,
@@ -1599,8 +1654,12 @@ class AppViewModel internal constructor(
     }
 
     private fun persistDurable(session: Session) {
-        if (session.isSimulator) return
-        store.saveDurable(session.controller.exportDurable())
+        val durable = session.controller.exportDurable()
+        if (session.isSimulator) {
+            store.saveSimDurable(durable)
+        } else {
+            store.saveDurable(durable)
+        }
     }
 
     private fun scheduleConfirmationTimeout(level: Int) {
@@ -1726,10 +1785,28 @@ class AppViewModel internal constructor(
         // The collector is mutated on the device thread only; snapshot there.
         val snapshot = runBlocking(deviceDispatcher) { diagnosticsCollector.snapshot() }
         val content = diagnosticsFormatter.export(snapshot)
-        val directory = File(appContext.filesDir, "diagnostics").apply { mkdirs() }
+        // App-specific external storage needs no permission and stays reachable
+        // via file manager/USB. If it is unavailable, fall back honestly.
+        val externalRoot = appContext.getExternalFilesDir(null)
+        val externalUsable: Boolean
+        val baseDirectory: File
+        if (externalRoot != null &&
+            Environment.getExternalStorageState(externalRoot) == Environment.MEDIA_MOUNTED
+        ) {
+            externalUsable = true
+            baseDirectory = externalRoot
+        } else {
+            externalUsable = false
+            baseDirectory = appContext.filesDir
+        }
+        val directory = File(baseDirectory, "diagnostics").apply { mkdirs() }
         val file = File(directory, "klangraum-diag-${clock.millis()}.txt")
         file.writeText(content, Charsets.UTF_8)
-        return file.absolutePath
+        return if (externalUsable) {
+            file.absolutePath
+        } else {
+            file.absolutePath + " (external storage unavailable; app-internal fallback)"
+        }
     }
 
     private suspend fun <T> onDevice(block: () -> T): T =
