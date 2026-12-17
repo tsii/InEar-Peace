@@ -11,10 +11,10 @@
 | First installable APK (skeleton build) | 2026-12-16T22:15:00Z (±1 min, job-log time) | 00:11:58 |
 | Core acceptance (K01–K12 trace byte-exact, SHA match) | 2026-12-16T22:36:00Z | 00:32:58 |
 | First full acceptance (all gates green on final code) | 2026-12-17T08:40:00Z | 10:36:58 |
-| Delivery (email handover attempt) | 2026-12-17T08:5x (see delivery-log.txt) | ~10:5x |
-| Project end (final report emitted) | 2026-12-17T09:0x (final report) | ~11:0x |
+| Delivery attempt (NOT completed — deputy ruling A; see DELIVERY-STATUS.md) | 2026-12-17T08:40–08:42 (3 attempts) | 10:37–10:39 |
+| Project end (final report emitted) | 2026-12-17T09:02:15Z | 10:59:13 |
 
-Budget: 840 minutes (14 h) wall time. Used: ≈ 10h58m at delivery (< 79 % of budget).
+Budget: 840 minutes (14 h) wall time. Used at project end: 10:59:13 (659 min = 78.5 % of the 840-min budget).
 Parallel agents extend wall time only by actually elapsed time; agent runtimes were NOT added.
 
 ## Measurement provenance and limits
