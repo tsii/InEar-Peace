@@ -72,6 +72,9 @@ Prerequisite: explicit EQ consent in the app. Then, per band, one small step at 
    baseline vs. EQ "Sprache". Record as subjective unless a measurement rig is used.
    Any claim about the ambient path requires acoustic measurement — a register value
    proves only a device change.
+   **Result (2026-12-18, firmware 4.9.30+g0ad5612):** EQ write confirmed by read-back;
+   listener reports the EQ does **not** change the ambient/transparency sound (stream
+   path only). No ambient EQ register exists — the app keeps `eqAffectsAmbientKnown=false`.
 
 ## 5. Tiles, away-and-return, process loss (40 min)
 

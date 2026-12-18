@@ -312,6 +312,12 @@ BmapConnection.kt:L199-203 + `buildEqBand` Parsers.kt:L57).
 - Mode dependency: no source conditions the EQ on the listening mode; whether the EQ
   affects the ambient/transparency path at all is a separate acoustic question that
   **no source answers** (client question d) — out of scope here, OPEN.
+  **Real-device observation 2026-12-18 (firmware 4.9.30+g0ad5612):** confirmed EQ write
+  ("Sprache" preset, read-back OK); the listener reports no change in the ambient /
+  transparency sound — the device EQ appears to affect the streamed audio path only.
+  Still no separate ambient/transparency EQ register exists in the documented BMAP
+  interface. Keep `eqAffectsAmbientKnown=false` (single subjective observation, no
+  measurement rig).
 
 ## 5. Product matrix and model capability differences
 
@@ -417,7 +423,9 @@ others = previously read values).
 5. **Effect of writing autoCNC=0 while the device reports autoCNC=1** (ActiveSense
    interaction) — not documented.
 6. **Whether the device-EQ applies to the ambient/transparency signal path** (client
-   question d) — no source; acoustic proof missing.
+   question d) — no source; acoustic proof missing. *Real-device observation 2026-12-18
+   (fw 4.9.30): listener reports the EQ does NOT change the ambient sound (stream path
+   only); stays `eqAffectsAmbientKnown=false` (subjective, no rig).*
 7. **edith [0.3] raw bytes** (expected 0x4062 BE + variant) — read from the device
    during the identity gate.
 8. **[31.4] DefaultMode SETGET** — timed out on wolverine; status for edith unknown.

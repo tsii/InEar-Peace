@@ -165,3 +165,15 @@ Temporary debug/experiment code (MUST be removed/reworked before commit):
 8. Design for the app: capabilities/`awarenessControl` determination, read/confirm model
    ("read-back" not available → SETGET STATUS reply as confirmation?), restore semantics,
    and keeping the frozen 78-line trace acceptance intact (adapter-level change only).
+
+## EQ live test (later session, same day, port 44603)
+
+- `GET [1.7]` returned the 3 bands (min -10, max +10, current 0).
+- Tapping the "Sprache" preset (consent already granted) wrote
+  `ProfileChange(mode=AWARENESS, attenuation=1, eq={BASS=-2, MID=+2, TREBLE=+1})`;
+  the adapter's per-band `SETGET [1.7]` + read-back returned `success=true`
+  (about 1.4 s). Diagnostics screen: `Profil: Sprache`, `EQ-Einwilligung: ja`.
+- **Listener verdict: the EQ does not affect the ambient/transparency sound** —
+  it is a stream-path (BT audio) EQ. No separate ambient EQ register exists in
+  the documented BMAP interface. `eqAffectsAmbientKnown` stays `false`
+  (single subjective observation, no measurement rig).

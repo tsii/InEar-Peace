@@ -112,6 +112,13 @@ EQ's effect on either path, (2) no evidence of gain beyond natural hearing, (3) 
 frequencies. Acoustic comparison of EQ profiles separately for ambient and music is part of the
 later real-device test (GERÄTETEST.md), not of this delivery (emulator-only testing).
 
+**Real-device observation (2026-12-18, firmware 4.9.30+g0ad5612, single listener):** the
+device EQ write was confirmed by read-back ("Sprache" preset) and the device EQ does **not**
+change the ambient/transparency sound the earbuds pass through — the EQ effect is confined
+to the streamed audio path. There is no separate ambient/transparency EQ register in the
+documented BMAP interface (see r02 §8 item 6). The app's UI label therefore stays honest:
+the EQ is offered for music playback only, ambient effect is never claimed.
+
 ## Claim ledger (key decisions → production function → evidence)
 
 | # | Finding → decision | Production function | Evidence (source:line) | Limits |
