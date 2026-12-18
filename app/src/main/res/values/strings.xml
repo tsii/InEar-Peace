@@ -60,6 +60,7 @@
     <string name="connect_title">Verbindung</string>
     <string name="connect_intro">Verbinde deine Bose QuietComfort Ultra Earbuds (2. Generation). Die App steuert, wie viel Umgebung du hörst – Stufe 1 bis 10. Deine Medienlautstärke bleibt unverändert.</string>
     <string name="connect_button">Meine Bose verbinden</string>
+    <string name="connect_choose_device">Mehrere gekoppelte Geräte gefunden. Wähle deine Earbuds:</string>
     <string name="connect_button_reconnect">Erneut verbinden</string>
     <string name="connect_button_other_device">Anderes Gerät verbinden</string>
     <string name="connect_check">Verbindung prüfen</string>

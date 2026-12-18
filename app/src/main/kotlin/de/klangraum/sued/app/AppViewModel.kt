@@ -522,6 +522,35 @@ class AppViewModel internal constructor(
         )
     }
 
+    override fun selectDevice(identityHash: String) {
+        bus.submit(
+            normalCommand(
+                tag = "connect",
+                timeoutMs = connectTimeoutMs + requestTimeoutMs + 5_000L,
+                maxRetries = 1,
+            ) { executeSelectDeviceByHash(identityHash) },
+        )
+    }
+
+    private suspend fun executeSelectDeviceByHash(identityHash: String) {
+        val targets = withContext(ioDispatcher) { registry.bondedTargets() }
+        val list = when (targets) {
+            is RegistryResult.Success -> targets.targets
+            else -> {
+                setConnectionState(ConnectionState.NO_DEVICE, "No paired target device selected")
+                return
+            }
+        }
+        val target = list.firstOrNull { it.identityHash == identityHash }
+        if (target == null) {
+            setConnectionState(ConnectionState.NO_DEVICE, "Selected device is no longer paired")
+            return
+        }
+        _uiState.update { it.copy(deviceCandidates = emptyList()) }
+        executeSelectDevice(target)
+        executeRequestConnect()
+    }
+
     override fun checkConnection() {
         bus.submit(
             normalCommand(
@@ -719,16 +748,10 @@ class AppViewModel internal constructor(
             setError("Unsupported device model")
             return
         }
-        if (!store.eqConsentGranted) {
-            _uiState.update {
-                it.copy(
-                    requestedLevel = null,
-                    message = "Grant EQ consent to use device control",
-                )
-            }
-            setError("EQ consent required before writing device settings")
-            return
-        }
+        // Without EQ consent the ambient control still works: the port strips
+        // the EQ part from writes so the device EQ values stay untouched
+        // (client rule: ambient regulation usable independently of EQ consent).
+        val consentMissing = !store.eqConsentGranted
         val snapshotMissing = onDevice { session.controller.exportDurable().snapshot == null }
         _uiState.update {
             it.copy(
@@ -738,8 +761,9 @@ class AppViewModel internal constructor(
             )
         }
         onDevice {
+            session.port.stripEq = !session.capabilities.eqControl || consentMissing
             session.port.logicalBands = coreProfile.bands
-            session.port.applyEqOverride = overrideForPreselection()
+            session.port.applyEqOverride = if (consentMissing) null else overrideForPreselection()
             if (snapshotMissing) session.port.rawReadPassThrough = true
             session.controller.onSetLevel(level)
             syncFromController()
@@ -783,9 +807,7 @@ class AppViewModel internal constructor(
                 connection = ConnectionState.CONNECTED,
                 deviceLabel = if (session.isSimulator) SIMULATOR_LABEL else session.target?.label,
                 isSimulator = session.isSimulator,
-                capabilities = session.capabilities.copy(
-                    eqControl = !session.port.stripEq,
-                ),
+                capabilities = session.capabilities,
                 requestedLevel = 0,
                 preselectedProfile = EqProfile.NEUTRAL,
             )
@@ -858,7 +880,7 @@ class AppViewModel internal constructor(
             } else {
                 session.capabilities
             }
-            session.port.stripEq = !capabilities.eqControl
+            session.port.stripEq = !capabilities.eqControl || !store.eqConsentGranted
             session.port.logicalBands = coreProfile.bands
             syncFromController()
             persistDurable(session)
@@ -896,7 +918,7 @@ class AppViewModel internal constructor(
         session.supported = supported
         val capabilities = session.simHandle?.capabilities
         if (capabilities != null) {
-            session.port.stripEq = !capabilities.eqControl
+            session.port.stripEq = !capabilities.eqControl || !store.eqConsentGranted
             session.port.logicalBands = coreProfile.bands
             _uiState.update { it.copy(capabilities = capabilities) }
         }
@@ -1772,8 +1794,29 @@ class AppViewModel internal constructor(
         }
         if (chosen != null) {
             store.selectedDeviceHash = chosen.identityHash
-            _uiState.update { it.copy(deviceLabel = chosen.label) }
+            _uiState.update { it.copy(deviceLabel = chosen.label, deviceCandidates = emptyList()) }
             return chosen
+        }
+        // More than one plausible device (or no unique match): offer the bonded
+        // candidates for the conscious selection instead of picking silently.
+        val candidates = if (knownModel.isNotEmpty()) knownModel else supported
+        if (candidates.isNotEmpty()) {
+            _uiState.update {
+                it.copy(
+                    connection = ConnectionState.NO_DEVICE,
+                    deviceCandidates = candidates.map { t ->
+                        DeviceCandidate(
+                            identityHash = t.identityHash,
+                            // Both earbud pairs can share the same advertised name; the
+                            // short address suffix makes the conscious choice unambiguous.
+                            label = t.label + " \u00b7 \u2026" + t.address.takeLast(5),
+                            matchesModel = t.model == DeviceModel.QC_ULTRA_EARBUDS_2,
+                        )
+                    },
+                    errorCause = null,
+                )
+            }
+            return null
         }
         setConnectionState(ConnectionState.NO_DEVICE, "No paired target device selected")
         return null

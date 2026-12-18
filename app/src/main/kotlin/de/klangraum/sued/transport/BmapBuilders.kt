@@ -9,6 +9,8 @@ object BmapAddresses {
     val EQ = BmapAddress(1, 7)
     val NOTIFY_BY_FBLOCK = BmapAddress(9, 2)
     val CURRENT_MODE = BmapAddress(31, 3)
+    val MODE_CONFIG = BmapAddress(31, 6)
+    val GET_ALL_MODES = BmapAddress(31, 1)
     val AUDIO_SETTINGS = BmapAddress(31, 10)
 }
 
@@ -49,6 +51,39 @@ object BmapAudioSettingsBuilder {
             wind.toByte(),
             anc.toByte(),
         )
+    }
+}
+
+/**
+ * `[31.6]` ModeConfig SETGET payload (40 bytes) for the app-owned awareness
+ * slot on firmware where `GET`/`SETGET [31.10]` answer FuncNotSupp
+ * (verified on 4.9.30+g0ad5612).
+ *
+ * `[0]` index, `[1..2]` prompt (0), `[3..34]` name (32 bytes, null-padded),
+ * `[35]` cnc 0..10, `[36]` autoCNC (0), `[37]` spatial (0), `[38]` wind (0),
+ * `[39]` ancToggle (1).
+ */
+object BmapModeConfigBuilder {
+    /** Name of the app-owned awareness slot (visible in the Bose app). */
+    const val SLOT_NAME = "Klangraum"
+    const val MAX_NAME_BYTES = 32
+
+    fun build(slot: Int, cnc: Int, name: String = SLOT_NAME): ByteArray {
+        require(slot in 0..0xFF) { "slot out of range: $slot" }
+        require(cnc in BmapAudioSettingsBuilder.MIN_CNC..BmapAudioSettingsBuilder.MAX_CNC) {
+            "cnc out of range: $cnc"
+        }
+        val nameBytes = name.toByteArray(Charsets.UTF_8)
+        require(nameBytes.size <= MAX_NAME_BYTES) { "mode name too long: ${nameBytes.size}" }
+        val payload = ByteArray(40)
+        payload[0] = slot.toByte()
+        nameBytes.copyInto(payload, 3)
+        payload[35] = cnc.toByte()
+        payload[36] = 0 // autoCNC: only 0 is accepted
+        payload[37] = 0 // spatial: off
+        payload[38] = 0 // wind block: off
+        payload[39] = 1 // anc toggle
+        return payload
     }
 }
 

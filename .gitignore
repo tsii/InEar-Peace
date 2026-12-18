@@ -7,3 +7,6 @@ captures/
 .DS_Store
 docs/research/sources/*
 !docs/research/sources/FETCHES.md
+Klangraum-Sued.apk
+*.eml
+__pycache__/

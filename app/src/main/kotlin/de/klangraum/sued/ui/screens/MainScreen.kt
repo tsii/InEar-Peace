@@ -81,7 +81,7 @@ fun MainScreen(
 
             SectionCard(title = stringResource(R.string.level_card_title)) {
                 LevelControls(
-                    level = state.intentLevel,
+                    level = state.requestedLevel ?: state.intentLevel,
                     restoreOpen = state.restoreOpen,
                     offEnabled = offButtonEnabled(state),
                     onLevel = actions::setLevel,

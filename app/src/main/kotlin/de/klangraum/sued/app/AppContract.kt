@@ -51,10 +51,20 @@ enum class SimFault {
     FAILED_RESTORE,
 }
 
+/** One bonded candidate device offered for the conscious device selection. */
+data class DeviceCandidate(
+    val identityHash: String,
+    val label: String,
+    /** Metadata matches the QC Ultra Earbuds 2nd gen; the WS4 identity query stays authoritative. */
+    val matchesModel: Boolean,
+)
+
 /** Single UI-facing state. One source of truth for MainActivity, tile dialog, and tiles. */
 data class AppUiState(
     val connection: ConnectionState = ConnectionState.NO_DEVICE,
     val deviceLabel: String? = null,
+    /** Bonded candidates when no target was auto-selected (multiple matching devices). */
+    val deviceCandidates: List<DeviceCandidate> = emptyList(),
     val isSimulator: Boolean = false,
     val capabilities: DeviceCapabilities = DeviceCapabilities(),
     val eqConsentGranted: Boolean = false,
@@ -131,6 +141,9 @@ interface KlangraumActions {
 
     /** "Meine Bose verbinden": conscious connect incl. permission flow. */
     fun requestConnect()
+
+    /** Conscious selection of a bonded candidate from the device list; connects to it. */
+    fun selectDevice(identityHash: String)
 
     /** "Verbindung prüfen": read-only diagnostic, no profile change. */
     fun checkConnection()

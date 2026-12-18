@@ -24,6 +24,25 @@ data class BmapProductId(
 )
 
 /**
+ * Parsed `[31.6]` ModeConfig STATUS (48 bytes) for one AudioModes slot
+ * (pybmap parse_mode_config_48; verified against firmware 4.9.30):
+ * `[0]` index, `[3]` editable, `[4]` configured, `[6..37]` name (32 bytes,
+ * null-padded), `[42]` cncLevel 0..10, `[43]` autoCNC, `[44]` spatial,
+ * `[46]` windBlock, `[47]` ancToggle.
+ */
+data class BmapModeConfig(
+    val index: Int,
+    val editable: Boolean,
+    val configured: Boolean,
+    val name: String,
+    val cnc: Int,
+    val autoCnc: Boolean,
+    val spatial: Int,
+    val windBlock: Boolean,
+    val ancToggle: Boolean,
+)
+
+/**
  * Payload parsers for the live path. Pure functions; all multi-byte integers
  * are big-endian (r02 §1.1). Sources are cited per parser.
  */
@@ -98,6 +117,27 @@ object BmapParsers {
             spatial = payload.u(2),
             wind = payload.u(3),
             anc = payload.u(4),
+        )
+    }
+
+    /**
+     * `[31.6]` ModeConfig STATUS (48 bytes; pybmap parse_mode_config_48).
+     * Returns null for short payloads or an out-of-range cnc level.
+     */
+    fun modeConfig(payload: ByteArray): BmapModeConfig? {
+        if (payload.size < 48) return null
+        val cnc = payload.u(42)
+        if (cnc > BmapAudioSettingsBuilder.MAX_CNC) return null
+        return BmapModeConfig(
+            index = payload.u(0),
+            editable = payload.u(3) != 0,
+            configured = payload.u(4) != 0,
+            name = String(payload, 6, 32, Charsets.UTF_8).trimEnd('\u0000'),
+            cnc = cnc,
+            autoCnc = payload.u(43) != 0,
+            spatial = payload.u(44),
+            windBlock = payload.u(46) != 0,
+            ancToggle = payload.u(47) != 0,
         )
     }
 

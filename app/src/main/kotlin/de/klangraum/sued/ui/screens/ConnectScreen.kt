@@ -59,12 +59,26 @@ fun ConnectScreen(
             )
             when (state.connection) {
                 ConnectionState.NO_DEVICE -> {
-                    Text(stringResource(R.string.connect_intro), style = MaterialTheme.typography.bodyLarge)
-                    PrimaryAction(
-                        text = stringResource(R.string.connect_button),
-                        onClick = actions::requestConnect,
-                        tag = "btnConnect",
-                    )
+                    if (state.deviceCandidates.isNotEmpty()) {
+                        Text(
+                            stringResource(R.string.connect_choose_device),
+                            style = MaterialTheme.typography.bodyLarge,
+                        )
+                        state.deviceCandidates.forEachIndexed { index, candidate ->
+                            PrimaryAction(
+                                text = candidate.label,
+                                onClick = { actions.selectDevice(candidate.identityHash) },
+                                tag = "btnDeviceCandidate_$index",
+                            )
+                        }
+                    } else {
+                        Text(stringResource(R.string.connect_intro), style = MaterialTheme.typography.bodyLarge)
+                        PrimaryAction(
+                            text = stringResource(R.string.connect_button),
+                            onClick = actions::requestConnect,
+                            tag = "btnConnect",
+                        )
+                    }
                 }
 
                 ConnectionState.NEEDS_PERMISSION -> {

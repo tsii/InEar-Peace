@@ -16,6 +16,8 @@ import de.klangraum.sued.transport.BmapEqBuilder
 import de.klangraum.sued.transport.BmapErrorCode
 import de.klangraum.sued.transport.BmapFrame
 import de.klangraum.sued.transport.BmapLink
+import de.klangraum.sued.transport.BmapModeConfig
+import de.klangraum.sued.transport.BmapModeConfigBuilder
 import de.klangraum.sued.transport.BmapModeBuilder
 import de.klangraum.sued.transport.BmapNotificationBuilder
 import de.klangraum.sued.transport.BmapOperator
@@ -169,6 +171,25 @@ class BoseAdapter(
     private var lastAudio: BmapAudioSettings? = null
     private var lastEq: Map<Int, BmapEqBand>? = null
 
+    /**
+     * Live audio control strategy. REGISTER uses `[31.10]`
+     * AudioModesSettingsConfig (reference firmware). SLOT uses a configurable
+     * `[31.6]` mode slot switched in via START `[31.3]` — firmware 4.9.30
+     * answers `[31.10]` with FuncNotSupp.
+     */
+    private enum class AudioControl { REGISTER, SLOT }
+
+    private var audioControl = AudioControl.REGISTER
+
+    /** Our editable mode slot (index) in SLOT strategy. */
+    private var awarenessSlot: Int? = null
+
+    /** Last `[31.6]` dump: mode index -> config. */
+    private var modeConfigs: Map<Int, BmapModeConfig> = emptyMap()
+
+    /** True once GET [31.10] answered FuncNotSupp. */
+    private var registerAudioUnsupported = false
+
     // ------------------------------------------------------------------ lifecycle
 
     override fun setCallback(callback: DevicePort.Callback) {
@@ -296,10 +317,20 @@ class BoseAdapter(
         if (modeFrame is ReadOutcome.Ok) {
             lastModeIndex = BmapParsers.modeIndex(modeFrame.frame.payload)
         }
-        val audioFrame = readFrame(activeLink, BmapAddresses.AUDIO_SETTINGS)
-        val audio = (audioFrame as? ReadOutcome.Ok)
-            ?.let { BmapParsers.audioSettings(it.frame.payload) }
-            ?.takeIf { it.cnc in BmapAudioSettingsBuilder.MIN_CNC..BmapAudioSettingsBuilder.MAX_CNC }
+        var audio = readRegisterAudio(activeLink)
+        if (audio == null && registerAudioUnsupported) {
+            // Firmware 4.9.30 rejects [31.10] with FuncNotSupp. Fall back to
+            // the mode-config slot strategy: the GetAll [31.1] dump lists the
+            // editable [31.6] slots, SETGET [31.6] sets the live cnc level.
+            val configs = readAllModeConfigs(activeLink)
+            val slot = configs?.let(::pickAwarenessSlot)
+            if (configs != null && slot != null) {
+                audioControl = AudioControl.SLOT
+                awarenessSlot = slot
+                val modeIndex = lastModeIndex
+                audio = ((modeIndex?.let { configs[it] }) ?: configs[slot])?.toAudioSettings()
+            }
+        }
         if (audio != null) lastAudio = audio
         val eqFrame = readFrame(activeLink, BmapAddresses.EQ)
         val eq = (eqFrame as? ReadOutcome.Ok)
@@ -363,7 +394,7 @@ class BoseAdapter(
         lastAudio = audio
         lastEq = eq
 
-        val mode = if (modeIndex == BmapModeBuilder.MODE_AWARE) Mode.AWARENESS else Mode.MUSIC
+        val mode = if (isAwarenessMode(modeIndex)) Mode.AWARENESS else Mode.MUSIC
         val attenuation = if (mode == Mode.AWARENESS) audio.cnc else null
         val coreEq = coreEq(eq)
 
@@ -373,8 +404,13 @@ class BoseAdapter(
         // its damaged state into the personal baseline (l08). A music-mode
         // reading is the exception: it proves the app state is no longer
         // active, so the next activation may start from a fresh baseline.
+        // In SLOT strategy an AWARENESS reading is always the app's own slot
+        // state (e.g. left behind by a previous session). It must never
+        // become the personal baseline — otherwise a RECOVERY restore would
+        // "restore" into the slot again and never reach a music mode.
+        val baselineEligible = audioControl != AudioControl.SLOT || mode == Mode.MUSIC
         val mayAdoptBaseline = !baselineLocked || mode == Mode.MUSIC
-        if (captureBaseline &&
+        if (captureBaseline && baselineEligible &&
             (baselineSnapshot == null ||
                 (mayAdoptBaseline && !writeInProgress && lastAppliedChange == null))
         ) {
@@ -399,6 +435,10 @@ class BoseAdapter(
         )
         return physical.copy(kind = classify(physical))
     }
+
+    /** True when [modeIndex] is the app's awareness mode on this firmware. */
+    private fun isAwarenessMode(modeIndex: Int): Boolean =
+        modeIndex == if (audioControl == AudioControl.SLOT) awarenessSlot else BmapModeBuilder.MODE_AWARE
 
     private fun classify(reading: DeviceReading): ProfileKind {
         val last = lastAppliedChange
@@ -474,8 +514,17 @@ class BoseAdapter(
         // 1) Mode: activation uses Aware (1); restore uses the baseline mode.
         if (change.mode != null) {
             val targetMode = when (change.mode) {
-                Mode.AWARENESS -> BmapModeBuilder.MODE_AWARE
-                Mode.MUSIC -> baselineModeIndex ?: BmapModeBuilder.MODE_QUIET
+                Mode.AWARENESS -> if (audioControl == AudioControl.SLOT) {
+                    awarenessSlot ?: run {
+                        lastFailure = "No awareness slot available"
+                        return false
+                    }
+                } else {
+                    BmapModeBuilder.MODE_AWARE
+                }
+                Mode.MUSIC -> baselineModeIndex
+                    ?.takeIf { audioControl != AudioControl.SLOT || it != awarenessSlot }
+                    ?: BmapModeBuilder.MODE_QUIET
             }
             val currentMode = readModeIndex(activeLink)
             if (currentMode == null) {
@@ -510,7 +559,9 @@ class BoseAdapter(
         // music writes the baseline cnc back. spatial/wind/anc always come
         // from a fresh read so a concurrent foreign value is not overwritten.
         val needAudioWrite = change.attenuation != null ||
-            (change.mode == Mode.MUSIC && baselineAudio != null)
+            (change.mode == Mode.MUSIC &&
+                audioControl == AudioControl.REGISTER &&
+                baselineAudio != null)
         if (needAudioWrite) {
             val fresh = readAudioSettings(activeLink)
             if (fresh == null) {
@@ -522,14 +573,29 @@ class BoseAdapter(
                 lastFailure = "cnc out of range: $targetCnc"
                 return false
             }
-            val payload = BmapAudioSettingsBuilder.build(
-                cnc = targetCnc,
-                spatial = fresh.spatial,
-                wind = fresh.wind,
-                anc = fresh.anc,
-            )
+            val writeAddress: BmapAddress
+            val writePayload: ByteArray
+            if (audioControl == AudioControl.SLOT) {
+                // Firmware without [31.10]: write the cnc level into the app's
+                // mode-config slot; the device applies it live while the slot
+                // is the active mode (step 1 switched it in).
+                val slot = awarenessSlot ?: run {
+                    lastFailure = "No awareness slot available"
+                    return false
+                }
+                writeAddress = BmapAddresses.MODE_CONFIG
+                writePayload = BmapModeConfigBuilder.build(slot, targetCnc)
+            } else {
+                writeAddress = BmapAddresses.AUDIO_SETTINGS
+                writePayload = BmapAudioSettingsBuilder.build(
+                    cnc = targetCnc,
+                    spatial = fresh.spatial,
+                    wind = fresh.wind,
+                    anc = fresh.anc,
+                )
+            }
             when (val reply = activeLink.request(
-                BmapRequests.setGet(BmapAddresses.AUDIO_SETTINGS, payload),
+                BmapRequests.setGet(writeAddress, writePayload),
                 timing.writeTimeoutMs,
             )) {
                 is BmapReply.Frame -> {
@@ -539,7 +605,7 @@ class BoseAdapter(
                     }
                 }
                 BmapReply.Timeout -> {
-                    lastFailure = "SETGET [31.10] timed out"
+                    lastFailure = "SETGET $writeAddress timed out"
                     softFailure = true
                 }
                 is BmapReply.LinkLost -> {
@@ -694,7 +760,9 @@ class BoseAdapter(
 
     private fun readModeIndex(activeLink: BmapLink): Int? {
         return when (val outcome = readFrame(activeLink, BmapAddresses.CURRENT_MODE)) {
-            is ReadOutcome.Ok -> BmapParsers.modeIndex(outcome.frame.payload)
+            is ReadOutcome.Ok -> BmapParsers.modeIndex(outcome.frame.payload)?.also {
+                lastModeIndex = it
+            }
             is ReadOutcome.Error -> {
                 recordError(outcome.code, "[31.3]")
                 null
@@ -710,7 +778,20 @@ class BoseAdapter(
         }
     }
 
-    private fun readAudioSettings(activeLink: BmapLink): BmapAudioSettings? {
+    /**
+     * Live audio settings for the current mode.
+     *
+     * REGISTER reads `[31.10]`. SLOT (firmware 4.9.30, where `[31.10]` answers
+     * FuncNotSupp) reads the active mode's `[31.6]` config from the
+     * GetAll `[31.1]` dump and maps it onto the same value shape.
+     */
+    private fun readAudioSettings(activeLink: BmapLink): BmapAudioSettings? =
+        when (audioControl) {
+            AudioControl.REGISTER -> readRegisterAudio(activeLink)
+            AudioControl.SLOT -> readSlotAudio(activeLink)
+        }
+
+    private fun readRegisterAudio(activeLink: BmapLink): BmapAudioSettings? {
         return when (val outcome = readFrame(activeLink, BmapAddresses.AUDIO_SETTINGS)) {
             is ReadOutcome.Ok -> {
                 val settings = BmapParsers.audioSettings(outcome.frame.payload)
@@ -724,6 +805,9 @@ class BoseAdapter(
                 }
             }
             is ReadOutcome.Error -> {
+                if (outcome.code == BmapErrorCode.FUNCTION_NOT_SUPPORTED) {
+                    registerAudioUnsupported = true
+                }
                 recordError(outcome.code, "[31.10]")
                 null
             }
@@ -736,6 +820,70 @@ class BoseAdapter(
                 null
             }
         }
+    }
+
+    /** SLOT strategy: audio values of the currently active mode's `[31.6]` config. */
+    private fun readSlotAudio(activeLink: BmapLink): BmapAudioSettings? {
+        val modeIndex = readModeIndex(activeLink) ?: return null
+        val configs = readAllModeConfigs(activeLink) ?: return null
+        val config = configs[modeIndex]
+        if (config == null) {
+            lastFailure = "No [31.6] mode config for active mode $modeIndex"
+            return null
+        }
+        return config.toAudioSettings()
+    }
+
+    private fun BmapModeConfig.toAudioSettings(): BmapAudioSettings = BmapAudioSettings(
+        cnc = cnc,
+        autoCnc = autoCnc,
+        spatial = spatial,
+        wind = if (windBlock) 1 else 0,
+        anc = if (ancToggle) 1 else 0,
+    )
+
+    /**
+     * `START [31.1]` GetAll dump: the device answers with one `[31.6]` STATUS
+     * frame per mode before the RESULT (collected by [handlePush]).
+     */
+    private fun readAllModeConfigs(activeLink: BmapLink): Map<Int, BmapModeConfig>? {
+        synchronized(stateLock) { modeConfigs = emptyMap() }
+        val reply = activeLink.request(
+            BmapRequests.start(BmapAddresses.GET_ALL_MODES),
+            timing.writeTimeoutMs,
+        )
+        when (reply) {
+            is BmapReply.Frame -> if (reply.frame.operator == BmapOperator.ERROR) {
+                recordError(reply.frame)
+                return null
+            }
+            BmapReply.Timeout -> {
+                lastFailure = "GetAll [31.1] timed out"
+                return null
+            }
+            is BmapReply.LinkLost -> {
+                lastFailure = reply.cause
+                return null
+            }
+        }
+        val configs = synchronized(stateLock) { modeConfigs }
+        if (configs.isEmpty()) {
+            lastFailure = "GetAll [31.1] returned no [31.6] mode configs"
+            return null
+        }
+        return configs
+    }
+
+    /**
+     * Slot the app may use for awareness control: an existing "Klangraum"
+     * slot if present, else the highest editable unconfigured slot. A
+     * configured user slot is never taken over.
+     */
+    private fun pickAwarenessSlot(configs: Map<Int, BmapModeConfig>): Int? {
+        val editable = configs.values.filter { it.editable }.sortedBy { it.index }
+        if (editable.isEmpty()) return null
+        editable.firstOrNull { it.name == BmapModeConfigBuilder.SLOT_NAME }?.let { return it.index }
+        return (editable.lastOrNull { !it.configured } ?: editable.last()).index
     }
 
     private fun readEqBands(activeLink: BmapLink): Map<Int, BmapEqBand>? {
@@ -789,6 +937,11 @@ class BoseAdapter(
                 val eq = parseEqMap(frame.payload) ?: return
                 synchronized(stateLock) { lastEq = eq }
             }
+            BmapAddresses.MODE_CONFIG -> {
+                val config = BmapParsers.modeConfig(frame.payload) ?: return
+                synchronized(stateLock) { modeConfigs = modeConfigs + (config.index to config) }
+                return
+            }
             else -> return
         }
         val reading = buildFromCache() ?: return
@@ -805,7 +958,7 @@ class BoseAdapter(
             eq = lastEq
         }
         if (modeIndex == null || audio == null || eq == null) return null
-        val mode = if (modeIndex == BmapModeBuilder.MODE_AWARE) Mode.AWARENESS else Mode.MUSIC
+        val mode = if (isAwarenessMode(modeIndex)) Mode.AWARENESS else Mode.MUSIC
         val physical = DeviceReading(
             deviceId = deviceId,
             mode = mode,
